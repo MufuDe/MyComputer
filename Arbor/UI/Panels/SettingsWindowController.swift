@@ -1,17 +1,47 @@
 import AppKit
 import UniformTypeIdentifiers
 
+/// The settings Folder Options edits.
+struct FolderOptionsDraft: Equatable {
+    var options: [FolderOption: Bool]
+    var start: StartLocation
+    var language: AppLanguage
+    var hotKey: HotKeyChoice
+    var loginItem: Bool
+    var menuStyle: ContextMenuStyle
+
+    /// What is in effect right now.
+    static var current: FolderOptionsDraft {
+        let preferences = Preferences.shared
+        return FolderOptionsDraft(
+            options: Dictionary(uniqueKeysWithValues: FolderOption.allCases.map { ($0, preferences[$0]) }),
+            start: preferences.startLocation, language: preferences.appLanguage, hotKey: preferences.hotKey,
+            loginItem: LoginItem.isEnabled, menuStyle: preferences.contextMenuStyle)
+    }
+
+    /// This draft's edits (what differs from `base`, the settings it started from) on top of `live`.
+    /// Settings changed elsewhere meanwhile, in the View menu or on the welcome page, keep their new value.
+    func rebased(from base: FolderOptionsDraft, onto live: FolderOptionsDraft) -> FolderOptionsDraft {
+        func pick<T: Equatable>(_ path: KeyPath<FolderOptionsDraft, T>) -> T {
+            self[keyPath: path] != base[keyPath: path] ? self[keyPath: path] : live[keyPath: path]
+        }
+        return FolderOptionsDraft(
+            options: live.options.merging(options.filter { $0.value != base.options[$0.key] }) { _, edited in edited },
+            start: pick(\.start), language: pick(\.language), hotKey: pick(\.hotKey),
+            loginItem: pick(\.loginItem), menuStyle: pick(\.menuStyle))
+    }
+}
+
 /// Explorer's "Folder Options" dialog: General, View and Search tabs with OK / Cancel / Apply.
 ///
 /// Changes are made to a draft and only take effect on Apply or OK, like Windows. "Apply to Folders",
 /// "Reset Folders" and "Clear" act straight away (they do in Explorer too).
 final class SettingsWindowController: NSWindowController, NSWindowDelegate {
-    private var draft: [FolderOption: Bool] = [:]
-    private var draftStart: StartLocation = .home
-    private var draftLanguage: AppLanguage = .system
-    private var draftHotKey: HotKeyChoice = .off
-    private var draftLoginItem = false
-    private var draftMenuStyle: ContextMenuStyle = .grouped
+    private var draft = FolderOptionsDraft.current
+    /// The settings the draft started from; what differs from it is what the user edited here.
+    private var base = FolderOptionsDraft.current
+    private var isApplying = false
+    private var observer: NSObjectProtocol?
     private let menuStylePopup = NSPopUpButton()
     private let hotKeyPopup = NSPopUpButton()
     private let languagePopup = NSPopUpButton()
@@ -42,6 +72,23 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         window.delegate = self
         build()
         window.center()
+        observer = NotificationCenter.default.addObserver(forName: .arborPreferencesChanged, object: nil, queue: .main) { [weak self] _ in
+            guard let self, !self.isApplying, self.window?.isVisible == true else { return }
+            self.followLiveSettings()
+        }
+    }
+
+    deinit { observer.map(NotificationCenter.default.removeObserver) }
+
+    func windowDidBecomeKey(_ notification: Notification) { followLiveSettings() }
+
+    /// Shows settings changed elsewhere while the dialog is open, keeping the edits made here.
+    private func followLiveSettings() {
+        let live = FolderOptionsDraft.current
+        guard live != base else { return }
+        draft = draft.rebased(from: base, onto: live)
+        base = live
+        refreshAll()
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
@@ -83,35 +130,29 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     }
 
     private func loadDraft() {
-        draft = Dictionary(uniqueKeysWithValues: FolderOption.allCases.map { ($0, Preferences.shared[$0]) })
-        draftStart = Preferences.shared.startLocation
-        draftLanguage = Preferences.shared.appLanguage
-        draftHotKey = Preferences.shared.hotKey
-        draftLoginItem = LoginItem.isEnabled
-        draftMenuStyle = Preferences.shared.contextMenuStyle
+        base = .current
+        draft = base
         refreshAll()
     }
 
-    private func value(_ option: FolderOption) -> Bool { draft[option] ?? Preferences.shared[option] }
+    private func value(_ option: FolderOption) -> Bool { draft.options[option] ?? Preferences.shared[option] }
 
     private func set(_ option: FolderOption, _ value: Bool) {
-        draft[option] = value
+        draft.options[option] = value
         refreshAll()
     }
 
     private var isDirty: Bool {
-        draftStart != Preferences.shared.startLocation || draftLanguage != Preferences.shared.appLanguage
-            || draftHotKey != Preferences.shared.hotKey || draftMenuStyle != Preferences.shared.contextMenuStyle
-            || draftLoginItem != LoginItem.isEnabled || draft.contains { Preferences.shared[$0.key] != $0.value }
+        draft != base
     }
 
     private func refreshAll() {
         refreshers.forEach { $0() }
-        if let index = StartLocation.available.firstIndex(of: draftStart) { startPopup.selectItem(at: index) }
-        if let index = AppLanguage.allCases.firstIndex(of: draftLanguage) { languagePopup.selectItem(at: index) }
-        hotKeyPopup.selectItem(at: HotKeyChoice.allCases.firstIndex(of: draftHotKey) ?? 0)
-        menuStylePopup.selectItem(at: ContextMenuStyle.allCases.firstIndex(of: draftMenuStyle) ?? 0)
-        loginBox.state = draftLoginItem ? .on : .off
+        if let index = StartLocation.available.firstIndex(of: draft.start) { startPopup.selectItem(at: index) }
+        if let index = AppLanguage.allCases.firstIndex(of: draft.language) { languagePopup.selectItem(at: index) }
+        hotKeyPopup.selectItem(at: HotKeyChoice.allCases.firstIndex(of: draft.hotKey) ?? 0)
+        menuStylePopup.selectItem(at: ContextMenuStyle.allCases.firstIndex(of: draft.menuStyle) ?? 0)
+        loginBox.state = draft.loginItem ? .on : .off
         applyButton.isEnabled = isDirty
         let name = DefaultFileManager.displayName(of: DefaultFileManager.folderHandler)
         defaultStatus.stringValue = String(localized: "Folders opened from other apps currently open in \(name).")
@@ -530,77 +571,82 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     // MARK: Actions
 
     @objc private func hotKeyChanged() {
-        draftHotKey = HotKeyChoice.allCases[max(0, hotKeyPopup.indexOfSelectedItem)]
+        draft.hotKey = HotKeyChoice.allCases[max(0, hotKeyPopup.indexOfSelectedItem)]
         refreshAll()
     }
 
     @objc private func loginChanged() {
-        draftLoginItem = loginBox.state == .on
+        draft.loginItem = loginBox.state == .on
         refreshAll()
     }
 
     @objc private func startChanged() {
         let choices = StartLocation.available
         guard choices.indices.contains(startPopup.indexOfSelectedItem) else { return }
-        draftStart = choices[startPopup.indexOfSelectedItem]
+        draft.start = choices[startPopup.indexOfSelectedItem]
         refreshAll()
     }
 
     @objc private func languageChanged() {
         let choices = AppLanguage.allCases
         guard choices.indices.contains(languagePopup.indexOfSelectedItem) else { return }
-        draftLanguage = choices[languagePopup.indexOfSelectedItem]
+        draft.language = choices[languagePopup.indexOfSelectedItem]
         refreshAll()
     }
 
     private func restore(_ options: [FolderOption]) {
-        for option in options { draft[option] = option.defaultValue }
+        for option in options { draft.options[option] = option.defaultValue }
         refreshAll()
     }
 
     @objc private func restoreGeneral() {
-        draftStart = .home
-        draftLanguage = .system
-        draftHotKey = .off
+        draft.start = .home
+        draft.language = .system
+        draft.hotKey = .off
         restore(FolderOption.generalTab)
     }
 
     @objc private func restoreView() {
-        draftMenuStyle = .grouped
+        draft.menuStyle = .grouped
         restore(FolderOption.viewTab)
     }
 
     @objc private func menuStyleChanged() {
         let choices = ContextMenuStyle.allCases
         guard choices.indices.contains(menuStylePopup.indexOfSelectedItem) else { return }
-        draftMenuStyle = choices[menuStylePopup.indexOfSelectedItem]
+        draft.menuStyle = choices[menuStylePopup.indexOfSelectedItem]
         refreshAll()
     }
     @objc private func restoreSearch() { restore(FolderOption.searchTab) }
 
     @objc private func applyPressed() {
-        let languageChanged = draftLanguage != Preferences.shared.appLanguage
+        // Each write below posts a change; following them half-way would lose the rest of the draft.
+        isApplying = true
+        defer { isApplying = false }
+        draft = draft.rebased(from: base, onto: .current)
+        let languageChanged = draft.language != Preferences.shared.appLanguage
         if languageChanged {
-            Preferences.shared.appLanguage = draftLanguage
+            Preferences.shared.appLanguage = draft.language
         }
-        Preferences.shared.apply(draft, startLocation: draftStart)
-        if draftMenuStyle != Preferences.shared.contextMenuStyle { Preferences.shared.contextMenuStyle = draftMenuStyle }
-        if draftHotKey != Preferences.shared.hotKey {
-            Preferences.shared.hotKey = draftHotKey
-            if !GlobalHotKey.shared.apply(draftHotKey) {
+        Preferences.shared.apply(draft.options, startLocation: draft.start)
+        if draft.menuStyle != Preferences.shared.contextMenuStyle { Preferences.shared.contextMenuStyle = draft.menuStyle }
+        if draft.hotKey != Preferences.shared.hotKey {
+            Preferences.shared.hotKey = draft.hotKey
+            if !GlobalHotKey.shared.apply(draft.hotKey) {
                 let alert = NSAlert()
-                alert.messageText = String(localized: "Another app is already using \(draftHotKey.title).")
+                alert.messageText = String(localized: "Another app is already using \(draft.hotKey.title).")
                 alert.informativeText = String(localized: "Choose a different shortcut.")
                 alert.runModal()
             }
         }
-        if draftLoginItem != LoginItem.isEnabled, let problem = LoginItem.set(draftLoginItem) {
+        if draft.loginItem != LoginItem.isEnabled, let problem = LoginItem.set(draft.loginItem) {
             let alert = NSAlert()
             alert.messageText = String(localized: "Arbor couldn't change Open at login.")
             alert.informativeText = problem
             alert.runModal()
-            draftLoginItem = LoginItem.isEnabled
         }
+        base = .current
+        draft = base
         refreshAll()
         if languageChanged {
             promptRestartForLanguage()

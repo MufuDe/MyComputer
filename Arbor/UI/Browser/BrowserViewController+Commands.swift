@@ -83,7 +83,7 @@ extension BrowserViewController: NSMenuItemValidation {
         case #selector(emptyTrash(_:)):
             return !TrashService.shared.isEmpty
         case #selector(putBackSelection(_:)):
-            return hasRealFiles(targets) && targets.allSatisfy { $0.parentFolder.isTrashFolder }
+            return hasRealFiles(targets) && targets.allSatisfy(\.isInTrashFolder)
         case #selector(toggleFinderTag(_:)), #selector(editFinderTags(_:)), #selector(clearFinderTags(_:)):
             return true
         case #selector(openTemplatesFolder(_:)):
@@ -91,7 +91,7 @@ extension BrowserViewController: NSMenuItemValidation {
         case #selector(compressToZip(_:)), #selector(compressWithFormat(_:)), #selector(addToArchive(_:)):
             let real = (sender as? NSMenuItem)?.representedObject as? ([URL], ArchiveFormat)
             let urls = real?.0 ?? targets
-            return hasRealFiles(urls) && Set(urls.map { $0.parentFolder.pathKey }).count == 1 && urls.allSatisfy(isRemovable)
+            return hasRealFiles(urls) && URL.shareOneFolder(urls) && urls.allSatisfy(isRemovable)
         case #selector(extractAll(_:)), #selector(extractHere(_:)), #selector(extractToFolder(_:)):
             return targets.count == 1 && knownItem(for: targets[0])?.isSupportedArchive == true
         case #selector(extractArchiveEntry(_:)):
@@ -423,7 +423,7 @@ extension BrowserViewController: NSMenuItemValidation {
     @objc func moveToTrash(_ sender: Any?) {
         let urls = targetURLs(sender).filter { isRemovable($0) }
         guard !urls.isEmpty else { return }
-        if location.isTrash || urls.allSatisfy({ $0.parentFolder.isTrashFolder }) {
+        if location.isTrash || urls.allSatisfy(\.isInTrashFolder) {
             deletePermanently(sender)
             return
         }
@@ -482,10 +482,10 @@ extension BrowserViewController: NSMenuItemValidation {
 
     /// After deleting, Explorer selects the next item so you can keep going with the keyboard.
     private func selectNeighbor(afterRemoving urls: [URL]) {
-        let removed = Set(urls.map(\.pathKey))
-        guard let lastIndex = items.lastIndex(where: { removed.contains($0.url.pathKey) }) else { return }
-        let after = items[(lastIndex + 1)...].first { !removed.contains($0.url.pathKey) }
-        let before = items[..<lastIndex].last { !removed.contains($0.url.pathKey) }
+        let removed = Set(urls.map(\.lexicalPathKey))
+        guard let lastIndex = items.lastIndex(where: { removed.contains($0.url.lexicalPathKey) }) else { return }
+        let after = items[(lastIndex + 1)...].first { !removed.contains($0.url.lexicalPathKey) }
+        let before = items[..<lastIndex].last { !removed.contains($0.url.lexicalPathKey) }
         if let next = after ?? before { setPendingSelection([next.url]) }
     }
 
@@ -879,7 +879,7 @@ extension BrowserViewController: NSMenuItemValidation {
     }
 
     @objc func putBackSelection(_ sender: Any?) {
-        let urls = targetURLs(sender).filter { $0.parentFolder.isTrashFolder }
+        let urls = targetURLs(sender).filter(\.isInTrashFolder)
         guard !urls.isEmpty else { return }
         selectNeighbor(afterRemoving: urls)
         TrashService.shared.putBack(urls, window: view.window)

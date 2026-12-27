@@ -178,6 +178,15 @@ extension URL {
         return !drive.isEmpty && VolumeService.isMountPoint(drive)
     }
 
+    /// Whether this item is directly in a Trash folder. Uses the path alone, so it's fine per selected item.
+    var isInTrashFolder: Bool { deletingLastPathComponent().isTrashFolder }
+
+    /// Whether all of `urls` are in the same folder, from their paths alone.
+    static func shareOneFolder(_ urls: [URL]) -> Bool {
+        guard let folder = urls.first?.deletingLastPathComponent().lexicalPathKey else { return false }
+        return urls.allSatisfy { $0.deletingLastPathComponent().lexicalPathKey == folder }
+    }
+
     /// The root of a mounted drive. Answered from a cached list of mount points (refreshed when drives
     /// mount or unmount), so it never touches the disk.
     var isVolumeRoot: Bool {

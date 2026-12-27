@@ -102,7 +102,7 @@ final class DetailsViewController: NSViewController, ItemPresenter, NSTableViewD
             if let key = column.sortKey {
                 tableColumn.sortDescriptorPrototype = NSSortDescriptor(key: key.rawValue, ascending: true)
             }
-            if column == .size { tableColumn.headerCell.alignment = .right }
+            if column == .size { tableColumn.headerCell.alignment = tableView.trailingAlignment }
             tableView.addTableColumn(tableColumn)
         }
 
@@ -527,7 +527,7 @@ final class DetailsViewController: NSViewController, ItemPresenter, NSTableViewD
         }
         let cell = tableView.makeView(withIdentifier: tableColumn.identifier, owner: self) as? TextCellView ?? TextCellView(identifier: tableColumn.identifier)
         cell.textField?.stringValue = text(for: column, item: item)
-        cell.textField?.alignment = column == .size ? .right : .left
+        cell.textField?.alignment = column == .size ? tableView.trailingAlignment : tableView.leadingAlignment
         cell.alphaValue = dimmed ? 0.5 : 1
         return cell
     }
@@ -555,7 +555,7 @@ final class DetailsViewController: NSViewController, ItemPresenter, NSTableViewD
         let selected = tableView.isRowSelected(row)
         let hovered = row == hoveredRow
         let display = context.display
-        cell.textField?.attributedStringValue = itemTitle(text(for: .name, item: item), underline: display.underlines(hovered: hovered), font: .systemFont(ofSize: 13))
+        cell.textField?.attributedStringValue = itemTitle(text(for: .name, item: item), underline: display.underlines(hovered: hovered), font: .systemFont(ofSize: 13), alignment: tableView.leadingAlignment)
         cell.setCheckBox(reserved: display.checkBoxes, visible: display.showsCheckBox(selected: selected, hovered: hovered), checked: selected)
     }
 
@@ -640,18 +640,11 @@ final class HeaderMenuStateUpdater: NSObject, NSMenuDelegate {
 }
 
 /// Draws selection highlights bounded to the visible columns (stopping at the last column edge),
-/// matching Windows Explorer's Details view so the gutter to the right remains empty folder space.
+/// matching Windows Explorer's Details view so the gutter past it remains empty folder space.
 final class ExplorerTableRowView: NSTableRowView {
     override func drawSelection(in dirtyRect: NSRect) {
         guard selectionHighlightStyle != .none, isSelected else { return }
-        var highlightRect = bounds
-        if let table = superview as? ExplorerTableView {
-            let maxRight = table.contentRightEdge + 4
-            if maxRight > 0, highlightRect.width > maxRight {
-                highlightRect.size.width = maxRight
-            }
-        }
-        highlightRect = highlightRect.insetBy(dx: 4, dy: 1)
+        let highlightRect = (superview as? ExplorerTableView)?.highlightRect(within: bounds) ?? bounds.insetBy(dx: 4, dy: 1)
         let color: NSColor = isEmphasized ? .selectedContentBackgroundColor : .unemphasizedSelectedContentBackgroundColor
         color.setFill()
         let r = ArborMetrics.selectionCornerRadius
@@ -689,10 +682,12 @@ final class ExplorerTableView: NSTableView {
     private var hoverArea: NSTrackingArea?
     private var marqueeRect: NSRect?
 
-    /// Right edge of the rightmost visible column; everything to the right is empty folder space.
-    var contentRightEdge: CGFloat {
-        guard let last = tableColumns.lastIndex(where: { !$0.isHidden }) else { return 0 }
-        return rect(ofColumn: last).maxX
+    /// From the edge the columns start at to the far edge of the last visible one; everything past it is
+    /// empty folder space. Right to left, AppKit puts the first column on the right and the space on the left.
+    var contentSpan: ClosedRange<CGFloat> {
+        let columns = tableColumns.indices.filter { !tableColumns[$0].isHidden }.map { rect(ofColumn: $0) }
+        guard let left = columns.map(\.minX).min(), let right = columns.map(\.maxX).max() else { return 0...0 }
+        return isRightToLeft ? left...max(right, bounds.maxX) : min(left, 0)...right
     }
 
     /// Returns the row at `point` only when `point` falls within the visible columns (or on a group header).
@@ -701,16 +696,19 @@ final class ExplorerTableView: NSTableView {
         let r = row(at: point)
         guard r >= 0 else { return -1 }
         if delegate?.tableView?(self, isGroupRow: r) == true { return r }
-        return (point.x >= 0 && point.x <= contentRightEdge) ? r : -1
+        return contentSpan.contains(point.x) ? r : -1
     }
 
     func rowHighlightRect(for row: Int) -> NSRect {
-        var r = rect(ofRow: row)
-        let maxRight = contentRightEdge + 4
-        if maxRight > 0, r.width > maxRight {
-            r.size.width = maxRight
-        }
-        return r.insetBy(dx: 4, dy: 1)
+        highlightRect(within: rect(ofRow: row))
+    }
+
+    /// The part of a row's rectangle that hover and selection fill: the visible columns.
+    func highlightRect(within row: NSRect) -> NSRect {
+        let span = contentSpan
+        guard span.upperBound > span.lowerBound else { return row.insetBy(dx: 4, dy: 1) }
+        let left = max(row.minX, span.lowerBound - 4), right = min(row.maxX, span.upperBound + 4)
+        return NSRect(x: left, y: row.minY, width: max(0, right - left), height: row.height).insetBy(dx: 4, dy: 1)
     }
 
     override func updateTrackingAreas() {

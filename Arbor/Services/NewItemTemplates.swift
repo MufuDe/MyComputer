@@ -272,7 +272,8 @@ enum NewItemTemplates {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/zip")
         process.currentDirectoryURL = staging
-        process.arguments = ["-q", "-r", destination.path, "."]
+        // Office packages hold only files, so no entries for the folders (-D) or Mac attributes (-X).
+        process.arguments = ["-q", "-r", "-D", "-X", destination.path, "."]
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice
         try process.run()
@@ -325,16 +326,78 @@ enum NewItemTemplates {
          #"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData/></worksheet>"#),
     ]
 
-    private static let minimalPptxEntries: [(String, String)] = [
-        ("[Content_Types].xml",
-         #"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slides/slide1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/></Types>"#),
-        ("_rels/.rels",
-         #"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/></Relationships>"#),
-        ("ppt/presentation.xml",
-         #"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:presentation xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><p:sldIdLst><p:sldId id="256" r:id="rId1"/></p:sldIdLst></p:presentation>"#),
-        ("ppt/_rels/presentation.xml.rels",
-         #"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/></Relationships>"#),
-        ("ppt/slides/slide1.xml",
-         #"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sld xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree/></p:cSld></p:sld>"#),
-    ]
+    /// The smallest presentation PowerPoint accepts without repairing it: a title slide, and the layout,
+    /// slide master and theme every slide must be based on.
+    private static let minimalPptxEntries: [(String, String)] = {
+        let header = #"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>"#
+        let main = "application/vnd.openxmlformats-officedocument"
+        let schema = "http://schemas.openxmlformats.org"
+        let namespaces = "xmlns:a=\"\(schema)/drawingml/2006/main\" xmlns:r=\"\(schema)/officeDocument/2006/relationships\" xmlns:p=\"\(schema)/presentationml/2006/main\""
+
+        func relationships(_ targets: [(type: String, target: String)]) -> String {
+            let entries = targets.enumerated().map { index, entry in
+                "<Relationship Id=\"rId\(index + 1)\" Type=\"\(schema)/officeDocument/2006/relationships/\(entry.type)\" Target=\"\(entry.target)\"/>"
+            }
+            return "\(header)<Relationships xmlns=\"\(schema)/package/2006/relationships\">\(entries.joined())</Relationships>"
+        }
+        /// A title or subtitle box. Only the layout and master say where it goes; the slide inherits that.
+        func placeholder(_ id: Int, _ name: String, type: String, frame: (x: Int, y: Int, width: Int, height: Int)?) -> String {
+            let place = frame.map { "<a:xfrm><a:off x=\"\($0.x)\" y=\"\($0.y)\"/><a:ext cx=\"\($0.width)\" cy=\"\($0.height)\"/></a:xfrm>" + #"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"# } ?? ""
+            let index = type == "subTitle" || type == "body" ? #" idx="1""# : ""
+            return "<p:sp><p:nvSpPr><p:cNvPr id=\"\(id)\" name=\"\(name)\"/><p:cNvSpPr><a:spLocks noGrp=\"1\"/></p:cNvSpPr><p:nvPr><p:ph type=\"\(type)\"\(index)/></p:nvPr></p:nvSpPr><p:spPr>\(place)</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang=\"en-US\"/></a:p></p:txBody></p:sp>"
+        }
+        func shapes(_ content: String, background: String = "") -> String {
+            "<p:cSld>\(background)<p:spTree><p:nvGrpSpPr><p:cNvPr id=\"1\" name=\"\"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"0\" cy=\"0\"/><a:chOff x=\"0\" y=\"0\"/><a:chExt cx=\"0\" cy=\"0\"/></a:xfrm></p:grpSpPr>\(content)</p:spTree></p:cSld>"
+        }
+        let inherit = "<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>"
+
+        let contentTypes = [
+            ("/ppt/presentation.xml", "presentationml.presentation.main"), ("/ppt/slideMasters/slideMaster1.xml", "presentationml.slideMaster"),
+            ("/ppt/slideLayouts/slideLayout1.xml", "presentationml.slideLayout"), ("/ppt/slides/slide1.xml", "presentationml.slide"),
+            ("/ppt/theme/theme1.xml", "theme"),
+        ].map { "<Override PartName=\"\($0.0)\" ContentType=\"\(main).\($0.1)+xml\"/>" }.joined()
+
+        func textStyle(size: Int, font: String) -> String {
+            "<a:lvl1pPr algn=\"l\"><a:defRPr sz=\"\(size)\"><a:solidFill><a:schemeClr val=\"tx1\"/></a:solidFill><a:latin typeface=\"+\(font)-lt\"/><a:ea typeface=\"+\(font)-ea\"/><a:cs typeface=\"+\(font)-cs\"/></a:defRPr></a:lvl1pPr>"
+        }
+        let master = "\(header)<p:sldMaster \(namespaces)>"
+            + shapes(placeholder(2, "Title", type: "title", frame: (838200, 365125, 10515600, 1325563))
+                        + placeholder(3, "Text", type: "body", frame: (838200, 1825625, 10515600, 4351338)),
+                     background: #"<p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg>"#)
+            + #"<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>"#
+            + #"<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>"#
+            + "<p:txStyles><p:titleStyle>\(textStyle(size: 4400, font: "mj"))</p:titleStyle><p:bodyStyle>\(textStyle(size: 2800, font: "mn"))</p:bodyStyle><p:otherStyle>\(textStyle(size: 1800, font: "mn"))</p:otherStyle></p:txStyles></p:sldMaster>"
+        let layout = "\(header)<p:sldLayout \(namespaces) type=\"title\" preserve=\"1\">"
+            + shapes(placeholder(2, "Title", type: "ctrTitle", frame: (1524000, 1122363, 9144000, 2387600))
+                        + placeholder(3, "Subtitle", type: "subTitle", frame: (1524000, 3602038, 9144000, 1655762)))
+            + "\(inherit)</p:sldLayout>"
+        let slide = "\(header)<p:sld \(namespaces)>"
+            + shapes(placeholder(2, "Title", type: "ctrTitle", frame: nil) + placeholder(3, "Subtitle", type: "subTitle", frame: nil))
+            + "\(inherit)</p:sld>"
+
+        let colors = [("dk2", "44546A"), ("lt2", "E7E6E6"), ("accent1", "4472C4"), ("accent2", "ED7D31"), ("accent3", "A5A5A5"),
+                      ("accent4", "FFC000"), ("accent5", "5B9BD5"), ("accent6", "70AD47"), ("hlink", "0563C1"), ("folHlink", "954F72")]
+            .map { "<a:\($0.0)><a:srgbClr val=\"\($0.1)\"/></a:\($0.0)>" }.joined()
+        let font = #"<a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/>"#
+        // The schema wants at least three of each: subtle, moderate and intense.
+        let fill = #"<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>"#
+        let lines = [6350, 12700, 19050].map { "<a:ln w=\"\($0)\">\(fill)</a:ln>" }.joined()
+        let effects = String(repeating: "<a:effectStyle><a:effectLst/></a:effectStyle>", count: 3)
+        let fills = String(repeating: fill, count: 3)
+        let theme = "\(header)<a:theme xmlns:a=\"\(schema)/drawingml/2006/main\" name=\"Office\"><a:themeElements><a:clrScheme name=\"Office\"><a:dk1><a:sysClr val=\"windowText\" lastClr=\"000000\"/></a:dk1><a:lt1><a:sysClr val=\"window\" lastClr=\"FFFFFF\"/></a:lt1>\(colors)</a:clrScheme><a:fontScheme name=\"Office\"><a:majorFont>\(font)</a:majorFont><a:minorFont>\(font)</a:minorFont></a:fontScheme><a:fmtScheme name=\"Office\"><a:fillStyleLst>\(fills)</a:fillStyleLst><a:lnStyleLst>\(lines)</a:lnStyleLst><a:effectStyleLst>\(effects)</a:effectStyleLst><a:bgFillStyleLst>\(fills)</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>"
+
+        return [
+            ("[Content_Types].xml", "\(header)<Types xmlns=\"\(schema)/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/>\(contentTypes)</Types>"),
+            ("_rels/.rels", relationships([("officeDocument", "ppt/presentation.xml")])),
+            ("ppt/presentation.xml", "\(header)<p:presentation \(namespaces)><p:sldMasterIdLst><p:sldMasterId id=\"2147483648\" r:id=\"rId1\"/></p:sldMasterIdLst><p:sldIdLst><p:sldId id=\"256\" r:id=\"rId2\"/></p:sldIdLst><p:sldSz cx=\"12192000\" cy=\"6858000\"/><p:notesSz cx=\"6858000\" cy=\"9144000\"/></p:presentation>"),
+            ("ppt/_rels/presentation.xml.rels", relationships([("slideMaster", "slideMasters/slideMaster1.xml"), ("slide", "slides/slide1.xml"), ("theme", "theme/theme1.xml")])),
+            ("ppt/slideMasters/slideMaster1.xml", master),
+            ("ppt/slideMasters/_rels/slideMaster1.xml.rels", relationships([("slideLayout", "../slideLayouts/slideLayout1.xml"), ("theme", "../theme/theme1.xml")])),
+            ("ppt/slideLayouts/slideLayout1.xml", layout),
+            ("ppt/slideLayouts/_rels/slideLayout1.xml.rels", relationships([("slideMaster", "../slideMasters/slideMaster1.xml")])),
+            ("ppt/slides/slide1.xml", slide),
+            ("ppt/slides/_rels/slide1.xml.rels", relationships([("slideLayout", "../slideLayouts/slideLayout1.xml")])),
+            ("ppt/theme/theme1.xml", theme),
+        ]
+    }()
 }

@@ -871,22 +871,20 @@ final class BrowserViewController: NSViewController {
 
     func setSidePane(_ mode: SidePaneMode) {
         sidePaneMode = mode
+        if !isSecondary {
+            Preferences.shared.showPreviewPane = mode == .preview
+            Preferences.shared.showDetailsPane = mode == .details
+        }
         switch mode {
         case .none:
             previewSplitItem.animator().isCollapsed = true
-            Preferences.shared.showPreviewPane = false
-            Preferences.shared.showDetailsPane = false
         case .preview:
             sidePaneHost.show(previewPane)
             previewSplitItem.animator().isCollapsed = false
-            Preferences.shared.showPreviewPane = true
-            Preferences.shared.showDetailsPane = false
             previewPane.show(selectedContentItems)
         case .details:
             sidePaneHost.show(detailsPane)
             previewSplitItem.animator().isCollapsed = false
-            Preferences.shared.showPreviewPane = false
-            Preferences.shared.showDetailsPane = true
             let count = location.isThisMac ? thisMacController.itemCount : items.count
             detailsPane.show(selectedContentItems, location: location, totalCount: count)
         }

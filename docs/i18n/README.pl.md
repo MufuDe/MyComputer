@@ -78,7 +78,7 @@ Przejście z Windows na macOS często oznacza konieczność oduczenia się nawyk
 ## Funkcje
 
 ### Okna i nawigacja
-- **Natywne karty macOS i widok dwupanelowy** — `⌘T`, przycisk `+` na pasku kart, `⇧⌘T` Otwórz ponownie zamkniętą kartę, `⇧⌘D` Powiel kartę, Zamknij pozostałe karty lub **kliknięcie środkowym przyciskiem** dowolnego folderu; jeśli wolisz okna z jednym folderem, wyłącz karty w Ustawieniach. Podziel dowolne okno na dwa obok siebie za pomocą `⌥⌘2` (`F6` przełącza fokus) lub włącz opcjonalny, klasyczny **pasek menu w oknie** pod paskiem tytułu.
+- **Natywne karty macOS i widok dwupanelowy** — `⌘T`, przycisk `+` na pasku kart, `⇧⌘T` Otwórz ponownie zamkniętą kartę, Powiel kartę, Zamknij pozostałe karty lub **kliknięcie środkowym przyciskiem** dowolnego folderu; jeśli wolisz okna z jednym folderem, wyłącz karty w Ustawieniach. Podziel dowolne okno na dwa obok siebie za pomocą `⌥⌘2` (`F6` przełącza fokus) lub włącz opcjonalny, klasyczny **pasek menu w oknie** pod paskiem tytułu.
 - **Pasek adresu ze ścieżką i bezpośrednim wpisywaniem** — przyciski Wstecz, Dalej, W górę i Odśwież; klikalne segmenty ścieżki z rozwijanymi listami podfolderów; automatyczne menu przepełnienia `«`; kliknięcie prawym przyciskiem Wstecz/Dalej pokazuje historię. Kliknij puste miejsce (lub naciśnij `⌘L` / `⌥D` / `F4`), aby wpisać ścieżkę z autouzupełnianiem folderów (`~`, ścieżki względne, ścieżki w cudzysłowach, `This Mac`, `Trash`, `\\server\share`, `smb://…`), albo wpisz `cmd` / `zsh`, aby otworzyć Terminal w bieżącym folderze.
 - **Wyszukiwanie i filtry oparte na Spotlight** — przeszukuje bieżący folder i podfoldery w trakcie pisania za pomocą Spotlight (`MDQuery`), z automatycznym przejściem na przeszukiwanie systemu plików dla nieindeksowanych woluminów, ukrytych elementów i archiwów ZIP. Obsługuje symbole wieloznaczne (`*.pdf`, `IMG_????.jpg`) i składnię filtrów (`kind:image`, `ext:pdf`, `tag:Red`, `size:>10MB`, `modified:week`).
 - **Okienko nawigacji i Kosz** — Strona główna, iCloud Drive, foldery przypięte do Szybkiego dostępu, często używane foldery, Ten Mac › dyski › foldery oraz **Kosz** (przeglądanie usuniętych elementów, **Przywróć** do pierwotnego folderu, przeciąganie do kosza i **Opróżnij Kosz…**).
@@ -145,7 +145,7 @@ Skróty Eksploratora działają razem ze standardowymi skrótami Maca (na klawia
 | Zmień układ (1…8) / powiększenie | `⌃⇧1`…`8` | `⌘+` / `⌘−` |
 | Połącz z serwerem | | `⌘K` |
 | Pierwszy / ostatni element | `Home` / `End` | |
-| Nowa / ponownie otwórz / powiel / zamknij kartę | | `⌘T` / `⇧⌘T` / `⇧⌘D` / `⌘W` |
+| Nowa / ponownie otwórz / powiel / zamknij kartę | | `⌘T` / `⇧⌘T` / — / `⌘W` |
 | Ten Mac / Strona główna / Ukryte elementy | | `⇧⌘C` / `⇧⌘H` / `⇧⌘.` |
 
 ---

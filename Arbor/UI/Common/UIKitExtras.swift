@@ -132,6 +132,16 @@ final class HoverButton: NSButton {
     }
 }
 
+extension NSView {
+    /// Whether this view is laid out from the right (Arbor in Arabic).
+    var isRightToLeft: Bool { userInterfaceLayoutDirection == .rightToLeft }
+
+    /// The side text starts on, and the side numbers line up on. Explicit, because `.natural` follows the
+    /// text itself, so an English file name in an Arabic window would sit on the wrong side.
+    var leadingAlignment: NSTextAlignment { isRightToLeft ? .right : .left }
+    var trailingAlignment: NSTextAlignment { isRightToLeft ? .left : .right }
+}
+
 /// Shared visual geometry tokens so every control, selection highlight, card, and thumbnail uses crisp, minimal corners.
 enum ArborMetrics {
     static let selectionCornerRadius: CGFloat = 4

@@ -23,22 +23,60 @@ enum Edition {
 enum SandboxAccess {
     private static let bookmarksKey = "SandboxBookmarks"
     private static var active: [URL] = []
+    /// Saved access that couldn't be used yet, normally because its drive isn't connected.
+    private static var waiting: [Data] = []
 
     static var grantedLocations: [URL] { active }
 
     /// Restores access granted in earlier sessions. Call at launch.
     static func restore() {
         guard Edition.isAppStore else { return }
-        let stored = UserDefaults.standard.array(forKey: bookmarksKey) as? [Data] ?? []
-        var refreshed: [Data] = []
+        use(UserDefaults.standard.array(forKey: bookmarksKey) as? [Data] ?? [])
+    }
+
+    /// A drive was connected: use the access saved for it. Returns true if there was some.
+    @discardableResult
+    static func restoreWaiting() -> Bool {
+        guard Edition.isAppStore, !waiting.isEmpty else { return false }
+        let before = active.count
+        use(UserDefaults.standard.array(forKey: bookmarksKey) as? [Data] ?? [], only: Set(waiting))
+        return active.count > before
+    }
+
+    private static func use(_ stored: [Data], only wanted: Set<Data>? = nil) {
+        let result = restored(stored, only: wanted, open: open)
+        active += result.opened
+        waiting = result.waiting
+        UserDefaults.standard.set(result.saved, forKey: bookmarksKey)
+    }
+
+    /// Opens each saved bookmark (all, or those in `wanted`). One that can't be opened now stays saved:
+    /// dropping it would make the user grant the same drive again after starting Arbor without it.
+    static func restored(_ stored: [Data], only wanted: Set<Data>? = nil, open: (Data) -> (url: URL, data: Data)?)
+        -> (opened: [URL], saved: [Data], waiting: [Data]) {
+        var opened: [URL] = [], saved: [Data] = [], waiting: [Data] = []
         for data in stored {
-            var stale = false
-            guard let url = try? URL(resolvingBookmarkData: data, options: [.withSecurityScope], relativeTo: nil, bookmarkDataIsStale: &stale),
-                  url.startAccessingSecurityScopedResource() else { continue }
-            active.append(url)
-            refreshed.append(stale ? ((try? url.bookmarkData(options: [.withSecurityScope], includingResourceValuesForKeys: nil, relativeTo: nil)) ?? data) : data)
+            if let wanted, !wanted.contains(data) {
+                saved.append(data)
+            } else if let result = open(data) {
+                opened.append(result.url)
+                saved.append(result.data)
+            } else {
+                saved.append(data)
+                waiting.append(data)
+            }
         }
-        UserDefaults.standard.set(refreshed, forKey: bookmarksKey)
+        return (opened, saved, waiting)
+    }
+
+    /// The location of a saved bookmark, with access started, and the bookmark to keep (renewed when macOS
+    /// asks for it). Never mounts anything: a bookmark would otherwise reconnect a share or an ejected disk image.
+    private static func open(_ data: Data) -> (url: URL, data: Data)? {
+        var stale = false
+        guard let url = try? URL(resolvingBookmarkData: data, options: [.withSecurityScope, .withoutMounting, .withoutUI], relativeTo: nil, bookmarkDataIsStale: &stale),
+              url.startAccessingSecurityScopedResource() else { return nil }
+        let renewed = stale ? try? url.bookmarkData(options: [.withSecurityScope], includingResourceValuesForKeys: nil, relativeTo: nil) : nil
+        return (url, renewed ?? data)
     }
 
     static var needsAccess: Bool { Edition.isAppStore && active.isEmpty }

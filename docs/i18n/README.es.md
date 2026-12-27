@@ -78,7 +78,7 @@ Pasar de Windows a macOS suele implicar volver a aprender décadas de memoria mu
 ## Funciones
 
 ### Ventana y navegación
-- **Pestañas nativas de macOS y modo de panel doble** — `⌘T`, el botón `+` de la barra de pestañas, `⇧⌘T` Volver a abrir pestaña cerrada, `⇧⌘D` Duplicar pestaña, Cerrar otras pestañas, o **clic central** en cualquier carpeta; desactiva las pestañas en los ajustes si prefieres ventanas de una sola carpeta. Divide cualquier ventana en dos paneles con `⌥⌘2` (`F6` cambia el foco) o activa la clásica **barra de menús dentro de la ventana**, debajo de la barra de título.
+- **Pestañas nativas de macOS y modo de panel doble** — `⌘T`, el botón `+` de la barra de pestañas, `⇧⌘T` Volver a abrir pestaña cerrada, Duplicar pestaña, Cerrar otras pestañas, o **clic central** en cualquier carpeta; desactiva las pestañas en los ajustes si prefieres ventanas de una sola carpeta. Divide cualquier ventana en dos paneles con `⌥⌘2` (`F6` cambia el foco) o activa la clásica **barra de menús dentro de la ventana**, debajo de la barra de título.
 - **Barra de direcciones con migas de pan y entrada directa** — Botones Atrás, Adelante, Subir y Actualizar; segmentos de ruta clicables con desplegables de subcarpetas; menú de desbordamiento `«` automático; clic derecho en Atrás/Adelante para ver el historial. Haz clic en un espacio vacío (o pulsa `⌘L` / `⌥D` / `F4`) para escribir rutas con autocompletado de carpetas (`~`, rutas relativas, rutas entre comillas, `This Mac`, `Trash`, `\\server\share`, `smb://…`) o ejecuta `cmd` / `zsh` para abrir Terminal en la carpeta actual.
 - **Búsqueda y filtros con Spotlight** — Busca en la carpeta actual y sus subcarpetas mientras escribes mediante Spotlight (`MDQuery`), con recurso automático al sistema de archivos para volúmenes sin indexar, elementos ocultos y archivos ZIP. Admite comodines (`*.pdf`, `IMG_????.jpg`) y sintaxis de filtros (`kind:image`, `ext:pdf`, `tag:Red`, `size:>10MB`, `modified:week`).
 - **Panel de navegación y Papelera** — Inicio, iCloud Drive, carpetas ancladas en Acceso rápido, carpetas frecuentes, Este Mac › unidades › carpetas, y **Papelera** (explora los elementos eliminados, **Restaurar** a su carpeta original, arrastrar y soltar a la Papelera y **Vaciar Papelera…**).
@@ -145,7 +145,7 @@ Los atajos del Explorador funcionan junto con los atajos habituales de Mac (en u
 | Cambiar de diseño (1…8) / zoom | `⌃⇧1`…`8` | `⌘+` / `⌘−` |
 | Conectarse al servidor | | `⌘K` |
 | Primer / último elemento | `Home` / `End` | |
-| Nueva pestaña / volver a abrir / duplicar / cerrar pestaña | | `⌘T` / `⇧⌘T` / `⇧⌘D` / `⌘W` |
+| Nueva pestaña / volver a abrir / duplicar / cerrar pestaña | | `⌘T` / `⇧⌘T` / — / `⌘W` |
 | Este Mac / Inicio / Elementos ocultos | | `⇧⌘C` / `⇧⌘H` / `⇧⌘.` |
 
 ---

@@ -78,7 +78,7 @@ Chuyển từ Windows sang macOS thường đồng nghĩa với việc phải h�
 ## Tính năng
 
 ### Cửa sổ & Điều hướng
-- **Tab macOS nguyên bản & chế độ Ngăn kép** — `⌘T`, nút `+` trên thanh tab, `⇧⌘T` Mở lại tab đã đóng, `⇧⌘D` Nhân đôi tab, Đóng các tab khác hoặc **nhấp chuột giữa** vào bất kỳ thư mục nào; bạn có thể tắt tab trong Cài đặt nếu thích cửa sổ một thư mục. Chia đôi bất kỳ cửa sổ nào bằng `⌥⌘2` (`F6` chuyển tiêu điểm), hoặc bật **thanh menu trong cửa sổ** kiểu cổ điển (tùy chọn) bên dưới thanh tiêu đề.
+- **Tab macOS nguyên bản & chế độ Ngăn kép** — `⌘T`, nút `+` trên thanh tab, `⇧⌘T` Mở lại tab đã đóng, Nhân đôi tab, Đóng các tab khác hoặc **nhấp chuột giữa** vào bất kỳ thư mục nào; bạn có thể tắt tab trong Cài đặt nếu thích cửa sổ một thư mục. Chia đôi bất kỳ cửa sổ nào bằng `⌥⌘2` (`F6` chuyển tiêu điểm), hoặc bật **thanh menu trong cửa sổ** kiểu cổ điển (tùy chọn) bên dưới thanh tiêu đề.
 - **Thanh địa chỉ dạng đường dẫn, nhập trực tiếp** — Các nút Quay lại, Chuyển tiếp, Lên và Làm mới; các đoạn đường dẫn có thể nhấp kèm menu thả xuống thư mục con; menu tràn `«` tự động; nhấp chuột phải vào Quay lại/Chuyển tiếp để xem lịch sử. Nhấp vào khoảng trống (hoặc nhấn `⌘L` / `⌥D` / `F4`) để nhập đường dẫn với tính năng tự hoàn thành tên thư mục (`~`, đường dẫn tương đối, đường dẫn trong dấu ngoặc kép, `This Mac`, `Trash`, `\\server\share`, `smb://…`) hoặc chạy `cmd` / `zsh` để mở Terminal tại thư mục hiện tại.
 - **Tìm kiếm & bộ lọc dựa trên Spotlight** — Tìm trong thư mục hiện tại và các thư mục con ngay khi bạn gõ bằng Spotlight (`MDQuery`), tự động chuyển sang quét hệ thống tệp đối với ổ đĩa chưa được lập chỉ mục, mục ẩn và tệp lưu trữ ZIP. Hỗ trợ ký tự đại diện (`*.pdf`, `IMG_????.jpg`) và cú pháp bộ lọc (`kind:image`, `ext:pdf`, `tag:Red`, `size:>10MB`, `modified:week`).
 - **Ngăn dẫn hướng & Thùng rác** — Thư mục chính, iCloud Drive, các thư mục Truy cập nhanh đã ghim, thư mục thường dùng, Máy Mac này › ổ đĩa › thư mục và **Thùng rác** (duyệt các mục đã xóa, **Đặt lại** về thư mục gốc, kéo và thả vào thùng rác và **Dọn sạch Thùng rác…**).
@@ -145,7 +145,7 @@ Phím tắt của Explorer hoạt động song song với phím tắt chuẩn c�
 | Chuyển bố cục (1…8) / thu phóng | `⌃⇧1`…`8` | `⌘+` / `⌘−` |
 | Kết nối tới máy chủ | | `⌘K` |
 | Mục đầu tiên / cuối cùng | `Home` / `End` | |
-| Tab mới / mở lại / nhân đôi / đóng tab | | `⌘T` / `⇧⌘T` / `⇧⌘D` / `⌘W` |
+| Tab mới / mở lại / nhân đôi / đóng tab | | `⌘T` / `⇧⌘T` / — / `⌘W` |
 | Máy Mac này / Thư mục chính / Mục ẩn | | `⇧⌘C` / `⇧⌘H` / `⇧⌘.` |
 
 ---

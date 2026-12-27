@@ -13,6 +13,12 @@ enum Welcome {
         return !settings.keys.contains { $0.hasPrefix("NSWindow Frame Arbor") || $0.hasPrefix("NSSplitView Subview Frames Arbor") }
     }
 
+    /// What "Get started" should do about a check box: its new state when the user changed the box (and
+    /// it isn't so already), otherwise nil. The setting may have been changed in Folder Options meanwhile.
+    static func change(shown: Bool, now: Bool, live: Bool) -> Bool? {
+        now != shown && now != live ? now : nil
+    }
+
     /// Ask before the first window opens, because opening one saves its position.
     static var isDue: Bool {
         // The unit tests run inside the app, on machines where it has never been opened.
@@ -34,6 +40,8 @@ final class WelcomeWindowController: NSWindowController, NSWindowDelegate {
     private let accessNote = WelcomeWindowController.note(
         String(localized: "The App Store version can only see the disks and folders you choose. Choose your startup disk to let Arbor show all your files."), width: 536)
     private var refreshers: [() -> Void] = []
+    /// How the check boxes were set when the page opened.
+    private var shown = (finder: false, login: false)
 
     init() {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 600, height: 500), styleMask: [.titled, .closable], backing: .buffered, defer: false)
@@ -49,8 +57,11 @@ final class WelcomeWindowController: NSWindowController, NSWindowDelegate {
 
     func present() {
         UserDefaults.standard.set(true, forKey: Welcome.shownKey)
-        finderBox.state = isFileViewer ? .on : .off
-        loginBox.state = LoginItem.isEnabled ? .on : .off
+        if window?.isVisible != true {
+            shown = (isFileViewer, LoginItem.isEnabled)
+            finderBox.state = shown.finder ? .on : .off
+            loginBox.state = shown.login ? .on : .off
+        }
         refresh()
         if let window, !window.isVisible {
             window.contentView?.layoutSubtreeIfNeeded()
@@ -237,15 +248,15 @@ final class WelcomeWindowController: NSWindowController, NSWindowDelegate {
     // MARK: Finish
 
     private func finish() {
-        let useArbor = finderBox.state == .on
-        let openAtLogin = loginBox.state == .on
+        let useArbor = Welcome.change(shown: shown.finder, now: finderBox.state == .on, live: isFileViewer)
+        let openAtLogin = Welcome.change(shown: shown.login, now: loginBox.state == .on, live: LoginItem.isEnabled)
         window?.close()
-        if Edition.canSetDefaultFolderViewer, useArbor != isFileViewer {
+        if Edition.canSetDefaultFolderViewer, let useArbor {
             DefaultFileManager.make(useArbor ? Bundle.main.bundleURL : DefaultFileManager.finder) { error in
                 if let error { FileOperationService.shared.present(error, window: AppDelegate.shared.frontmostBrowser?.view.window) }
             }
         }
-        if openAtLogin != LoginItem.isEnabled, let problem = LoginItem.set(openAtLogin) {
+        if let openAtLogin, let problem = LoginItem.set(openAtLogin) {
             let alert = NSAlert()
             alert.messageText = String(localized: "Arbor couldn't change Open at login.")
             alert.informativeText = problem

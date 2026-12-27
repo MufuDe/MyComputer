@@ -632,7 +632,7 @@ final class ArchiveAndTemplateTests: XCTestCase {
         controller.tableView.frame = NSRect(x: 0, y: 0, width: 1200, height: 400)
         controller.tableView.layoutSubtreeIfNeeded()
 
-        let rightEdge = controller.tableView.contentRightEdge
+        let rightEdge = controller.tableView.contentSpan.upperBound
         XCTAssertGreaterThan(rightEdge, 100)
         XCTAssertEqual(controller.tableView.hitRow(at: NSPoint(x: 50, y: 12)), 0)
         XCTAssertEqual(controller.tableView.hitRow(at: NSPoint(x: rightEdge - 2, y: 12)), 0)

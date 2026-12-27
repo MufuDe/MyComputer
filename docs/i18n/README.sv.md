@@ -78,7 +78,7 @@ Att byta från Windows till macOS innebär ofta att man måste lära om årtiond
 ## Funktioner
 
 ### Fönster och navigering
-- **Nativa macOS-flikar och Dubbelpanel** – `⌘T`, `+` i flikfältet, `⇧⌘T` Öppna stängd flik igen, `⇧⌘D` Duplicera flik, Stäng andra flikar eller **mittenklicka** på valfri mapp; stäng av flikar i Inställningar om du föredrar ett fönster per mapp. Dela valfritt fönster sida vid sida med `⌥⌘2` (`F6` flyttar fokus), eller slå på den klassiska **menyraden i fönstret** under namnlisten.
+- **Nativa macOS-flikar och Dubbelpanel** – `⌘T`, `+` i flikfältet, `⇧⌘T` Öppna stängd flik igen, Duplicera flik, Stäng andra flikar eller **mittenklicka** på valfri mapp; stäng av flikar i Inställningar om du föredrar ett fönster per mapp. Dela valfritt fönster sida vid sida med `⌥⌘2` (`F6` flyttar fokus), eller slå på den klassiska **menyraden i fönstret** under namnlisten.
 - **Sökvägsfält med direktinmatning** – Knapparna Tillbaka, Framåt, Upp och Uppdatera; klickbara sökvägssegment med undermappsmenyer; automatisk `«`-meny när sökvägen inte får plats; högerklicka på Tillbaka/Framåt för historik. Klicka på ett tomt område (eller tryck `⌘L` / `⌥D` / `F4`) för att skriva sökvägar med automatisk komplettering av mappar (`~`, relativa sökvägar, sökvägar inom citattecken, `This Mac`, `Trash`, `\\server\share`, `smb://…`) eller kör `cmd` / `zsh` för att öppna Terminal i den aktuella mappen.
 - **Sökning och filter med Spotlight** – Söker i den aktuella mappen och dess undermappar medan du skriver med hjälp av Spotlight (`MDQuery`), med automatisk reserv i filsystemet för oindexerade volymer, dolda objekt och ZIP-arkiv. Stöder jokertecken (`*.pdf`, `IMG_????.jpg`) och filtersyntax (`kind:image`, `ext:pdf`, `tag:Red`, `size:>10MB`, `modified:week`).
 - **Navigeringsfönster och Papperskorgen** – Startsida, iCloud Drive, fästa mappar i Snabbåtkomst, ofta använda mappar, Den här Macen › enheter › mappar och **Papperskorgen** (bläddra bland borttagna objekt, **Lägg tillbaka** till ursprungsmappen, dra och släpp till papperskorgen och **Töm papperskorgen…**).
@@ -145,7 +145,7 @@ Utforskarens kortkommandon fungerar tillsammans med de vanliga Mac-kortkommandon
 | Byt layout (1…8) / zooma | `⌃⇧1`…`8` | `⌘+` / `⌘−` |
 | Anslut till server | | `⌘K` |
 | Första / sista objektet | `Home` / `End` | |
-| Ny / öppna igen / duplicera / stäng flik | | `⌘T` / `⇧⌘T` / `⇧⌘D` / `⌘W` |
+| Ny / öppna igen / duplicera / stäng flik | | `⌘T` / `⇧⌘T` / — / `⌘W` |
 | Den här Macen / Startsida / Dolda objekt | | `⇧⌘C` / `⇧⌘H` / `⇧⌘.` |
 
 ---

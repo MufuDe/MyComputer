@@ -78,7 +78,7 @@ Windows'tan macOS'e geçmek, çoğu zaman yıllar içinde oturmuş dosya yöneti
 ## Özellikler
 
 ### Pencere ve Gezinti
-- **Yerel macOS sekmeleri ve Çift Bölme modu** — `⌘T`, sekme çubuğundaki `+`, `⇧⌘T` Kapatılan Sekmeyi Yeniden Aç, `⇧⌘D` Sekmeyi Çoğalt, Diğer Sekmeleri Kapat veya herhangi bir klasöre **orta tıklama**; tek klasörlü pencereleri tercih ediyorsanız sekmeleri Ayarlar'dan kapatabilirsiniz. Herhangi bir pencereyi `⌥⌘2` ile yan yana bölün (`F6` odağı değiştirir) veya başlık çubuğunun altında isteğe bağlı klasik **pencere içi menü çubuğunu** etkinleştirin.
+- **Yerel macOS sekmeleri ve Çift Bölme modu** — `⌘T`, sekme çubuğundaki `+`, `⇧⌘T` Kapatılan Sekmeyi Yeniden Aç, Sekmeyi Çoğalt, Diğer Sekmeleri Kapat veya herhangi bir klasöre **orta tıklama**; tek klasörlü pencereleri tercih ediyorsanız sekmeleri Ayarlar'dan kapatabilirsiniz. Herhangi bir pencereyi `⌥⌘2` ile yan yana bölün (`F6` odağı değiştirir) veya başlık çubuğunun altında isteğe bağlı klasik **pencere içi menü çubuğunu** etkinleştirin.
 - **Doğrudan yazılabilen içerik haritası adres çubuğu** — Geri, İleri, Yukarı ve Yenile düğmeleri; alt klasör açılır menüleri olan tıklanabilir yol parçaları; otomatik `«` taşma menüsü; geçmiş için Geri/İleri'ye sağ tıklama. Boş alana tıklayarak (veya `⌘L` / `⌥D` / `F4` tuşlarına basarak) satır içi klasör otomatik tamamlamasıyla yol yazın (`~`, göreli yollar, tırnak içindeki yollar, `This Mac`, `Trash`, `\\server\share`, `smb://…`) ya da geçerli klasörde Terminal'i açmak için `cmd` / `zsh` çalıştırın.
 - **Spotlight destekli arama ve filtreler** — Siz yazarken Spotlight (`MDQuery`) ile geçerli klasörü ve alt klasörlerini arar; dizine eklenmemiş birimler, gizli öğeler ve ZIP arşivleri için otomatik olarak dosya sistemi aramasına geçer. Joker karakterleri (`*.pdf`, `IMG_????.jpg`) ve filtre söz dizimini (`kind:image`, `ext:pdf`, `tag:Red`, `size:>10MB`, `modified:week`) destekler.
 - **Gezinti bölmesi ve Çöp Sepeti** — Giriş, iCloud Drive, sabitlenmiş Hızlı erişim klasörleri, sık kullanılan klasörler, Bu Mac › sürücüler › klasörler ve **Çöp Sepeti** (silinen öğelere göz atın, **Geri Koy** ile özgün klasöre geri taşıyın, sürükleyip bırakarak çöpe atın ve **Çöp Sepetini Boşalt…**).
@@ -145,7 +145,7 @@ Gezgin kısayolları standart Mac kısayollarıyla birlikte çalışır (Mac kla
 | Düzeni değiştir (1…8) / yakınlaştır | `⌃⇧1`…`8` | `⌘+` / `⌘−` |
 | Sunucuya Bağlan | | `⌘K` |
 | İlk / Son öğe | `Home` / `End` | |
-| Yeni / yeniden aç / çoğalt / kapat (sekme) | | `⌘T` / `⇧⌘T` / `⇧⌘D` / `⌘W` |
+| Yeni / yeniden aç / çoğalt / kapat (sekme) | | `⌘T` / `⇧⌘T` / — / `⌘W` |
 | Bu Mac / Giriş / Gizli öğeler | | `⇧⌘C` / `⇧⌘H` / `⇧⌘.` |
 
 ---

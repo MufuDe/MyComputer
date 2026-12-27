@@ -78,7 +78,7 @@ Switching from Windows to macOS often means relearning decades of file-managemen
 ## Features
 
 ### Window & Navigation
-- **Native macOS tabs & Dual-Pane mode** — `⌘T`, tab bar `+`, `⇧⌘T` Reopen Closed Tab, `⇧⌘D` Duplicate Tab, Close Other Tabs, or **middle-click** any folder; toggle tabs off in Settings if you prefer single-folder windows. Split any window side-by-side with `⌥⌘2` (`F6` switches focus), or enable the optional classic **in-window menu bar** below the title bar.
+- **Native macOS tabs & Dual-Pane mode** — `⌘T`, tab bar `+`, `⇧⌘T` Reopen Closed Tab, Duplicate Tab, Close Other Tabs, or **middle-click** any folder; toggle tabs off in Settings if you prefer single-folder windows. Split any window side-by-side with `⌥⌘2` (`F6` switches focus), or enable the optional classic **in-window menu bar** below the title bar.
 - **Direct-input breadcrumb address bar** — Back, Forward, Up, and Refresh buttons; clickable path segments with subfolder dropdowns; automatic `«` overflow menu; right-click Back/Forward for history. Click empty space (or press `⌘L` / `⌥D` / `F4`) to type paths with inline folder autocomplete (`~`, relative paths, quoted paths, `This Mac`, `Trash`, `\\server\share`, `smb://…`) or run `cmd` / `zsh` to open Terminal in the current folder.
 - **Spotlight-backed search & filters** — Searches the current folder and subfolders as you type using Spotlight (`MDQuery`) with automatic filesystem fallback for unindexed volumes, hidden items, and ZIP archives. Supports wildcards (`*.pdf`, `IMG_????.jpg`) and filter syntax (`kind:image`, `ext:pdf`, `tag:Red`, `size:>10MB`, `modified:week`).
 - **Navigation pane & Trash** — Home, iCloud Drive, pinned Quick access folders, frequent folders, This Mac › drives › folders, and **Trash** (browse deleted items, **Put Back** to original folder, drag-and-drop to trash, and **Empty Trash…**).
@@ -145,7 +145,7 @@ Explorer shortcuts work alongside standard Mac shortcuts (on a Mac keyboard, Alt
 | Switch layout (1…8) / zoom | `⌃⇧1`…`8` | `⌘+` / `⌘−` |
 | Connect to Server | | `⌘K` |
 | First / Last item | `Home` / `End` | |
-| New / reopen / duplicate / close tab | | `⌘T` / `⇧⌘T` / `⇧⌘D` / `⌘W` |
+| New / reopen / duplicate / close tab | | `⌘T` / `⇧⌘T` / — / `⌘W` |
 | This Mac / Home / Hidden items | | `⇧⌘C` / `⇧⌘H` / `⇧⌘.` |
 
 ---

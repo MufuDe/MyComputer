@@ -78,7 +78,7 @@ Passare da Windows a macOS spesso significa dover reimparare abitudini di gestio
 ## Funzionalità
 
 ### Finestre e navigazione
-- **Pannelli nativi di macOS e modalità Doppio riquadro** — `⌘T`, il pulsante `+` della barra dei pannelli, `⇧⌘T` Riapri pannello chiuso, `⇧⌘D` Duplica pannello, Chiudi altri pannelli, oppure **clic con il tasto centrale** su qualsiasi cartella; se preferisci finestre con una sola cartella, puoi disattivare i pannelli nelle Impostazioni. Dividi qualsiasi finestra in due affiancate con `⌥⌘2` (`F6` sposta lo stato attivo), oppure attiva la classica **barra dei menu nella finestra**, facoltativa, sotto la barra del titolo.
+- **Pannelli nativi di macOS e modalità Doppio riquadro** — `⌘T`, il pulsante `+` della barra dei pannelli, `⇧⌘T` Riapri pannello chiuso, Duplica pannello, Chiudi altri pannelli, oppure **clic con il tasto centrale** su qualsiasi cartella; se preferisci finestre con una sola cartella, puoi disattivare i pannelli nelle Impostazioni. Dividi qualsiasi finestra in due affiancate con `⌥⌘2` (`F6` sposta lo stato attivo), oppure attiva la classica **barra dei menu nella finestra**, facoltativa, sotto la barra del titolo.
 - **Barra degli indirizzi a percorso con digitazione diretta** — pulsanti Indietro, Avanti, Su e Aggiorna; segmenti del percorso cliccabili con menu a discesa delle sottocartelle; menu di overflow `«` automatico; clic destro su Indietro/Avanti per la cronologia. Fai clic su uno spazio vuoto (o premi `⌘L` / `⌥D` / `F4`) per digitare percorsi con completamento automatico delle cartelle (`~`, percorsi relativi, percorsi tra virgolette, `This Mac`, `Trash`, `\\server\share`, `smb://…`) oppure esegui `cmd` / `zsh` per aprire il Terminale nella cartella corrente.
 - **Ricerca e filtri basati su Spotlight** — cerca nella cartella corrente e nelle sottocartelle mentre digiti tramite Spotlight (`MDQuery`), con ripiego automatico sul file system per volumi non indicizzati, elementi nascosti e archivi ZIP. Supporta caratteri jolly (`*.pdf`, `IMG_????.jpg`) e sintassi di filtro (`kind:image`, `ext:pdf`, `tag:Red`, `size:>10MB`, `modified:week`).
 - **Riquadro di spostamento e Cestino** — Home, iCloud Drive, cartelle fissate in Accesso rapido, cartelle usate di frequente, Questo Mac › unità › cartelle e **Cestino** (sfoglia gli elementi eliminati, **Ripristina** nella cartella originale, trascina nel Cestino e **Svuota Cestino…**).
@@ -145,7 +145,7 @@ Le scorciatoie di Esplora file funzionano insieme a quelle standard del Mac (su 
 | Cambia layout (1…8) / zoom | `⌃⇧1`…`8` | `⌘+` / `⌘−` |
 | Connessione al server | | `⌘K` |
 | Primo / ultimo elemento | `Home` / `End` | |
-| Nuovo / riapri / duplica / chiudi pannello | | `⌘T` / `⇧⌘T` / `⇧⌘D` / `⌘W` |
+| Nuovo / riapri / duplica / chiudi pannello | | `⌘T` / `⇧⌘T` / — / `⌘W` |
 | Questo Mac / Home / Elementi nascosti | | `⇧⌘C` / `⇧⌘H` / `⇧⌘.` |
 
 ---

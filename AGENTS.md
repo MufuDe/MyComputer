@@ -20,7 +20,7 @@ adding or removing a source file**, or the new file won't compile.
 
 ```bash
 make run        # xcodegen + Debug build + open
-make test       # unit tests (ArborTests, 153 tests in ArborTests/)
+make test       # unit tests (ArborTests, 164 tests in ArborTests/)
 xcodebuild -project Arbor.xcodeproj -scheme "Arbor App Store" -configuration Release build
 build/DerivedData/Build/Products/Debug/Arbor.app/Contents/MacOS/Arbor /some/folder   # open at a folder
 ```
@@ -100,6 +100,9 @@ packaging/        homebrew/arbor.rb (cask template)
     permission boxes keep setuid, setgid and sticky (`PropertiesDraft.mode`).
   - Multi-step renames use `applyAllOrNothing` (rolls back on failure). Independent batches (Delete,
     Undo) use `continueOnError` so one bad item doesn't lose the rest.
+- **Free space:** macOS reports 0 "important usage" space on FAT32 and exFAT, so read it through `VolumeInfo.available`.
+- **Search never downloads cloud files:** contents are skipped for files with the dataless flag (`SearchService.isOnlyInCloud`).
+- **Saved disk access** (`SandboxAccess`): a bookmark that can't be opened stays saved and is tried again when a drive mounts.
 - **Default file manager.** `DefaultFileManager` sets the global `NSFileViewer` default (what other apps'
   "Show in Finder" opens) and asks Launch Services to open `public.folder` with Arbor. Recent macOS refuses
   the folder part with `paramErr` (-50), so treat that as expected, not as an error.
@@ -172,7 +175,8 @@ packaging/        homebrew/arbor.rb (cask template)
   the store edition it replaces the bare disk-access panel at first launch.
 - **Right-to-left:** AppKit doesn't mirror an app that only runs in Arabic, so `TextDirection.applyAtLaunch`
   writes or removes `AppleTextDirection` and `NSForceRightToLeftWritingDirection` before AppKit starts. Views laid
-  out by hand must check `userInterfaceLayoutDirection`; use `chevron.forward` / `arrow.backward` symbols.
+  out by hand must check `isRightToLeft`, text needs `leadingAlignment` (not `.left` or `.natural`), and nothing may assume the
+  first table column is on the left (`ExplorerTableView.contentSpan`). Use `chevron.forward` / `arrow.backward` symbols.
 - **Window buttons:** `.windowsCaptionButtons` (off by default) hides the traffic lights and adds
   `CaptionButtonsController`, a `.trailing` title-bar accessory drawn like Windows 11. Its
   `layoutAttribute` must be set in `init` — set later, AppKit adds an empty band under the title bar.
@@ -209,7 +213,7 @@ packaging/        homebrew/arbor.rb (cask template)
   dual pane, otherwise cycles address bar → navigation pane → file list (`FocusArea`). This Mac's tiles
   take arrow keys and type-to-select (`TileNavigation`) and are VoiceOver buttons.
 - **Settings** are `FolderOption` cases (raw value = UserDefaults key). Folder Options edits a draft
-  and applies on OK/Apply. Option changes post `.arborPreferencesChanged`.
+  and applies on OK/Apply only what was edited there (`FolderOptionsDraft.rebased`), so changes made elsewhere survive. Option changes post `.arborPreferencesChanged`.
 - **Never use `homeDirectoryForCurrentUser` or `urls(for:in: .userDomainMask)` directly** — in the
   sandboxed build they point into the app container. Use `FileManager.realHomeDirectory` and
   `userFolderURL(_:)`.

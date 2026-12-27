@@ -591,13 +591,22 @@ enum SearchService {
         if matcher.matches(url.lastPathComponent) { return true }
         let ext = url.pathExtension.lowercased()
         if options.includeCompressedFiles, ext == "zip" {
-            return zipEntryNames(url).contains { matcher.matches(($0 as NSString).lastPathComponent) }
+            return !isOnlyInCloud(url) && zipEntryNames(url).contains { matcher.matches(($0 as NSString).lastPathComponent) }
         }
-        if options.searchContents, !matcher.usesWildcards, isSearchableText(url) {
+        if options.searchContents, !matcher.usesWildcards, !isOnlyInCloud(url), isSearchableText(url) {
             return fileContains(url, text: matcher.query)
         }
         return false
     }
+
+    /// Whether the file's contents are still in iCloud (or another cloud drive). Reading them would
+    /// download the file, so a search looks only at the name of such a file.
+    static func isOnlyInCloud(_ url: URL) -> Bool {
+        var info = stat()
+        return lstat(url.path, &info) == 0 && isOnlyInCloud(flags: info.st_flags)
+    }
+
+    static func isOnlyInCloud(flags: UInt32) -> Bool { flags & UInt32(SF_DATALESS) != 0 }
 
     static func isSearchableText(_ url: URL) -> Bool {
         guard let values = try? url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey, .contentTypeKey]),
@@ -644,6 +653,13 @@ struct VolumeInfo: Hashable {
     var format: String? = nil
 
     var usedCapacity: Int64 { max(0, totalCapacity - availableCapacity) }
+
+    /// The free space to show. The "important usage" figure counts what macOS can clear on demand, but it
+    /// is 0 (not missing) on drives that don't have it, such as FAT32 and exFAT, so 0 means "ask the plain one".
+    static func available(important: Int64?, plain: Int?) -> Int64 {
+        if let important, important > 0 { return important }
+        return Int64(plain ?? 0)
+    }
 
     /// Explorer's "Type" for a drive.
     var typeDescription: String {
@@ -749,8 +765,8 @@ enum VolumeService {
         guard let urls = FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: allKeys, options: [.skipHiddenVolumes]) else { return [] }
         let volumes: [VolumeInfo] = urls.compactMap { url in
             guard let values = try? url.resourceValues(forKeys: Set(allKeys)), values.volumeIsBrowsable ?? true else { return nil }
-            let important = values.volumeAvailableCapacityForImportantUsage
-            let available = important.map { $0 } ?? Int64(values.volumeAvailableCapacity ?? 0)
+            let available = VolumeInfo.available(
+                important: values.volumeAvailableCapacityForImportantUsage, plain: values.volumeAvailableCapacity)
             let isRoot = values.volumeIsRootFileSystem ?? (url.pathKey == "/")
             let isNetwork = !(values.volumeIsLocal ?? true)
             let isEjectable = (values.volumeIsEjectable ?? false) || (values.volumeIsRemovable ?? false)

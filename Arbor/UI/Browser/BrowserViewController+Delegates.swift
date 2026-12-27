@@ -273,7 +273,7 @@ extension BrowserViewController: ItemPresenterDelegate {
         guard destination.isFileURL else { return [] }
         if destination.isTrashFolder {
             let urls = DragDrop.fileURLs(from: info)
-            guard !urls.isEmpty, urls.allSatisfy({ !$0.parentFolder.isTrashFolder && !DragDrop.isProtected($0) }) else { return [] }
+            guard !urls.isEmpty, urls.allSatisfy({ !$0.isInTrashFolder && !DragDrop.isProtected($0) }) else { return [] }
             return .move
         }
         if Self.isInsideTrash(destination) { return [] }
@@ -299,7 +299,7 @@ extension BrowserViewController: ItemPresenterDelegate {
         let urls = DragDrop.fileURLs(from: info)
         guard operation != [] else { return false }
         if destination.isTrashFolder {
-            let removable = urls.filter { !$0.parentFolder.isTrashFolder && !DragDrop.isProtected($0) }
+            let removable = urls.filter { !$0.isInTrashFolder && !DragDrop.isProtected($0) }
             guard !removable.isEmpty else { return false }
             DispatchQueue.main.async { [weak self] in
                 FileOperationService.shared.trash(removable, window: self?.view.window)

@@ -78,7 +78,7 @@ Wer von Windows zu macOS wechselt, muss oft jahrzehntelang eingeübte Handgriffe
 ## Funktionen
 
 ### Fenster & Navigation
-- **Native macOS-Tabs & zweispaltige Ansicht** – `⌘T`, `+` in der Tableiste, `⇧⌘T` Geschlossenen Tab wieder öffnen, `⇧⌘D` Tab duplizieren, Andere Tabs schließen oder ein **Mittelklick** auf einen beliebigen Ordner; wer lieber Fenster mit nur einem Ordner möchte, schaltet Tabs in den Einstellungen aus. Teilen Sie jedes Fenster mit `⌥⌘2` in zwei Bereiche nebeneinander (`F6` wechselt den Fokus), oder aktivieren Sie die klassische **Menüleiste im Fenster** unterhalb der Titelleiste.
+- **Native macOS-Tabs & zweispaltige Ansicht** – `⌘T`, `+` in der Tableiste, `⇧⌘T` Geschlossenen Tab wieder öffnen, Tab duplizieren, Andere Tabs schließen oder ein **Mittelklick** auf einen beliebigen Ordner; wer lieber Fenster mit nur einem Ordner möchte, schaltet Tabs in den Einstellungen aus. Teilen Sie jedes Fenster mit `⌥⌘2` in zwei Bereiche nebeneinander (`F6` wechselt den Fokus), oder aktivieren Sie die klassische **Menüleiste im Fenster** unterhalb der Titelleiste.
 - **Adressleiste mit Pfadsegmenten und Direkteingabe** – Schaltflächen für Zurück, Vorwärts, Nach oben und Aktualisieren; anklickbare Pfadsegmente mit Unterordner-Menüs; automatisches Überlaufmenü `«`; Rechtsklick auf Zurück/Vorwärts zeigt den Verlauf. Klicken Sie auf eine freie Stelle (oder drücken Sie `⌘L` / `⌥D` / `F4`), um Pfade mit Ordner-Autovervollständigung einzugeben (`~`, relative Pfade, Pfade in Anführungszeichen, `This Mac`, `Trash`, `\\server\share`, `smb://…`), oder geben Sie `cmd` / `zsh` ein, um Terminal im aktuellen Ordner zu öffnen.
 - **Suche & Filter auf Basis von Spotlight** – Durchsucht den aktuellen Ordner samt Unterordnern schon während der Eingabe mit Spotlight (`MDQuery`) und greift bei nicht indizierten Volumes, ausgeblendeten Elementen und ZIP-Archiven automatisch auf das Dateisystem zurück. Unterstützt Platzhalter (`*.pdf`, `IMG_????.jpg`) und Filtersyntax (`kind:image`, `ext:pdf`, `tag:Red`, `size:>10MB`, `modified:week`).
 - **Navigationsbereich & Papierkorb** – Start, iCloud Drive, an den Schnellzugriff angeheftete Ordner, häufig verwendete Ordner, Dieser Mac › Laufwerke › Ordner sowie **Papierkorb** (gelöschte Elemente durchsuchen, **Zurücklegen** an den ursprünglichen Ort, per Drag & Drop in den Papierkorb legen und **Papierkorb leeren…**).
@@ -145,7 +145,7 @@ Explorer-Kurzbefehle funktionieren zusätzlich zu den üblichen Mac-Kurzbefehlen
 | Layout wechseln (1…8) / Zoom | `⌃⇧1`…`8` | `⌘+` / `⌘−` |
 | Mit Server verbinden | | `⌘K` |
 | Erstes / letztes Element | `Home` / `End` | |
-| Neuer Tab / wieder öffnen / duplizieren / Tab schließen | | `⌘T` / `⇧⌘T` / `⇧⌘D` / `⌘W` |
+| Neuer Tab / wieder öffnen / duplizieren / Tab schließen | | `⌘T` / `⇧⌘T` / — / `⌘W` |
 | Dieser Mac / Start / Ausgeblendete Elemente | | `⇧⌘C` / `⇧⌘H` / `⇧⌘.` |
 
 ---

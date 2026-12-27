@@ -116,7 +116,7 @@ extension BrowserViewController {
         }
 
         // Items inside the Trash / Recycle Bin
-        if location.isTrash || urls.allSatisfy({ $0.parentFolder.isTrashFolder }) {
+        if location.isTrash || urls.allSatisfy(\.isInTrashFolder) {
             let putBack = menuItem(String(localized: "Put Back"), #selector(putBackSelection(_:)), symbol: "arrow.uturn.backward.circle", urls: urls)
             putBack.attributedTitle = NSAttributedString(string: putBack.title, attributes: [.font: NSFont.boldSystemFont(ofSize: NSFont.systemFontSize)])
             menu.addItem(putBack)

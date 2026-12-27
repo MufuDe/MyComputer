@@ -786,7 +786,7 @@ final class IconItemView: NSView {
             title,
             underline: display.underlines(hovered: isHovered),
             font: .systemFont(ofSize: 12),
-            alignment: grid ? .center : .left,
+            alignment: grid ? .center : leadingAlignment,
             lineBreak: grid ? .byWordWrapping : .byTruncatingTail
         )
         checkBox.isHidden = !display.showsCheckBox(selected: isSelected, hovered: isHovered)
@@ -802,10 +802,11 @@ final class IconItemView: NSView {
             titleField.maximumNumberOfLines = 2
             titleField.lineBreakMode = .byWordWrapping
         case .row, .tile, .content:
-            titleField.alignment = .left
+            titleField.alignment = leadingAlignment
             titleField.maximumNumberOfLines = 1
             titleField.lineBreakMode = .byTruncatingTail
         }
+        for field in [detailField, secondDetailField, dateField] { field.alignment = leadingAlignment }
         detailField.isHidden = style != .tile && style != .content
         secondDetailField.isHidden = style != .tile && style != .content
         dateField.isHidden = style != .content
@@ -848,6 +849,8 @@ final class IconItemView: NSView {
                     )
                 }
             }
+            // Everything above is placed for left to right; Arabic gets the mirror image.
+            if isRightToLeft { subviews.forEach { $0.frame.origin.x = bounds.width - $0.frame.maxX } }
             toolTipSource.install(on: self)
         }
         let b = bounds

@@ -78,7 +78,7 @@ Overstappen van Windows naar macOS betekent vaak dat je tientallen jaren aan gew
 ## Functies
 
 ### Vensters en navigatie
-- **Native macOS-tabbladen en Dubbel deelvenster** — `⌘T`, de `+` in de tabbladbalk, `⇧⌘T` Gesloten tabblad opnieuw openen, `⇧⌘D` Tabblad dupliceren, Andere tabbladen sluiten, of **middelklik** op een willekeurige map; schakel tabbladen uit in Instellingen als je liever vensters met één map gebruikt. Splits elk venster in twee naast elkaar met `⌥⌘2` (`F6` wisselt de focus), of schakel de optionele klassieke **menubalk in het venster** onder de titelbalk in.
+- **Native macOS-tabbladen en Dubbel deelvenster** — `⌘T`, de `+` in de tabbladbalk, `⇧⌘T` Gesloten tabblad opnieuw openen, Tabblad dupliceren, Andere tabbladen sluiten, of **middelklik** op een willekeurige map; schakel tabbladen uit in Instellingen als je liever vensters met één map gebruikt. Splits elk venster in twee naast elkaar met `⌥⌘2` (`F6` wisselt de focus), of schakel de optionele klassieke **menubalk in het venster** onder de titelbalk in.
 - **Padbalk met directe invoer** — knoppen Terug, Vooruit, Omhoog en Vernieuwen; klikbare padonderdelen met vervolgkeuzelijsten voor submappen; automatisch overloopmenu `«`; rechtsklik op Terug/Vooruit voor de geschiedenis. Klik op een lege plek (of druk op `⌘L` / `⌥D` / `F4`) om paden te typen met automatische aanvulling van mappen (`~`, relatieve paden, paden tussen aanhalingstekens, `This Mac`, `Trash`, `\\server\share`, `smb://…`) of voer `cmd` / `zsh` uit om Terminal in de huidige map te openen.
 - **Zoeken en filteren met Spotlight** — doorzoekt de huidige map en submappen terwijl je typt via Spotlight (`MDQuery`), met automatisch terugvallen op het bestandssysteem voor niet-geïndexeerde volumes, verborgen items en ZIP-archieven. Ondersteunt jokertekens (`*.pdf`, `IMG_????.jpg`) en filtersyntaxis (`kind:image`, `ext:pdf`, `tag:Red`, `size:>10MB`, `modified:week`).
 - **Navigatiedeelvenster en Prullenmand** — Start, iCloud Drive, aan Snelle toegang vastgemaakte mappen, vaak gebruikte mappen, Deze Mac › stations › mappen, en **Prullenmand** (verwijderde items bekijken, **Zet terug** naar de oorspronkelijke map, slepen naar de prullenmand en **Prullenmand legen…**).
@@ -145,7 +145,7 @@ Sneltoetsen van Verkenner werken naast de standaardsneltoetsen van de Mac (op ee
 | Indeling wisselen (1…8) / zoomen | `⌃⇧1`…`8` | `⌘+` / `⌘−` |
 | Verbinden met server | | `⌘K` |
 | Eerste / laatste item | `Home` / `End` | |
-| Tabblad nieuw / opnieuw openen / dupliceren / sluiten | | `⌘T` / `⇧⌘T` / `⇧⌘D` / `⌘W` |
+| Tabblad nieuw / opnieuw openen / dupliceren / sluiten | | `⌘T` / `⇧⌘T` / — / `⌘W` |
 | Deze Mac / Start / Verborgen items | | `⇧⌘C` / `⇧⌘H` / `⇧⌘.` |
 
 ---

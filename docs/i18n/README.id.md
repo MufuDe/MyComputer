@@ -78,7 +78,7 @@ Beralih dari Windows ke macOS sering kali berarti mempelajari ulang kebiasaan me
 ## Fitur
 
 ### Jendela & Navigasi
-- **Tab macOS native & mode Panel Ganda** — `⌘T`, tombol `+` di bilah tab, `⇧⌘T` Buka Kembali Tab yang Ditutup, `⇧⌘D` Duplikat Tab, Tutup Tab Lainnya, atau **klik tengah** pada folder mana pun; matikan tab di Pengaturan jika Anda lebih suka satu folder per jendela. Bagi jendela mana pun menjadi dua berdampingan dengan `⌥⌘2` (`F6` memindahkan fokus), atau aktifkan **bilah menu di dalam jendela** klasik (opsional) di bawah bilah judul.
+- **Tab macOS native & mode Panel Ganda** — `⌘T`, tombol `+` di bilah tab, `⇧⌘T` Buka Kembali Tab yang Ditutup, Duplikat Tab, Tutup Tab Lainnya, atau **klik tengah** pada folder mana pun; matikan tab di Pengaturan jika Anda lebih suka satu folder per jendela. Bagi jendela mana pun menjadi dua berdampingan dengan `⌥⌘2` (`F6` memindahkan fokus), atau aktifkan **bilah menu di dalam jendela** klasik (opsional) di bawah bilah judul.
 - **Bilah alamat breadcrumb dengan input langsung** — Tombol Kembali, Maju, Naik, dan Segarkan; segmen jalur yang dapat diklik dengan dropdown subfolder; menu luapan `«` otomatis; klik kanan Kembali/Maju untuk melihat riwayat. Klik ruang kosong (atau tekan `⌘L` / `⌥D` / `F4`) untuk mengetik jalur dengan pelengkapan otomatis folder (`~`, jalur relatif, jalur bertanda kutip, `This Mac`, `Trash`, `\\server\share`, `smb://…`), atau jalankan `cmd` / `zsh` untuk membuka Terminal di folder saat ini.
 - **Pencarian & filter berbasis Spotlight** — Mencari di folder saat ini beserta subfoldernya sambil Anda mengetik menggunakan Spotlight (`MDQuery`), dengan fallback otomatis ke sistem file untuk volume yang tidak diindeks, item tersembunyi, dan arsip ZIP. Mendukung wildcard (`*.pdf`, `IMG_????.jpg`) dan sintaks filter (`kind:image`, `ext:pdf`, `tag:Red`, `size:>10MB`, `modified:week`).
 - **Panel navigasi & Tong Sampah** — Beranda, iCloud Drive, folder Akses cepat yang disematkan, folder yang sering dibuka, Mac Ini › drive › folder, dan **Tong Sampah** (jelajahi item yang dihapus, **Kembalikan** ke folder asalnya, seret dan lepas ke Tong Sampah, dan **Kosongkan Tong Sampah…**).
@@ -145,7 +145,7 @@ Pintasan Explorer berfungsi berdampingan dengan pintasan Mac standar (pada papan
 | Ganti tata letak (1…8) / zoom | `⌃⇧1`…`8` | `⌘+` / `⌘−` |
 | Hubungkan ke Server | | `⌘K` |
 | Item pertama / terakhir | `Home` / `End` | |
-| Tab baru / buka kembali / duplikat / tutup | | `⌘T` / `⇧⌘T` / `⇧⌘D` / `⌘W` |
+| Tab baru / buka kembali / duplikat / tutup | | `⌘T` / `⇧⌘T` / — / `⌘W` |
 | Mac Ini / Beranda / Item tersembunyi | | `⇧⌘C` / `⇧⌘H` / `⇧⌘.` |
 
 ---

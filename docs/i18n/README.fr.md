@@ -78,7 +78,7 @@ Passer de Windows à macOS oblige souvent à réapprendre des décennies d’aut
 ## Fonctionnalités
 
 ### Fenêtre et navigation
-- **Onglets macOS natifs et mode double volet** — `⌘T`, le bouton `+` de la barre d’onglets, `⇧⌘T` Rouvrir l’onglet fermé, `⇧⌘D` Dupliquer l’onglet, Fermer les autres onglets, ou un **clic du milieu** sur n’importe quel dossier ; désactivez les onglets dans les réglages si vous préférez des fenêtres à dossier unique. Scindez n’importe quelle fenêtre en deux volets côte à côte avec `⌥⌘2` (`F6` change de volet actif), ou activez la **barre de menus classique dans la fenêtre**, sous la barre de titre.
+- **Onglets macOS natifs et mode double volet** — `⌘T`, le bouton `+` de la barre d’onglets, `⇧⌘T` Rouvrir l’onglet fermé, Dupliquer l’onglet, Fermer les autres onglets, ou un **clic du milieu** sur n’importe quel dossier ; désactivez les onglets dans les réglages si vous préférez des fenêtres à dossier unique. Scindez n’importe quelle fenêtre en deux volets côte à côte avec `⌥⌘2` (`F6` change de volet actif), ou activez la **barre de menus classique dans la fenêtre**, sous la barre de titre.
 - **Barre d’adresse à saisie directe** — Boutons Précédent, Suivant, Monter et Actualiser ; segments de chemin cliquables avec menus déroulants des sous-dossiers ; menu de débordement `«` automatique ; clic droit sur Précédent/Suivant pour l’historique. Cliquez dans une zone vide (ou appuyez sur `⌘L` / `⌥D` / `F4`) pour saisir un chemin avec saisie semi-automatique des dossiers (`~`, chemins relatifs, chemins entre guillemets, `This Mac`, `Trash`, `\\server\share`, `smb://…`), ou tapez `cmd` / `zsh` pour ouvrir Terminal dans le dossier actuel.
 - **Recherche et filtres basés sur Spotlight** — Recherche dans le dossier actuel et ses sous-dossiers pendant la saisie via Spotlight (`MDQuery`), avec repli automatique sur le système de fichiers pour les volumes non indexés, les éléments masqués et les archives ZIP. Prend en charge les caractères génériques (`*.pdf`, `IMG_????.jpg`) et une syntaxe de filtres (`kind:image`, `ext:pdf`, `tag:Red`, `size:>10MB`, `modified:week`).
 - **Volet de navigation et Corbeille** — Accueil, iCloud Drive, dossiers épinglés dans l’Accès rapide, dossiers fréquents, Ce Mac › lecteurs › dossiers, et **Corbeille** (parcourez les éléments supprimés, **Remettre** dans le dossier d’origine, glisser-déposer vers la Corbeille et **Vider la Corbeille…**).
@@ -145,7 +145,7 @@ Les raccourcis de l’Explorateur fonctionnent en parallèle des raccourcis Mac 
 | Changer de disposition (1…8) / zoom | `⌃⇧1`…`8` | `⌘+` / `⌘−` |
 | Se connecter au serveur | | `⌘K` |
 | Premier / dernier élément | `Home` / `End` | |
-| Nouvel onglet / rouvrir / dupliquer / fermer l’onglet | | `⌘T` / `⇧⌘T` / `⇧⌘D` / `⌘W` |
+| Nouvel onglet / rouvrir / dupliquer / fermer l’onglet | | `⌘T` / `⇧⌘T` / — / `⌘W` |
 | Ce Mac / Accueil / Éléments masqués | | `⇧⌘C` / `⇧⌘H` / `⇧⌘.` |
 
 ---

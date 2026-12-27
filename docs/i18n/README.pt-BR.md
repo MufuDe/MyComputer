@@ -78,7 +78,7 @@ Trocar o Windows pelo macOS costuma significar reaprender décadas de memória m
 ## Recursos
 
 ### Janela e navegação
-- **Abas nativas do macOS e modo de painel duplo** — `⌘T`, o botão `+` da barra de abas, `⇧⌘T` Reabrir Aba Fechada, `⇧⌘D` Duplicar Aba, Fechar Outras Abas, ou **clique do meio** em qualquer pasta; desative as abas nos ajustes se preferir janelas com uma única pasta. Divida qualquer janela lado a lado com `⌥⌘2` (`F6` alterna o foco) ou ative a clássica **barra de menus dentro da janela**, abaixo da barra de título.
+- **Abas nativas do macOS e modo de painel duplo** — `⌘T`, o botão `+` da barra de abas, `⇧⌘T` Reabrir Aba Fechada, Duplicar Aba, Fechar Outras Abas, ou **clique do meio** em qualquer pasta; desative as abas nos ajustes se preferir janelas com uma única pasta. Divida qualquer janela lado a lado com `⌥⌘2` (`F6` alterna o foco) ou ative a clássica **barra de menus dentro da janela**, abaixo da barra de título.
 - **Barra de endereços com trilha de navegação e digitação direta** — Botões Voltar, Avançar, Acima e Atualizar; segmentos de caminho clicáveis com menus suspensos de subpastas; menu de excedentes `«` automático; clique com o botão direito em Voltar/Avançar para ver o histórico. Clique em um espaço vazio (ou pressione `⌘L` / `⌥D` / `F4`) para digitar caminhos com preenchimento automático de pastas (`~`, caminhos relativos, caminhos entre aspas, `This Mac`, `Trash`, `\\server\share`, `smb://…`) ou execute `cmd` / `zsh` para abrir o Terminal na pasta atual.
 - **Pesquisa e filtros com o Spotlight** — Pesquisa na pasta atual e nas subpastas enquanto você digita usando o Spotlight (`MDQuery`), com recurso automático ao sistema de arquivos para volumes não indexados, itens ocultos e arquivos ZIP. Aceita curingas (`*.pdf`, `IMG_????.jpg`) e sintaxe de filtros (`kind:image`, `ext:pdf`, `tag:Red`, `size:>10MB`, `modified:week`).
 - **Painel de navegação e Lixeira** — Início, iCloud Drive, pastas fixadas no Acesso rápido, pastas frequentes, Este Mac › unidades › pastas, e **Lixeira** (navegue pelos itens excluídos, use **Colocar de volta** para devolvê-los à pasta original, arraste e solte na Lixeira e **Esvaziar Lixeira…**).
@@ -145,7 +145,7 @@ Os atalhos do Explorador funcionam junto com os atalhos padrão do Mac (em um te
 | Trocar de layout (1…8) / zoom | `⌃⇧1`…`8` | `⌘+` / `⌘−` |
 | Conectar ao Servidor | | `⌘K` |
 | Primeiro / último item | `Home` / `End` | |
-| Nova aba / reabrir / duplicar / fechar aba | | `⌘T` / `⇧⌘T` / `⇧⌘D` / `⌘W` |
+| Nova aba / reabrir / duplicar / fechar aba | | `⌘T` / `⇧⌘T` / — / `⌘W` |
 | Este Mac / Início / Itens ocultos | | `⇧⌘C` / `⇧⌘H` / `⇧⌘.` |
 
 ---
