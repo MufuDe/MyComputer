@@ -8,7 +8,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1.1"
+    MARKETING_VERSION: "1.1.2"
     CURRENT_PROJECT_VERSION: "1"
     MACOSX_DEPLOYMENT_TARGET: "14.0"
 packages:
@@ -80,6 +80,8 @@ targets:
         SPARKLE_PUBLIC_KEY: ""
         ENABLE_APP_SANDBOX: NO
         ENABLE_HARDENED_RUNTIME: NO
+        # 自签名证书没有 Team ID，硬化运行时的库校验会拒绝内嵌的 Sparkle.framework。
+        CODE_SIGN_ENTITLEMENTS: Arbor/Resources/LocalSigning.entitlements
       configs:
         Release:
           # Notarization requires the hardened runtime.

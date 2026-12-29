@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- 本地自签名证书签名时，硬化运行时的库校验会因为「没有 Team ID」拒绝加载
+	     内嵌的 Sparkle.framework（报错写得像 Team ID 不一致，其实是没有可信团队身份）。
+	     关闭库校验即可让本地构建正常启动；对外分发走开发者证书 + 公证时不需要这一项。 -->
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
+</dict>
+</plist>

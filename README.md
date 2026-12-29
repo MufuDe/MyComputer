@@ -40,6 +40,7 @@
 
 ## 改动记录
 
+- **1.1.2** — 修 1.1.1 装好后打不开的问题：自签名证书没有 Team ID，硬化运行时的库校验会拒绝内嵌的 `Sparkle.framework`（报错写成 Team ID 不一致）。新增 `LocalSigning.entitlements` 关掉库校验，本机构建专用。
 - **1.1.1** — 改用本地自签名证书 `MyComputer Local Signing` 签名（`tools/make-signing-cert.sh` 一键生成）。ad-hoc 签名每次编译换一个 cdhash，系统当成换了个 App，权限要重新给；换成固定证书后指定要求变成 `identifier + 证书指纹`，重编译、重装都不再重新授权。顺便在无权限提示里补了一句「授予后请重新打开我的电脑」。
 - **1.1.0** — 无权限提示里加了「打开系统设置…」按钮（`PermissionGuidance`），点一下直达「隐私与安全性 › 文件与文件夹」；废纸篓读取失败的弹窗同样给了这个入口。消息组件 `ContentHostViewController.setMessage` 现在支持附带一个动作按钮。
 - **1.0.0** — 品牌改名、换图标、改 bundle id、补 en.lproj。
