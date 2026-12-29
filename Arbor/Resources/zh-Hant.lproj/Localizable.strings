@@ -637,3 +637,5 @@
 "Local Disk" = "本機磁碟";
 "Removable Disk" = "抽取式磁碟";
 "Network Drive" = "網路磁碟機";
+"Created %@" = "建立時間 %@";
+"Info" = "資訊";

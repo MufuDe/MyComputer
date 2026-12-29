@@ -1,0 +1,241 @@
+import AppKit
+import Quartz
+
+/// 分栏视图最右侧的预览列：上面是 Quick Look 预览，下面是名称、类型/大小、创建与修改时间、标签。
+///
+/// 和访达的分栏预览列一个思路：只有一列，永远贴在最后；内容超出可上下滚动。
+final class ColumnPreviewView: NSView {
+    private let scrollView = NSScrollView()
+    private let content = FlippedView()
+    private var previewView: QLPreviewView?
+    private let previewBox = NSView()
+    private let nameLabel = NSTextField.label("", size: 13, weight: .semibold)
+    private let infoLabel = NSTextField.label("", size: 11, color: .secondaryLabelColor)
+    private let infoHeader = NSTextField.label("", size: 11, weight: .semibold, color: .secondaryLabelColor)
+    private let createdLabel = NSTextField.label("", size: 11, color: .secondaryLabelColor)
+    private let modifiedLabel = NSTextField.label("", size: 11, color: .secondaryLabelColor)
+    private let tagsHeader = NSTextField.label("", size: 11, weight: .semibold, color: .secondaryLabelColor)
+    private let tagsLabel = NSTextField.label("", size: 11, color: .secondaryLabelColor)
+    private let messageLabel = NSTextField.label("", size: 12, color: .secondaryLabelColor)
+    private var shownURL: URL?
+    private var didClosePreview = false
+
+    private static let padding: CGFloat = 14
+    private static let previewHeight: CGFloat = 300
+
+    override init(frame frameRect: NSRect) {
+        super.init(frame: frameRect)
+        setup()
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    private func setup() {
+        wantsLayer = true
+        layer?.backgroundColor = NSColor.windowBackgroundColor.cgColor
+
+        let separator = NSView()
+        separator.translatesAutoresizingMaskIntoConstraints = false
+        separator.wantsLayer = true
+        separator.layer?.backgroundColor = NSColor.separatorColor.cgColor
+        addSubview(separator)
+
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.drawsBackground = false
+        scrollView.hasVerticalScroller = true
+        scrollView.autohidesScrollers = true
+        scrollView.borderType = .noBorder
+        scrollView.documentView = content
+        addSubview(scrollView)
+
+        NSLayoutConstraint.activate([
+            separator.leadingAnchor.constraint(equalTo: leadingAnchor),
+            separator.topAnchor.constraint(equalTo: topAnchor),
+            separator.bottomAnchor.constraint(equalTo: bottomAnchor),
+            separator.widthAnchor.constraint(equalToConstant: 1),
+            scrollView.topAnchor.constraint(equalTo: topAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: bottomAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: separator.trailingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: trailingAnchor),
+        ])
+
+        // 预览卡片
+        previewBox.translatesAutoresizingMaskIntoConstraints = false
+        previewBox.wantsLayer = true
+        previewBox.layer?.backgroundColor = NSColor.controlBackgroundColor.cgColor
+        previewBox.layer?.cornerRadius = 6
+        previewBox.layer?.borderWidth = 1
+        previewBox.layer?.borderColor = NSColor.separatorColor.cgColor
+
+        let preview = QLPreviewView(frame: .zero, style: .normal)
+        preview?.translatesAutoresizingMaskIntoConstraints = false
+        preview?.autostarts = true
+        preview?.shouldCloseWithWindow = false
+        previewView = preview
+
+        messageLabel.alignment = .center
+        messageLabel.maximumNumberOfLines = 0
+
+        for view in [previewBox, nameLabel, infoLabel, infoHeader, createdLabel, modifiedLabel, tagsHeader, tagsLabel, messageLabel] {
+            view.translatesAutoresizingMaskIntoConstraints = false
+            content.addSubview(view)
+        }
+        if let preview { previewBox.addSubview(preview) }
+
+        var constraints: [NSLayoutConstraint] = [
+            previewBox.topAnchor.constraint(equalTo: content.topAnchor, constant: Self.padding),
+            previewBox.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: Self.padding),
+            previewBox.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -Self.padding),
+            previewBox.heightAnchor.constraint(equalToConstant: Self.previewHeight),
+
+            nameLabel.topAnchor.constraint(equalTo: previewBox.bottomAnchor, constant: 12),
+            nameLabel.leadingAnchor.constraint(equalTo: previewBox.leadingAnchor),
+            nameLabel.trailingAnchor.constraint(equalTo: previewBox.trailingAnchor),
+
+            infoLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 3),
+            infoLabel.leadingAnchor.constraint(equalTo: nameLabel.leadingAnchor),
+            infoLabel.trailingAnchor.constraint(equalTo: nameLabel.trailingAnchor),
+
+            infoHeader.topAnchor.constraint(equalTo: infoLabel.bottomAnchor, constant: 14),
+            infoHeader.leadingAnchor.constraint(equalTo: nameLabel.leadingAnchor),
+            infoHeader.trailingAnchor.constraint(equalTo: nameLabel.trailingAnchor),
+
+            createdLabel.topAnchor.constraint(equalTo: infoHeader.bottomAnchor, constant: 6),
+            createdLabel.leadingAnchor.constraint(equalTo: nameLabel.leadingAnchor),
+            createdLabel.trailingAnchor.constraint(equalTo: nameLabel.trailingAnchor),
+
+            modifiedLabel.topAnchor.constraint(equalTo: createdLabel.bottomAnchor, constant: 3),
+            modifiedLabel.leadingAnchor.constraint(equalTo: nameLabel.leadingAnchor),
+            modifiedLabel.trailingAnchor.constraint(equalTo: nameLabel.trailingAnchor),
+
+            tagsHeader.topAnchor.constraint(equalTo: modifiedLabel.bottomAnchor, constant: 14),
+            tagsHeader.leadingAnchor.constraint(equalTo: nameLabel.leadingAnchor),
+            tagsHeader.trailingAnchor.constraint(equalTo: nameLabel.trailingAnchor),
+
+            tagsLabel.topAnchor.constraint(equalTo: tagsHeader.bottomAnchor, constant: 6),
+            tagsLabel.leadingAnchor.constraint(equalTo: nameLabel.leadingAnchor),
+            tagsLabel.trailingAnchor.constraint(equalTo: nameLabel.trailingAnchor),
+
+            messageLabel.topAnchor.constraint(equalTo: content.topAnchor, constant: 40),
+            messageLabel.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: Self.padding),
+            messageLabel.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -Self.padding),
+        ]
+        if let preview {
+            constraints += [
+                preview.topAnchor.constraint(equalTo: previewBox.topAnchor, constant: 6),
+                preview.leadingAnchor.constraint(equalTo: previewBox.leadingAnchor, constant: 6),
+                preview.trailingAnchor.constraint(equalTo: previewBox.trailingAnchor, constant: -6),
+                preview.bottomAnchor.constraint(equalTo: previewBox.bottomAnchor, constant: -6),
+            ]
+        }
+        NSLayoutConstraint.activate(constraints)
+
+        nameLabel.maximumNumberOfLines = 3
+        infoLabel.maximumNumberOfLines = 2
+        tagsLabel.maximumNumberOfLines = 3
+
+        // 内容高度跟着最后一行走，滚动视图才知道能滚多远。
+        content.bottomAnchor.constraint(greaterThanOrEqualTo: tagsLabel.bottomAnchor, constant: Self.padding).isActive = true
+
+        show(nil, context: nil)
+    }
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        guard let window else { return }
+        NotificationCenter.default.addObserver(self, selector: #selector(closePreview),
+                                               name: NSWindow.willCloseNotification, object: window)
+        NotificationCenter.default.addObserver(self, selector: #selector(closePreview),
+                                               name: NSApplication.willTerminateNotification, object: nil)
+        content.frame = NSRect(x: 0, y: 0, width: bounds.width, height: 0)
+    }
+
+    override func layout() {
+        super.layout()
+        let width = scrollView.contentSize.width
+        if content.frame.width != width {
+            content.setFrameSize(NSSize(width: width, height: content.fittingSize.height))
+        }
+    }
+
+    @objc private func closePreview() {
+        guard !didClosePreview, let previewView else { return }
+        didClosePreview = true
+        previewView.previewItem = nil
+        previewView.close()
+    }
+
+    deinit {
+        // 退出时窗口不会发 willClose，这里兜一次（QLPreviewView 二次 deactivate 会断言）。
+        if !didClosePreview, let previewView {
+            didClosePreview = true
+            previewView.previewItem = nil
+            previewView.close()
+        }
+    }
+
+    /// 传 nil 表示“没有选中项”：只显示一行提示。
+    func show(_ item: FileItem?, context: PresentationContext?) {
+        guard let item else {
+            previewView?.previewItem = nil
+            shownURL = nil
+            previewBox.isHidden = true
+            nameLabel.isHidden = true
+            infoLabel.isHidden = true
+            infoHeader.isHidden = true
+            createdLabel.isHidden = true
+            modifiedLabel.isHidden = true
+            tagsHeader.isHidden = true
+            tagsLabel.isHidden = true
+            messageLabel.isHidden = false
+            messageLabel.stringValue = String(localized: "Select a file to preview.")
+            return
+        }
+
+        previewBox.isHidden = false
+        nameLabel.isHidden = false
+        infoLabel.isHidden = false
+        infoHeader.isHidden = false
+        tagsHeader.isHidden = false
+        messageLabel.isHidden = true
+
+        if shownURL?.isSameItem(as: item.url) != true {
+            previewView?.previewItem = item.url as NSURL
+            shownURL = item.url
+        }
+
+        nameLabel.stringValue = item.displayName(showExtensions: context?.showExtensions ?? false)
+
+        var info: [String] = [item.kind]
+        if let size = item.size { info.append(Format.bytes(size)) }
+        infoLabel.stringValue = info.joined(separator: " · ")
+
+        infoHeader.stringValue = String(localized: "Info")
+        if let created = item.created {
+            createdLabel.isHidden = false
+            createdLabel.stringValue = String(localized: "Created \(Format.date(created))")
+        } else {
+            createdLabel.isHidden = true
+        }
+        if let modified = item.modified {
+            modifiedLabel.isHidden = false
+            modifiedLabel.stringValue = String(localized: "Modified \(Format.date(modified))")
+        } else {
+            modifiedLabel.isHidden = true
+        }
+        infoHeader.isHidden = createdLabel.isHidden && modifiedLabel.isHidden
+
+        tagsHeader.stringValue = String(localized: "Tags")
+        let names = item.tags.map(\.displayName)
+        if names.isEmpty {
+            tagsLabel.isHidden = true
+            tagsHeader.isHidden = true
+        } else {
+            tagsLabel.isHidden = false
+            tagsLabel.stringValue = names.joined(separator: "、")
+        }
+
+        needsLayout = true
+    }
+}

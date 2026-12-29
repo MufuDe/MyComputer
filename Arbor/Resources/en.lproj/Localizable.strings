@@ -627,3 +627,5 @@
 "Local Disk" = "Local Disk";
 "Removable Disk" = "Removable Disk";
 "Network Drive" = "Network Drive";
+"Created %@" = "Created %@";
+"Info" = "Info";

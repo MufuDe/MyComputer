@@ -638,3 +638,5 @@
 "Local Disk" = "本地磁盘";
 "Removable Disk" = "可移动磁盘";
 "Network Drive" = "网络驱动器";
+"Created %@" = "创建时间 %@";
+"Info" = "信息";

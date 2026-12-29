@@ -9,6 +9,7 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
     weak var delegate: ItemPresenterDelegate?
 
     static let columnWidth: CGFloat = 260
+    static let previewWidth: CGFloat = 320
     private static let rowHeight: CGFloat = 26
 
     private let scrollView = NSScrollView()
@@ -27,6 +28,9 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
     private var moveAnchor: Int?
     private var moveFocus: Int?
     private var renameState: (column: Column, row: Int, item: FileItem, field: NSTextField)?
+    /// 最右侧的预览列（访达的分栏预览列）。
+    private let previewColumn = ColumnPreviewView()
+    private var isPreviewHidden = true
 
     // MARK: - View
 
@@ -40,6 +44,8 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
 
         canvas.frame = NSRect(x: 0, y: 0, width: 0, height: 0)
         scrollView.documentView = canvas
+        previewColumn.isHidden = true
+        canvas.addSubview(previewColumn)
         view = scrollView
     }
 
@@ -203,6 +209,8 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
             restoring = false
             // 列容器是手动 frame 布局：新加的列必须立刻排一次，否则它会是零尺寸（AX 里能看到行，屏幕上却是空白）。
             layoutColumns()
+            updatePreviewColumn()
+            layoutColumns()
             scrollToEnd(resetToStart: singleItems != nil)
         }
 
@@ -298,7 +306,10 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         for (index, column) in columns.enumerated() {
             column.container.frame = NSRect(x: CGFloat(index) * Self.columnWidth, y: 0, width: Self.columnWidth, height: height)
         }
-        canvas.frame = NSRect(x: 0, y: 0, width: max(CGFloat(columns.count) * Self.columnWidth, width), height: height)
+        let previewX = CGFloat(columns.count) * Self.columnWidth
+        previewColumn.frame = NSRect(x: previewX, y: 0, width: Self.previewWidth, height: height)
+        let total = previewX + (isPreviewHidden ? 0 : Self.previewWidth)
+        canvas.frame = NSRect(x: 0, y: 0, width: max(total, width), height: height)
     }
 
     private func scrollToEnd(resetToStart: Bool) {
@@ -314,6 +325,21 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         }
         scrollView.contentView.scroll(to: NSPoint(x: x, y: 0))
         scrollView.reflectScrolledClipView(scrollView.contentView)
+    }
+
+    /// 刷新最右侧的预览列：只有末列正好选中一项时才显示（访达行为）。
+    private func updatePreviewColumn() {
+        guard !restoring else { return }
+        let item: FileItem? = {
+            guard let last = columns.last else { return nil }
+            let rows = last.tableView.selectedRowIndexes
+            guard rows.count == 1, let row = rows.first, last.items.indices.contains(row) else { return nil }
+            return last.items[row]
+        }()
+        isPreviewHidden = item == nil
+        previewColumn.isHidden = item == nil
+        previewColumn.show(item, context: context)
+        layoutColumns()
     }
 
     private var focusedColumn: Column? {
@@ -351,6 +377,7 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         moveFocus = nil
         selectedKeys = Set(selectedItems.map { rowKey($0) })
         delegate?.presenterSelectionDidChange(self)
+        updatePreviewColumn()
 
         // 和访达一致：单击（或方向键走到）一个文件夹，就在右侧展开它。
         guard table.selectedRowIndexes.count == 1, let row = table.selectedRowIndexes.first,
