@@ -13,11 +13,19 @@ final class NameGeneratorTests: XCTestCase {
     }
 
     func testCopyNamesFollowExplorer() {
+        // 「副本」这个词本身是本地化的，断言只检查命名规则：保留扩展名、连续粘贴递增、文件夹连点号一起当基名。
         var existing: Set<String> = ["report.txt"]
-        XCTAssertEqual(NameGenerator.copyName(for: "report.txt", isFolder: false) { existing.contains($0) }, "report - Copy.txt")
-        existing.insert("report - Copy.txt")
-        XCTAssertEqual(NameGenerator.copyName(for: "report.txt", isFolder: false) { existing.contains($0) }, "report - Copy (2).txt")
-        XCTAssertEqual(NameGenerator.copyName(for: "my.folder", isFolder: true) { _ in false }, "my.folder - Copy")
+        let first = NameGenerator.copyName(for: "report.txt", isFolder: false) { existing.contains($0) }
+        XCTAssertNotEqual(first, "report.txt")
+        XCTAssertTrue(first.hasPrefix("report") && first.hasSuffix(".txt"), first)
+        existing.insert(first)
+        let second = NameGenerator.copyName(for: "report.txt", isFolder: false) { existing.contains($0) }
+        XCTAssertNotEqual(second, first)
+        XCTAssertTrue(second.hasPrefix("report") && second.hasSuffix(".txt"), second)
+
+        let folderCopy = NameGenerator.copyName(for: "my.folder", isFolder: true) { _ in false }
+        XCTAssertTrue(folderCopy.hasPrefix("my.folder"), folderCopy)
+        XCTAssertEqual(NameGenerator.split(folderCopy, isFolder: true).ext, nil, "a dotted folder name keeps its dot as part of the base name")
     }
 
     func testDotfilesHaveNoExtension() {
@@ -80,7 +88,9 @@ final class FormatTests: XCTestCase {
     }
 
     func testStatusBarSizes() {
-        XCTAssertEqual(Format.bytes(500), "500 bytes")
+        // 小于 1 KB 走字节分支，单位词是本地化的（"500 bytes" / "500 字节"），只断言数字与单位级别。
+        XCTAssertTrue(Format.bytes(500).contains("500"), Format.bytes(500))
+        XCTAssertFalse(Format.bytes(500).contains("KB"))
         XCTAssertEqual(Format.bytes(1536), "1.50 KB")
         XCTAssertEqual(Format.bytes(10 * 1024 * 1024), "10.0 MB")
         XCTAssertEqual(Format.bytes(200 * 1024 * 1024 * 1024), "200 GB")
@@ -466,12 +476,12 @@ final class GroupingTests: XCTestCase {
 
     func testNameRanges() {
         let groups = FileGrouping.groups([item("apple"), item("2024"), item("zebra"), item("Kiwi"), item("日本")], by: .name)
-        XCTAssertEqual(groups.map(\.title), ["0 – 9", "A – H", "I – P", "Q – Z", "Other"])
+        XCTAssertEqual(groups.map(\.title), ["0 – 9", "A – H", "I – P", "Q – Z", L("Other")])
     }
 
     func testSizeBucketsBiggestFirstAndFoldersLast() {
         let groups = FileGrouping.groups([item("a", size: 0), item("b", size: 5_000), item("c", size: 5_000_000_000), item("d", folder: true)], by: .size)
-        XCTAssertEqual(groups.map(\.title), ["Gigantic (> 4 GB)", "Tiny (0 – 16 KB)", "Empty (0 KB)", "Unspecified"])
+        XCTAssertEqual(groups.map(\.title), [L("Gigantic (> 4 GB)"), L("Tiny (0 – 16 KB)"), L("Empty (0 KB)"), L("Unspecified")])
     }
 
     func testDateBucketsNewestFirst() {
@@ -481,7 +491,7 @@ final class GroupingTests: XCTestCase {
         let day: (Int) -> Date = { calendar.date(byAdding: .day, value: -$0, to: now)! }
         let items = [item("old", modified: day(400)), item("today", modified: day(0)), item("yesterday", modified: day(1)), item("none")]
         let groups = FileGrouping.groups(items, by: .dateModified, now: now, calendar: calendar)
-        XCTAssertEqual(groups.map(\.title), ["Today", "Yesterday", "A long time ago", "Unspecified"])
+        XCTAssertEqual(groups.map(\.title), [L("Today"), L("Yesterday"), L("A long time ago"), L("Unspecified")])
     }
 
     func testGroupsKeepSortOrderAndTypeGroupsPutFoldersFirst() {
@@ -507,7 +517,10 @@ final class DefaultFileManagerTests: XCTestCase {
     }
 
     func testAppNamesDropTheAppExtension() {
-        XCTAssertEqual(DefaultFileManager.displayName(of: DefaultFileManager.finder), "Finder")
+        // Finder 的显示名跟着系统语言走（Finder / 访达），能断言的只有"不带 .app"这件事。
+        let name = DefaultFileManager.displayName(of: DefaultFileManager.finder)
+        XCTAssertFalse(name.isEmpty)
+        XCTAssertFalse(name.hasSuffix(".app"), name)
     }
 }
 

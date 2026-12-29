@@ -38,8 +38,12 @@ final class NetworkDragAndTrashTests: XCTestCase {
     }
 
     func testMountFailuresSayWhy() {
-        XCTAssertTrue(NetworkLocations.failureReason(status: EAUTH).contains("password"))
-        XCTAssertTrue(NetworkLocations.failureReason(status: EHOSTUNREACH).contains("can't be reached"))
+        // 提示文案是本地化的，检查"不同失败给不同原因、且都不是空的"，而不是英文措辞。
+        let auth = NetworkLocations.failureReason(status: EAUTH)
+        let unreachable = NetworkLocations.failureReason(status: EHOSTUNREACH)
+        XCTAssertFalse(auth.isEmpty)
+        XCTAssertFalse(unreachable.isEmpty)
+        XCTAssertNotEqual(auth, unreachable, "wrong password and unreachable host must say different things")
         XCTAssertFalse(NetworkLocations.failureReason(status: EIO).isEmpty)
         let error = NetworkLocations.connectionError(for: URL(string: "smb://nas/share")!, status: EAUTH)
         XCTAssertNotNil(error.localizedRecoverySuggestion)

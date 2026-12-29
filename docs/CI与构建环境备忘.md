@@ -64,13 +64,33 @@ CODE_SIGN_STYLE: Manual
 
 要么让测试去读本地化字符串（正确做法），要么用 `LANG=en_US.UTF-8` 跑。**不要**为了让它变绿把断言改回英文——那是掩盖。
 
+### 5. 本机证书"存在但不在有效身份里"，已修（2026-12-29 追加）
+
+`security find-identity -v -p codesigning` 之前只列出 `IceLite Local Signing`，`MyComputer Local Signing` 明明在 keychain 里（指纹 `244555BE…82A7`，与签名 DR 一致）却不算有效身份 —— 因为自签证书没设信任。修法（**不要重新生成证书**，那会换指纹、TCC 授权要全部重给）：
+
+```bash
+security find-certificate -c "MyComputer Local Signing" -p > /tmp/mc-cert.pem
+security add-trusted-cert -r trustRoot -k ~/Library/Keychains/login.keychain-db /tmp/mc-cert.pem
+```
+
+修完 `find-identity` 就列出两张，`make test` 也不再报 `No certificate matching`。
+
+### 6. 单测断言已改成语言无关（2026-12-29 追加）
+
+以前 8 个用例在本机中文系统会红、在英文 CI 绿。现在断言不再写死英文：
+
+- 纯本地化短串（`Today`、`Other`、`Empty (0 KB)`…）用 `ArborTests/Localization.swift` 里的 `L("key")` 取 App 自己的本地化表；
+- 带插值的串（`%@ - Copy`、`500 bytes`）和系统给的显示名（Finder / 访达）改成断言**结构**：保留扩展名、连续粘贴会递增、不同失败原因文案不同、显示名不带 `.app`。
+
+`make test` 在本机（中文系统）实测 **164 个用例全绿**。
+
 ## 三、CI 侧现状，以及仍需人工做的一件事
 
 ### 三条 workflow
 
 | 文件 | 触发 | 作用 |
 |---|---|---|
-| `ci.yml` | push 到 `master` | 单测 + Release 构建 + App Store 版编译检查 + 零警告检查 |
+| `ci.yml` | push 到 `master`（`docs/**`、`**.md`、`LICENSE` 改动会跳过） | 单测 + Release 构建 + App Store 版编译检查 + 零警告检查 |
 | `release.yml` | push tag `v*` | 构建、可选 Developer ID 签名+公证、发 GitHub Release、出 Sparkle appcast |
 | `testflight.yml` | push tag `v*` 或手动 | 归档 App Store 版并上传 App Store Connect / TestFlight |
 

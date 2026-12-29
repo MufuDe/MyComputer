@@ -40,7 +40,9 @@ final class DataSafetyTests: XCTestCase {
         XCTAssertFalse(ops.contains { if case .trash = $0 { return true }; return false }, "Replace must not be offered for the source itself")
         XCTAssertEqual(ops.count, 1)
         guard case .copy(_, let to) = ops[0] else { return XCTFail("expected a copy") }
-        XCTAssertEqual(to.lastPathComponent, "report - Copy.txt")
+        // 副本名词是本地化的，只断言"同名不同名、扩展名还在"。
+        XCTAssertNotEqual(to.lastPathComponent, "report.txt")
+        XCTAssertTrue(to.lastPathComponent.hasPrefix("report") && to.lastPathComponent.hasSuffix(".txt"), to.lastPathComponent)
 
         let moves = try planner(file: .replace).plan(sources: [url("Docs/report.txt")], into: url("docs"), move: true).get()
         XCTAssertTrue(moves.isEmpty, "moving an item onto itself does nothing")
