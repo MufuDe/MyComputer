@@ -46,7 +46,7 @@ jobs:
       - name: Run unit tests
         run: |
           set -o pipefail
-          xcodebuild test -project MyComputer.xcodeproj -scheme MyComputer -destination 'platform=macOS' -derivedDataPath build/DerivedData
+          xcodebuild test -project MyComputer.xcodeproj -scheme MyComputer -destination 'platform=macOS' -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY="-" 
 
       - name: Build Release app
         env:
@@ -63,7 +63,8 @@ jobs:
             -derivedDataPath build/DerivedData \
             MARKETING_VERSION="$VERSION" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            SPARKLE_PUBLIC_KEY="$SPARKLE_PUBLIC_KEY"
+            SPARKLE_PUBLIC_KEY="$SPARKLE_PUBLIC_KEY" \
+            CODE_SIGN_IDENTITY="-" 
           ditto -c -k --sequesterRsrc --keepParent build/DerivedData/Build/Products/Release/我的电脑.app "build/MyComputer-$VERSION.zip"
 
       # Runs only when the Developer ID secrets are set; otherwise the release stays ad-hoc signed.

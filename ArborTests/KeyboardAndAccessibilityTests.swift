@@ -1,5 +1,5 @@
 import XCTest
-@testable import Arbor
+@testable import MyComputer
 
 /// Shortcuts on any keyboard layout, F6 and This Mac keyboard movement, VoiceOver names, and the
 /// lookups behind batch rename and Services.

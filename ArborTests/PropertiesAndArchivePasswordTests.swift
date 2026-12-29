@@ -1,5 +1,5 @@
 import XCTest
-@testable import Arbor
+@testable import MyComputer
 
 /// Properties applies on OK and keeps special permission bits; Delete asks before removing standard
 /// folders; encrypted archive entries ask for a password instead of failing.

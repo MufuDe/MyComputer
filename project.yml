@@ -33,6 +33,8 @@ targetTemplates:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.mufude.mycomputer
         PRODUCT_NAME: 我的电脑
+        # PRODUCT_NAME 是中文，模块名必须是 ASCII，否则测试无法 import，也难排错。
+        PRODUCT_MODULE_NAME: MyComputer
         # 本地自签名证书（tools/make-signing-cert.sh 生成）。换成它而不是 ad-hoc，
         # 是为了让 TCC 权限跟着证书走，重编译重装都不用重新授权。
         CODE_SIGN_IDENTITY: "MyComputer Local Signing"

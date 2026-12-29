@@ -1,5 +1,5 @@
 import XCTest
-@testable import Arbor
+@testable import MyComputer
 
 /// The copy engine behind Explorer's progress dialog, the batched \"Replace or Skip Files\" question,
 /// and Undo / Redo running in the background.

@@ -1,7 +1,7 @@
 import XCTest
 import ImageIO
 import UniformTypeIdentifiers
-@testable import Arbor
+@testable import MyComputer
 
 /// Explorer keys, lossless Rotate, drag safety and dragging folders out of archives.
 final class ExplorerParityTests: XCTestCase {

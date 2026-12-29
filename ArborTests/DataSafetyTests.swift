@@ -1,5 +1,5 @@
 import XCTest
-@testable import Arbor
+@testable import MyComputer
 
 /// Regression tests for operations that could lose or overwrite user data.
 final class DataSafetyTests: XCTestCase {

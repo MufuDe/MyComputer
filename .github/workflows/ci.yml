@@ -41,6 +41,7 @@ jobs:
             -destination 'platform=macOS' \
             -derivedDataPath build/DerivedData \
             -resultBundlePath build/Tests.xcresult \
+            CODE_SIGN_IDENTITY="-" \
             | tee build/test.log
 
       - name: Build Release app
@@ -52,6 +53,7 @@ jobs:
             -configuration Release \
             -destination 'platform=macOS' \
             -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY="-" \
             | tee build/release.log
           ditto -c -k --sequesterRsrc --keepParent build/DerivedData/Build/Products/Release/我的电脑.app build/MyComputer.zip
 
@@ -64,6 +66,7 @@ jobs:
             -configuration Release \
             -destination 'platform=macOS' \
             -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY="-" \
             | tee build/appstore.log
 
       - name: No compiler warnings in Arbor's own code

@@ -1,6 +1,6 @@
 import UniformTypeIdentifiers
 import XCTest
-@testable import Arbor
+@testable import MyComputer
 
 final class NameGeneratorTests: XCTestCase {
     func testNewFolderNamesCountFromTwo() {

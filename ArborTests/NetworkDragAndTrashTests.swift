@@ -1,6 +1,6 @@
 import AppKit
 import XCTest
-@testable import Arbor
+@testable import MyComputer
 
 /// Network addresses, drag rules for protected folders, archive drag-outs in one run, and watching
 /// more than one folder (the Trash on every drive).

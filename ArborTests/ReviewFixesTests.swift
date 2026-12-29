@@ -1,6 +1,6 @@
 import AppKit
 import XCTest
-@testable import Arbor
+@testable import MyComputer
 
 /// Regression tests for the problems found in the review after 1.0.4.
 final class ReviewFixesTests: XCTestCase {

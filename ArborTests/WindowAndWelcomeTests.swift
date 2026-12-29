@@ -1,7 +1,7 @@
 import AppKit
 import UniformTypeIdentifiers
 import XCTest
-@testable import Arbor
+@testable import MyComputer
 
 /// Window sizes, the collapsing command bar, archive entry identity, drive properties, text direction
 /// and the welcome page.

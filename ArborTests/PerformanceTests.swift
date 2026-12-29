@@ -1,5 +1,5 @@
 import XCTest
-@testable import Arbor
+@testable import MyComputer
 
 /// The faster paths behind selection, loading and search must give the same answers as before.
 final class PerformanceTests: XCTestCase {
