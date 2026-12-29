@@ -304,7 +304,7 @@ enum KeyCode {
     static let numpadPlus: UInt16 = 69
     static let numpadMinus: UInt16 = 78
     /// Number row 1…8.
-    static let digits: [UInt16] = [18, 19, 20, 21, 23, 22, 26, 28]
+    static let digits: [UInt16] = [18, 19, 20, 21, 23, 22, 26, 28, 25]
 
     /// Where each letter sits on a US keyboard; used only when the layout types no Latin letter.
     private static let qwertyLetters: [UInt16: Character] = [

@@ -1,8 +1,8 @@
 import Foundation
 
-/// Explorer's layouts (View ▸ …), in Explorer's Ctrl+Shift+1…8 order.
+/// Explorer's layouts (View ▸ …), in Explorer's Ctrl+Shift+1…8 order，最后是 Finder 式分栏（本分支新增）。
 enum ViewMode: String, CaseIterable {
-    case extraLargeIcons, largeIcons, mediumIcons, smallIcons, list, details, tiles, content
+    case extraLargeIcons, largeIcons, mediumIcons, smallIcons, list, details, tiles, content, columns
 
     var title: String {
         switch self {
@@ -14,6 +14,7 @@ enum ViewMode: String, CaseIterable {
         case .details: return String(localized: "viewMode.details", defaultValue: "Details")  // not the Properties tab's "Details"
         case .tiles: return String(localized: "Tiles")
         case .content: return String(localized: "Content")
+        case .columns: return String(localized: "Columns")
         }
     }
 
@@ -27,6 +28,7 @@ enum ViewMode: String, CaseIterable {
         case .details: return "list.bullet.rectangle"
         case .tiles: return "rectangle.grid.2x2"
         case .content: return "list.bullet.below.rectangle"
+        case .columns: return "rectangle.split.3x1"
         }
     }
 

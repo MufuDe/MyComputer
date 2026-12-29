@@ -58,6 +58,7 @@ final class IconGridViewController: NSViewController, ItemPresenter, NSCollectio
         case .tiles: return Metrics(iconSize: 48, itemSize: NSSize(width: 280, height: 64), style: .tile, horizontal: false)
         case .details: return Metrics(iconSize: 16, itemSize: NSSize(width: 220, height: 22), style: .row, horizontal: false)
         case .content: return Metrics(iconSize: 32, itemSize: NSSize(width: 600, height: 56), style: .content, horizontal: false)
+        case .columns: return Metrics(iconSize: 16, itemSize: NSSize(width: 240, height: 22), style: .row, horizontal: false)  // 分栏走 ColumnPresenter，这里只为编译完备
         }
     }
 

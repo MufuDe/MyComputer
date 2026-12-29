@@ -9,6 +9,8 @@ struct PresentationContext {
     var sort: SortOrder
     var groupBy: GroupKey = .none
     var display = DisplayOptions()
+    /// 当前文件夹（分栏视图需要知道自己在哪一层；搜索/压缩包为 nil）。
+    var folder: URL?
 
     func isDimmed(_ item: FileItem) -> Bool {
         item.isHidden || (!cutPaths.isEmpty && cutPaths.contains(item.url.lexicalPathKey))

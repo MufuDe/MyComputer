@@ -1,0 +1,549 @@
+import AppKit
+
+/// Finder 式分栏视图（Column View）：每一列是一个文件夹的内容，选中其中的文件夹，右侧就展开它。
+///
+/// 列链最左端固定在“进入分栏视图时所在的文件夹”（`chainRoot`），往深处走由
+/// `BrowserViewController` 真正导航（地址栏、前进/后退、状态栏都跟着更新），这里只负责
+/// 把从 `chainRoot` 到当前文件夹的每一层都摆成一列，并把选中的那一项对齐。
+final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSource, NSTableViewDelegate, NSTextFieldDelegate {
+    weak var delegate: ItemPresenterDelegate?
+
+    static let columnWidth: CGFloat = 260
+    private static let rowHeight: CGFloat = 26
+
+    private let scrollView = NSScrollView()
+    /// 列容器（手动布局，避免 NSStackView 与列宽/列高约束互相打架）。
+    private let canvas = FlippedView()
+    private var columns: [Column] = []
+    private var context = PresentationContext(showExtensions: false, cutPaths: [], isSearch: false, viewMode: .columns, sort: SortOrder())
+    /// 列链的根：第一次进入分栏视图时所在的文件夹。
+    private var chainRoot: URL?
+    private var chain: [URL] = []
+    private var cache: [String: [FileItem]] = [:]
+    private var loading: Set<String> = []
+    /// 程序化改选中（重建列、外部 select）期间不再触发“选中文件夹就展开”。
+    private var restoring = false
+    private var selectedKeys: Set<String> = []
+    private var moveAnchor: Int?
+    private var moveFocus: Int?
+    private var renameState: (column: Column, row: Int, item: FileItem, field: NSTextField)?
+
+    // MARK: - View
+
+    override func loadView() {
+        scrollView.hasHorizontalScroller = true
+        scrollView.hasVerticalScroller = false
+        scrollView.autohidesScrollers = true
+        scrollView.borderType = .noBorder
+        scrollView.drawsBackground = true
+        scrollView.backgroundColor = .windowBackgroundColor
+
+        canvas.frame = NSRect(x: 0, y: 0, width: 0, height: 0)
+        scrollView.documentView = canvas
+        view = scrollView
+    }
+
+    // MARK: - ItemPresenter
+
+    var keyView: NSView { columns.last?.tableView ?? view }
+
+    var selectedItems: [FileItem] {
+        var items: [FileItem] = []
+        for column in columns {
+            for row in column.tableView.selectedRowIndexes where column.items.indices.contains(row) {
+                items.append(column.items[row])
+            }
+        }
+        return items
+    }
+
+    var containsFirstResponder: Bool {
+        guard let responder = view.window?.firstResponder as? NSView else { return false }
+        return columns.contains { responder === $0.tableView || responder.isDescendant(of: $0.tableView) }
+    }
+
+    func show(items: [FileItem], context newContext: PresentationContext, scrollToTop: Bool) {
+        endRename(commit: false)
+        context = newContext
+        guard let folder = newContext.folder else {
+            // 搜索结果、压缩包等没有单一文件夹的场景：只摆一列，不做分栏。
+            chainRoot = nil
+            chain = []
+            cache = [:]
+            rebuild(singleItems: items, folder: nil)
+            return
+        }
+        cache[folder.pathKey] = items
+        if let root = chainRoot, folder.pathKey == root.pathKey || isInside(folder, root) {
+            chain = chainFolders(from: root, to: folder)
+        } else {
+            chainRoot = folder
+            chain = [folder]
+        }
+        loadMissingAncestors()
+        rebuild(singleItems: nil, folder: folder)
+    }
+
+    func updateDecorations(_ newContext: PresentationContext) {
+        context = newContext
+        for column in columns { column.tableView.reloadData() }
+    }
+
+    func select(_ urls: Set<URL>, scroll: Bool) {
+        guard !urls.isEmpty else { return }
+        let keys = pathKeys(urls)
+        selectedKeys = keys
+        restoring = true
+        for column in columns {
+            let rows = IndexSet(column.items.indices.filter { keys.contains(rowKey(column.items[$0])) })
+            column.tableView.selectRowIndexes(rows, byExtendingSelection: false)
+            if scroll, let first = rows.first { column.tableView.scrollRowToVisible(first) }
+        }
+        restoring = false
+    }
+
+    func selectAllItems() {
+        endRename(commit: true)
+        columns.last?.tableView.selectAll(nil)
+    }
+
+    func selectNoItems() {
+        endRename(commit: true)
+        restoring = true
+        for column in columns { column.tableView.deselectAll(nil) }
+        restoring = false
+        selectedKeys = []
+    }
+
+    func invertSelection() {
+        guard let table = columns.last?.tableView else { return }
+        let all = IndexSet(integersIn: 0..<table.numberOfRows)
+        restoring = true
+        table.selectRowIndexes(all.subtracting(table.selectedRowIndexes), byExtendingSelection: false)
+        restoring = false
+    }
+
+    func selectEdge(last: Bool) {
+        moveSelection(last ? .last : .first, extend: false)
+    }
+
+    func moveSelection(_ move: SelectionMove, extend: Bool) {
+        guard let column = focusedColumn else { return }
+        let count = column.items.count
+        guard count > 0 else { return }
+        let selected = Array(column.tableView.selectedRowIndexes)
+        var resolved = move
+        let visible = column.tableView.rows(in: column.tableView.visibleRect).length
+        if case .pageDown = move { resolved = .pageDown(page: visible) }
+        if case .pageUp = move { resolved = .pageUp(page: visible) }
+        guard let result = resolved.apply(count: count, selected: selected, anchor: extend ? moveAnchor : nil,
+                                          focus: moveFocus, extend: extend) else { return }
+        restoring = true
+        column.tableView.selectRowIndexes(IndexSet(result.selection), byExtendingSelection: false)
+        restoring = false
+        moveAnchor = result.anchor
+        moveFocus = result.focus
+        column.tableView.scrollRowToVisible(result.focus)
+        delegate?.presenterSelectionDidChange(self)
+    }
+
+    func selectionRect() -> NSRect? {
+        guard let column = focusedColumn, let row = column.tableView.selectedRowIndexes.first else { return nil }
+        let rect = column.tableView.rect(ofRow: row)
+        guard column.tableView.visibleRect.intersects(rect) else { return nil }
+        return view.convert(rect, from: column.tableView)
+    }
+
+    func focusContent() {
+        view.window?.makeFirstResponder(focusedColumn?.tableView ?? columns.last?.tableView)
+    }
+
+    // MARK: - 列链
+
+    private func isInside(_ url: URL, _ root: URL) -> Bool {
+        let key = url.pathKey
+        let rootKey = root.pathKey
+        if rootKey == "/" { return key.hasPrefix("/") }
+        return key.hasPrefix(rootKey + "/")
+    }
+
+    private func chainFolders(from root: URL, to folder: URL) -> [URL] {
+        var ups: [URL] = []
+        var current = folder
+        while current.pathKey != root.pathKey {
+            ups.append(current)
+            let parent = current.deletingLastPathComponent()
+            if parent.pathKey == current.pathKey { return [folder] }
+            current = parent
+        }
+        return [root] + ups.reversed()
+    }
+
+    /// 上游的每一层都需要内容：缺的异步读进来，读完再重建列。
+    private func loadMissingAncestors() {
+        let showHidden = Preferences.shared.showHidden
+        for folder in chain.dropLast() where cache[folder.pathKey] == nil && !loading.contains(folder.pathKey) {
+            let key = folder.pathKey
+            loading.insert(key)
+            Task { [weak self] in
+                let items = (try? await DirectoryLoader.load(folder, showHidden: showHidden)) ?? []
+                await MainActor.run {
+                    guard let self else { return }
+                    self.loading.remove(key)
+                    if self.cache[key] == nil { self.cache[key] = items }
+                    self.rebuild(singleItems: nil, folder: self.chain.last)
+                }
+            }
+        }
+    }
+
+    private func rebuild(singleItems: [FileItem]?, folder: URL?) {
+        restoring = true
+        defer {
+            restoring = false
+            // 列容器是手动 frame 布局：新加的列必须立刻排一次，否则它会是零尺寸（AX 里能看到行，屏幕上却是空白）。
+            layoutColumns()
+            scrollToEnd(resetToStart: singleItems != nil)
+        }
+
+        var next: [Column] = []
+        if let singleItems, folder == nil {
+            // 单列模式（搜索/压缩包）：始终复用第一列
+            let only = columns.first ?? Column(folder: URL(fileURLWithPath: "/"))
+            only.items = singleItems
+            next = [only]
+        } else {
+            for target in chain {
+                if let existing = columns.first(where: { $0.folder.pathKey == target.pathKey }) {
+                    existing.items = cache[target.pathKey] ?? existing.items
+                    next.append(existing)
+                } else {
+                    let column = Column(folder: target)
+                    column.items = cache[target.pathKey] ?? []
+                    next.append(column)
+                }
+            }
+        }
+
+        for column in columns where !next.contains(where: { $0 === column }) {
+            column.container.removeFromSuperview()
+        }
+
+        // 先把新列链交给 dataSource（numberOfRows 靠 tag 找列），再刷新内容。
+        columns = next
+        for (index, column) in next.enumerated() {
+            column.tableView.tag = index
+            configure(column)
+            column.tableView.reloadData()
+            if column.container.superview !== canvas {
+                column.container.removeFromSuperview()
+                canvas.addSubview(column.container)
+            }
+            column.container.frame = NSRect(x: CGFloat(index) * Self.columnWidth, y: 0,
+                                            width: Self.columnWidth,
+                                            height: max(scrollView.contentSize.height, 1))
+        }
+
+        // 对齐：父列里把“通向下一列的那个文件夹”选中；最新一列恢复原来的选择。
+        for index in 0..<max(0, columns.count - 1) {
+            let column = columns[index]
+            let child = chain[index + 1]
+            let rows = IndexSet(column.items.indices.filter { rowKey(column.items[$0]) == child.pathKey || rowKey(column.items[$0]) == child.lexicalPathKey })
+            column.tableView.selectRowIndexes(rows, byExtendingSelection: false)
+            if let first = rows.first { column.tableView.scrollRowToVisible(first) }
+        }
+        if let last = columns.last {
+            let rows = IndexSet(last.items.indices.filter { selectedKeys.contains(rowKey(last.items[$0])) })
+            if rows.isEmpty { last.tableView.deselectAll(nil) } else { last.tableView.selectRowIndexes(rows, byExtendingSelection: false) }
+        }
+    }
+
+    private func configure(_ column: Column) {
+        column.tableView.dataSource = self
+        column.tableView.delegate = self
+        column.tableView.target = self
+        column.tableView.doubleAction = #selector(doubleClicked(_:))
+        column.tableView.menuProvider = { [weak self, weak column] row in
+            guard let self, let column else { return nil }
+            if row < 0 {
+                column.tableView.deselectAll(nil)
+                return self.delegate?.presenter(self, menuFor: [])
+            }
+            return self.delegate?.presenter(self, menuFor: self.selectedItems)
+        }
+        column.tableView.onSlowClick = { [weak self, weak column] row in
+            guard let self, let column, column.items.indices.contains(row) else { return }
+            self.beginRename(column.items[row].url)
+        }
+        column.tableView.onSingleClickOpen = { [weak self, weak column] row in
+            guard let self, let column, column.items.indices.contains(row) else { return }
+            self.delegate?.presenter(self, open: [column.items[row]])
+        }
+        column.tableView.isSingleClickMode = { DisplayOptions.current.singleClickToOpen }
+        column.scrollView.backgroundMenuProvider = { [weak self, weak column] in
+            guard let self else { return nil }
+            column?.tableView.deselectAll(nil)
+            return self.delegate?.presenter(self, menuFor: [])
+        }
+    }
+
+    override func viewDidLayout() {
+        super.viewDidLayout()
+        layoutColumns()
+    }
+
+    private func layoutColumns() {
+        let height = max(scrollView.contentSize.height, 1)
+        let width = scrollView.contentSize.width
+        for (index, column) in columns.enumerated() {
+            column.container.frame = NSRect(x: CGFloat(index) * Self.columnWidth, y: 0, width: Self.columnWidth, height: height)
+        }
+        canvas.frame = NSRect(x: 0, y: 0, width: max(CGFloat(columns.count) * Self.columnWidth, width), height: height)
+    }
+
+    private func scrollToEnd(resetToStart: Bool) {
+        view.layoutSubtreeIfNeeded()
+        let visible = scrollView.contentSize.width
+        let x: CGFloat
+        if resetToStart || columns.count <= 1 {
+            x = 0
+        } else if let last = columns.last {
+            x = max(0, last.container.frame.maxX - visible + 2)
+        } else {
+            x = 0
+        }
+        scrollView.contentView.scroll(to: NSPoint(x: x, y: 0))
+        scrollView.reflectScrolledClipView(scrollView.contentView)
+    }
+
+    private var focusedColumn: Column? {
+        if let responder = view.window?.firstResponder as? NSView,
+           let column = columns.first(where: { responder === $0.tableView || responder.isDescendant(of: $0.tableView) }) {
+            return column
+        }
+        return columns.last
+    }
+
+    private func column(of tableView: NSTableView) -> Column? {
+        columns.indices.contains(tableView.tag) ? columns[tableView.tag] : nil
+    }
+
+    // MARK: - 表格
+
+    func numberOfRows(in tableView: NSTableView) -> Int {
+        column(of: tableView)?.items.count ?? 0
+    }
+
+    func tableView(_ tableView: NSTableView, heightOfRow row: Int) -> CGFloat { Self.rowHeight }
+
+    func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
+        guard let column = column(of: tableView), column.items.indices.contains(row) else { return nil }
+        let item = column.items[row]
+        let identifier = NSUserInterfaceItemIdentifier("columnEntry")
+        let cell = (tableView.makeView(withIdentifier: identifier, owner: self) as? ColumnEntryView) ?? ColumnEntryView(identifier: identifier)
+        cell.configure(item: item, context: context)
+        return cell
+    }
+
+    func tableViewSelectionDidChange(_ notification: Notification) {
+        guard !restoring, let table = notification.object as? NSTableView, let column = column(of: table) else { return }
+        moveAnchor = nil
+        moveFocus = nil
+        selectedKeys = Set(selectedItems.map { rowKey($0) })
+        delegate?.presenterSelectionDidChange(self)
+
+        // 和访达一致：单击（或方向键走到）一个文件夹，就在右侧展开它。
+        guard table.selectedRowIndexes.count == 1, let row = table.selectedRowIndexes.first,
+              column.items.indices.contains(row), column.items[row].isFolder else { return }
+        delegate?.presenter(self, open: [column.items[row]])
+    }
+
+    @objc private func doubleClicked(_ sender: NSTableView) {
+        guard let column = column(of: sender) else { return }
+        let row = sender.clickedRow >= 0 ? sender.clickedRow : sender.selectedRow
+        guard column.items.indices.contains(row) else { return }
+        delegate?.presenter(self, open: [column.items[row]])
+    }
+
+    // MARK: - 拖拽
+
+    func tableView(_ tableView: NSTableView, pasteboardWriterForRow row: Int) -> NSPasteboardWriting? {
+        guard renameState == nil, let column = column(of: tableView), column.items.indices.contains(row) else { return nil }
+        return DragDrop.pasteboardWriter(for: column.items[row])
+    }
+
+    private func dropTarget(_ tableView: NSTableView, row: Int, operation: NSTableView.DropOperation) -> FileItem? {
+        guard operation == .on, let column = column(of: tableView), column.items.indices.contains(row),
+              column.items[row].isFolder else { return nil }
+        return column.items[row]
+    }
+
+    func tableView(_ tableView: NSTableView, validateDrop info: NSDraggingInfo, proposedRow row: Int, proposedDropOperation dropOperation: NSTableView.DropOperation) -> NSDragOperation {
+        let target = dropTarget(tableView, row: row, operation: dropOperation)
+        if target == nil { tableView.setDropRow(-1, dropOperation: .on) }
+        return delegate?.presenter(self, dropOperationFor: info, onto: target) ?? []
+    }
+
+    func tableView(_ tableView: NSTableView, acceptDrop info: NSDraggingInfo, row: Int, dropOperation: NSTableView.DropOperation) -> Bool {
+        delegate?.presenter(self, acceptDrop: info, onto: dropTarget(tableView, row: row, operation: dropOperation)) ?? false
+    }
+
+    // MARK: - 重命名
+
+    func beginRename(_ url: URL) {
+        guard let column = columns.first(where: { $0.items.contains { $0.url.lexicalPathKey == url.lexicalPathKey } }),
+              let row = column.items.firstIndex(where: { $0.url.lexicalPathKey == url.lexicalPathKey }) else { return }
+        endRename(commit: false)
+        restoring = true
+        column.tableView.selectRowIndexes([row], byExtendingSelection: false)
+        restoring = false
+        column.tableView.scrollRowToVisible(row)
+
+        let item = column.items[row]
+        let field = NSTextField(string: item.name)
+        field.font = .systemFont(ofSize: 12)
+        field.isBordered = false
+        field.drawsBackground = true
+        field.backgroundColor = .textBackgroundColor
+        field.focusRingType = .none
+        field.delegate = self
+        let rowRect = column.tableView.rect(ofRow: row)
+        field.frame = NSRect(x: 26, y: rowRect.minY + 3, width: max(60, rowRect.width - 30), height: rowRect.height - 6)
+        column.tableView.addSubview(field)
+        renameState = (column, row, item, field)
+        view.window?.makeFirstResponder(field)
+        field.currentEditor()?.selectAll(nil)
+    }
+
+    private func endRename(commit: Bool) {
+        guard let state = renameState else { return }
+        renameState = nil
+        state.field.delegate = nil
+        state.field.removeFromSuperview()
+        guard commit else { return }
+        let name = state.field.stringValue.trimmingCharacters(in: .whitespaces)
+        guard !name.isEmpty, name != state.item.name else { return }
+        _ = delegate?.presenter(self, rename: state.item, to: name)
+    }
+
+    func controlTextDidEndEditing(_ obj: Notification) {
+        guard renameState != nil else { return }
+        let commit = (obj.userInfo?["NSTextMovement"] as? Int).map { $0 != NSTextMovement.cancel.rawValue } ?? true
+        endRename(commit: commit)
+    }
+}
+
+// MARK: - 一列
+
+extension ColumnPresenter {
+    final class Column {
+        let folder: URL
+        let container = NSView()
+        let scrollView = ExplorerScrollView()
+        let tableView = ExplorerTableView()
+        var items: [FileItem] = []
+        /// 列高与滚动视图同高（只加一次约束）。
+        var fillsHeight = false
+
+        init(folder: URL) {
+            self.folder = folder
+
+            let separator = NSView()
+            separator.translatesAutoresizingMaskIntoConstraints = false
+            separator.wantsLayer = true
+            separator.layer?.backgroundColor = NSColor.separatorColor.cgColor
+
+            tableView.rowHeight = ColumnPresenter.rowHeight
+            tableView.style = .fullWidth
+            tableView.headerView = nil
+            tableView.intercellSpacing = NSSize(width: 4, height: 0)
+            tableView.allowsMultipleSelection = true
+            tableView.allowsEmptySelection = true
+            tableView.allowsTypeSelect = true
+            tableView.usesAlternatingRowBackgroundColors = false
+            tableView.gridStyleMask = []
+            tableView.columnAutoresizingStyle = .uniformColumnAutoresizingStyle
+            tableView.focusRingType = .none
+            let entry = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("entry"))
+            entry.width = ColumnPresenter.columnWidth - 16
+            entry.minWidth = 60
+            entry.resizingMask = .autoresizingMask
+            tableView.addTableColumn(entry)
+            tableView.registerForDraggedTypes(DragDrop.draggedTypes)
+            tableView.setDraggingSourceOperationMask([.copy, .move, .generic, .link], forLocal: false)
+            tableView.setDraggingSourceOperationMask([.copy, .move, .generic, .link], forLocal: true)
+            tableView.draggingDestinationFeedbackStyle = .regular
+
+            scrollView.documentView = tableView
+            scrollView.hasVerticalScroller = true
+            scrollView.autohidesScrollers = true
+            scrollView.borderType = .noBorder
+            scrollView.drawsBackground = false
+            scrollView.translatesAutoresizingMaskIntoConstraints = false
+
+            container.addSubview(scrollView)
+            container.addSubview(separator)
+            NSLayoutConstraint.activate([
+                scrollView.topAnchor.constraint(equalTo: container.topAnchor),
+                scrollView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+                scrollView.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 6),
+                scrollView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+                separator.widthAnchor.constraint(equalToConstant: 1),
+                separator.topAnchor.constraint(equalTo: container.topAnchor),
+                separator.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+                separator.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            ])
+            tableView.autoresizingMask = [.width]
+        }
+    }
+}
+
+/// 分栏里的一行：图标 + 文件名，文件夹带一个向右的小箭头（表示“点它会展开”）。
+final class ColumnEntryView: NSView {
+    private let iconView = NSImageView()
+    private let label = NSTextField(labelWithString: "")
+    private let chevron = NSImageView()
+
+    init(identifier: NSUserInterfaceItemIdentifier) {
+        super.init(frame: .zero)
+        self.identifier = identifier
+        iconView.translatesAutoresizingMaskIntoConstraints = false
+        iconView.imageScaling = .scaleProportionallyDown
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.font = .systemFont(ofSize: 12)
+        label.lineBreakMode = .byTruncatingMiddle
+        label.maximumNumberOfLines = 1
+        chevron.translatesAutoresizingMaskIntoConstraints = false
+        chevron.image = NSImage(systemSymbolName: "chevron.right", accessibilityDescription: nil)?
+            .withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 9, weight: .semibold))
+        chevron.contentTintColor = .tertiaryLabelColor
+        addSubview(iconView)
+        addSubview(label)
+        addSubview(chevron)
+        NSLayoutConstraint.activate([
+            iconView.leadingAnchor.constraint(equalTo: leadingAnchor),
+            iconView.centerYAnchor.constraint(equalTo: centerYAnchor),
+            iconView.widthAnchor.constraint(equalToConstant: 18),
+            iconView.heightAnchor.constraint(equalToConstant: 18),
+            label.leadingAnchor.constraint(equalTo: iconView.trailingAnchor, constant: 6),
+            label.centerYAnchor.constraint(equalTo: centerYAnchor),
+            chevron.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -4),
+            chevron.centerYAnchor.constraint(equalTo: centerYAnchor),
+            label.trailingAnchor.constraint(lessThanOrEqualTo: chevron.leadingAnchor, constant: -4),
+        ])
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    func configure(item: FileItem, context: PresentationContext) {
+        iconView.image = IconCache.fastIcon(for: item)
+        label.stringValue = item.displayName(showExtensions: context.showExtensions)
+        let dimmed = context.isDimmed(item)
+        label.textColor = dimmed ? .secondaryLabelColor : .labelColor
+        iconView.alphaValue = dimmed ? 0.5 : 1
+        chevron.isHidden = !item.isFolder
+        toolTip = item.name
+    }
+}
+

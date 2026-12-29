@@ -66,6 +66,11 @@ final class BrowserViewController: NSViewController {
         controller.delegate = self
         return controller
     }()
+    lazy var columnsController: ColumnPresenter = {
+        let controller = ColumnPresenter()
+        controller.delegate = self
+        return controller
+    }()
     lazy var thisMacController: ThisMacViewController = {
         let controller = ThisMacViewController()
         controller.delegate = self
@@ -350,7 +355,15 @@ final class BrowserViewController: NSViewController {
         isBusy = false
         rawItems = []
         items = []
-        viewSettings = FolderViewStore.shared.settings(for: location)
+        let storedSettings = FolderViewStore.shared.settings(for: location)
+        if viewSettings.viewMode == .columns, case .folder = location {
+            // 分栏是“看目录树的姿势”：换文件夹时不要被每个文件夹各自的旧布局顶掉。
+            var sticky = storedSettings
+            sticky.viewMode = .columns
+            viewSettings = sticky
+        } else {
+            viewSettings = storedSettings
+        }
         updateChrome()
         navigationPane.reveal(location)
 
@@ -422,8 +435,14 @@ final class BrowserViewController: NSViewController {
     /// Swaps between the Details table and the icon grid as the view mode requires.
     func installPresenter() {
         let mode = viewSettings.viewMode
-        let target: ItemPresenter = mode == .details ? detailsController : iconsController
-        if mode != .details { iconsController.setMode(mode) }
+        let target: ItemPresenter
+        switch mode {
+        case .details: target = detailsController
+        case .columns: target = columnsController
+        default:
+            iconsController.setMode(mode)
+            target = iconsController
+        }
         let previous = presenter
         let window = view.window
         let hadFocus = previous?.containsFirstResponder == true || window?.firstResponder == nil || window?.firstResponder === window
@@ -446,7 +465,8 @@ final class BrowserViewController: NSViewController {
             viewMode: viewSettings.viewMode,
             sort: viewSettings.sort,
             groupBy: viewSettings.groupBy,
-            display: .current
+            display: .current,
+            folder: location.folderURL
         )
     }
 
