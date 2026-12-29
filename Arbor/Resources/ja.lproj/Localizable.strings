@@ -15,7 +15,7 @@
 "1 item selected" = "1 個の項目を選択";
 "A file name can't contain any of the following characters: / :" = "ファイル名に次の文字は使えません: / :";
 "A long time ago" = "かなり前";
-"About Arbor" = "Arbor について";
+"About Arbor" = "My Computer について";
 "Accessed" = "アクセス日時";
 "Advanced settings:" = "詳細設定:";
 "All of type File folder" = "すべて種類 ファイル フォルダー";
@@ -26,13 +26,13 @@
 "Applications" = "アプリケーション";
 "Apply" = "適用";
 "Apply to Folders" = "フォルダーに適用";
-"Arbor Keyboard Shortcuts" = "Arbor のキーボード ショートカット";
+"Arbor Keyboard Shortcuts" = "My Computer のキーボード ショートカット";
 "Arbor can't find “%@”." = "“%@” が見つかりません。";
 "Arbor couldn't change Open at login." = "「ログイン時に開く」を変更できませんでした。";
 "Arbor couldn't connect to “%@”." = "“%@” に接続できませんでした。";
 "Arbor couldn't create “%@”." = "“%@” を作成できませんでした。";
 "Arbor couldn't extract “%@”." = "“%@” を展開できませんでした。";
-"Arbor searches folders directly, so every folder is treated as a non-indexed location. Results appear as they're found." = "Arbor はフォルダーを直接検索するため、すべてのフォルダーがインデックスのない場所として扱われます。結果は見つかった順に表示されます。";
+"Arbor searches folders directly, so every folder is treated as a non-indexed location. Results appear as they're found." = "My Computer はフォルダーを直接検索するため、すべてのフォルダーがインデックスのない場所として扱われます。結果は見つかった順に表示されます。";
 "Ascending" = "昇順";
 "Attributes" = "属性";
 "Automatically type into the Search Box" = "自動的に検索ボックスに入力する";
@@ -48,7 +48,7 @@
 "Choose a different shortcut." = "別のショートカットを選択してください。";
 "Choose another app…" = "別のアプリを選択…";
 "Clear" = "消去";
-"Clear Arbor history" = "Arbor の履歴を消去する";
+"Clear Arbor history" = "My Computer の履歴を消去する";
 "Clear Menu" = "メニューを消去";
 "Click items as follows" = "クリック方法";
 "Close Tab" = "タブを閉じる";
@@ -133,7 +133,7 @@
 "Hidden Items" = "隠しファイル";
 "Hidden files and folders" = "ファイルとフォルダーの表示";
 "Hidden items" = "隠しファイル";
-"Hide Arbor" = "Arbor を隠す";
+"Hide Arbor" = "My Computer を隠す";
 "Hide Others" = "ほかを隠す";
 "Hide empty drives" = "空のドライブは表示しない";
 "Hide extensions for known file types" = "登録されている拡張子は表示しない";
@@ -155,7 +155,7 @@
 "Large icons (⌃⇧2)" = "大アイコン (⌃⇧2)";
 "Last month" = "先月";
 "Last week" = "先週";
-"Like Win+E on Windows. The shortcut works while Arbor is running, so turn on Open Arbor at login too." = "Windows の Win+E と同じです。ショートカットは Arbor の起動中に使えるので、「ログイン時に Arbor を開く」もオンにしてください。";
+"Like Win+E on Windows. The shortcut works while Arbor is running, so turn on Open Arbor at login too." = "Windows の Win+E と同じです。ショートカットは My Computer の起動中に使えるので、「ログイン時に My Computer を開く」もオンにしてください。";
 "List" = "一覧";
 "Location" = "場所";
 "Map Network Drive…" = "ネットワーク ドライブの割り当て…";
@@ -184,8 +184,8 @@
 "OK" = "OK";
 "Off" = "オフ";
 "Open" = "開く";
-"Open Arbor at login" = "ログイン時に Arbor を開く";
-"Open Arbor to:" = "Arbor を開いたときの表示:";
+"Open Arbor at login" = "ログイン時に My Computer を開く";
+"Open Arbor to:" = "My Computer を開いたときの表示:";
 "Open a window from any app:" = "どのアプリからでもウィンドウを開く:";
 "Open each folder in its own window" = "別のウィンドウでフォルダーを開く";
 "Open each folder in the same window" = "同じウィンドウでフォルダーを開く";
@@ -211,10 +211,10 @@
 "Privacy" = "プライバシー";
 "Properties" = "プロパティ";
 "Quick Look" = "クイックルック";
-"Quit Arbor" = "Arbor を終了";
+"Quit Arbor" = "My Computer を終了";
 "Read-only (Locked)" = "読み取り専用 (ロック)";
 "Recent Files" = "最近使ったファイル";
-"Reconnect when Arbor starts" = "Arbor の起動時に再接続する";
+"Reconnect when Arbor starts" = "My Computer の起動時に再接続する";
 "Redo" = "やり直し";
 "Refresh" = "最新の情報に更新";
 "Refresh (F5)" = "最新の情報に更新 (F5)";
@@ -290,7 +290,7 @@
 "Unspecified" = "指定なし";
 "Up" = "上へ";
 "Up to parent folder (⌥↑)" = "1 つ上のフォルダーへ (⌥↑)";
-"Make Arbor the Default" = "Arbor を既定にする";
+"Make Arbor the Default" = "My Computer を既定にする";
 "“Show in Finder” in other apps currently opens %@." = "ほかのアプリの「Finder に表示」は現在 %@ で開きます。";
 "macOS keeps Finder for the Desktop and the Dock, and recent versions don't let another app open folders." = "デスクトップと Dock では macOS は Finder を使い続けます。最近のバージョンでは、ほかのアプリでフォルダーを開くようには変更できません。";
 "Use Backspace to go back (otherwise it deletes)" = "Backspace キーで戻る (オフのときは削除)";
@@ -307,7 +307,7 @@
 "Yesterday" = "昨日";
 "You can apply this view (such as Details or Icons) to all folders." = "このフォルダーで使用している表示方法 (詳細、アイコンなど) を、すべてのフォルダーに適用できます。";
 "You can't undo this action." = "この操作は元に戻せません。";
-"You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)." = "現在、このフォルダーにアクセスする許可がありません。\n\n開くには、システム設定 › プライバシーとセキュリティ › ファイルとフォルダー (またはフルディスクアクセス) で Arbor にアクセスを許可してください。";
+"You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)." = "現在、このフォルダーにアクセスする許可がありません。\n\n開くには、システム設定 › プライバシーとセキュリティ › ファイルとフォルダー (またはフルディスクアクセス) で My Computer にアクセスを許可してください。";
 "You have chosen to display protected operating system files (such as .DS_Store and the system folders at the top of your startup disk). macOS needs these files to run properly. Deleting or editing them can make your Mac unusable.\n\nAre you sure you want to display these files?" = "保護されたオペレーティング システム ファイル (.DS_Store や起動ディスク直下のシステム フォルダーなど) を表示するように選択しました。これらのファイルは macOS の動作に必要です。削除や編集を行うと、Mac が使用できなくなる可能性があります。\n\nこれらのファイルを表示しますか?";
 "You must type a file name." = "ファイル名を入力してください。";
 "Zoom" = "拡大/縮小";
@@ -319,10 +319,10 @@
 "“%@” can't be moved to the Trash." = "“%@” をゴミ箱に移動できません。";
 "⌥⌘Space" = "⌥⌘スペース";
 "Grant Access" = "アクセスを許可";
-"Arbor is sandboxed in the App Store version. Choose your startup disk (Macintosh HD) to let Arbor show all your files, or choose a single folder." = "App Store 版の Arbor はサンドボックス内で動作します。起動ディスク (Macintosh HD) を選ぶとすべてのファイルを表示できます。特定のフォルダーだけを選ぶこともできます。";
+"Arbor is sandboxed in the App Store version. Choose your startup disk (Macintosh HD) to let Arbor show all your files, or choose a single folder." = "App Store 版の My Computer はサンドボックス内で動作します。起動ディスク (Macintosh HD) を選ぶとすべてのファイルを表示できます。特定のフォルダーだけを選ぶこともできます。";
 "Grant Disk Access…" = "ディスクへのアクセスを許可…";
 "Check for Updates…" = "アップデートを確認…";
-"Arbor doesn't have access to this folder yet.\n\nChoose Arbor › Grant Disk Access… and select your startup disk." = "Arbor はまだこのフォルダーにアクセスできません。\n\nArbor › ディスクへのアクセスを許可… を選択し、起動ディスクを選んでください。";
+"Arbor doesn't have access to this folder yet.\n\nChoose Arbor › Grant Disk Access… and select your startup disk." = "My Computer はまだこのフォルダーにアクセスできません。\n\nArbor › ディスクへのアクセスを許可… を選択し、起動ディスクを選んでください。";
 "Collapse all groups" = "すべてのグループを折りたたむ";
 "Collapse group" = "グループを折りたたむ";
 "Details Pane" = "詳細ウィンドウ";
@@ -378,8 +378,8 @@
 "Extract…" = "展開…";
 "Extract" = "展開";
 "This archive is empty." = "このアーカイブは空です。";
-"Arbor couldn't read this archive." = "Arbor はこのアーカイブを読み込めませんでした。";
-"Arbor couldn't create the archive." = "Arbor はアーカイブを作成できませんでした。";
+"Arbor couldn't read this archive." = "My Computer はこのアーカイブを読み込めませんでした。";
+"Arbor couldn't create the archive." = "My Computer はアーカイブを作成できませんでした。";
 "Compressed Archive" = "圧縮アーカイブ";
 "Archive" = "アーカイブ";
 "Path" = "パス";
@@ -422,8 +422,8 @@
 "Language:" = "言語:";
 "Enable tabs (multiple tabs in one window)" = "タブを有効にする (1 つのウィンドウで複数タブ)";
 "Show Tab Bar" = "タブバーを表示";
-"Restart Arbor to apply the new language?" = "新しい言語を適用するために Arbor を再起動しますか?";
-"The language change will take effect the next time Arbor opens." = "言語の変更は次回 Arbor を開いたときに反映されます。";
+"Restart Arbor to apply the new language?" = "新しい言語を適用するために My Computer を再起動しますか?";
+"The language change will take effect the next time Arbor opens." = "言語の変更は次回 My Computer を開いたときに反映されます。";
 "Restart Now" = "今すぐ再起動";
 "Later" = "後で";
 "Paste alias" = "エイリアスを貼り付け";
@@ -583,7 +583,7 @@
 "Remove default" = "既定を解除";
 "Always use this app to open .%@ files" = "常にこのアプリを使って .%@ ファイルを開く";
 "Removing the default switches back to %@." = "既定を解除すると %@ に戻ります。";
-"macOS can't clear a default that wasn't set in Arbor. Choose another app instead." = "Arbor で設定していない既定は macOS では解除できません。別のアプリを選択してください。";
+"macOS can't clear a default that wasn't set in Arbor. Choose another app instead." = "My Computer で設定していない既定は macOS では解除できません。別のアプリを選択してください。";
 "Change…" = "変更…";
 "Windows-style window buttons" = "Windows 形式のウィンドウ ボタン";
 "Minimize, maximize and close on the right of the title bar, as in Windows." = "Windows と同じく、最小化、最大化、閉じるをタイトル バーの右側に表示します。";
@@ -609,11 +609,11 @@
 "The server can't be reached. Check the address and your network connection." = "サーバーに接続できません。アドレスとネットワーク接続を確認してください。";
 "The server doesn't have a share with that name." = "サーバーにその名前の共有はありません。";
 "This Mac can't connect to this kind of server." = "この Mac はこの種類のサーバーに接続できません。";
-"Arbor isn't allowed to read the Trash." = "Arbor にはゴミ箱を読み取る権限がありません。";
+"Arbor isn't allowed to read the Trash." = "My Computer にはゴミ箱を読み取る権限がありません。";
 
 /* Welcome page and drive properties */
-"Welcome to Arbor" = "Arbor へようこそ";
-"Choose how Arbor looks and works, or just press Get started." = "Arbor の見た目と動作を選べます。このまま [はじめる] を押してもかまいません。";
+"Welcome to Arbor" = "My Computer へようこそ";
+"Choose how Arbor looks and works, or just press Get started." = "My Computer の見た目と動作を選べます。このまま [はじめる] を押してもかまいません。";
 "Window buttons" = "ウィンドウ ボタン";
 "Mac style, on the left" = "Mac 形式 (左側)";
 "Windows style, on the right" = "Windows 形式 (右側)";
@@ -621,11 +621,11 @@
 "Windows 11 short menu" = "Windows 11 の短いメニュー";
 "Hide (Report)" = "表示しない (Report)";
 "Show (Report.docx)" = "表示する (Report.docx)";
-"Use Arbor instead of Finder" = "Finder の代わりに Arbor を使う";
-"“Show in Finder” in other apps then opens Arbor. macOS keeps Finder for the Desktop and the Dock." = "ほかのアプリの「Finder に表示」で Arbor が開くようになります。デスクトップと Dock では macOS は Finder を使い続けます。";
+"Use Arbor instead of Finder" = "Finder の代わりに My Computer を使う";
+"“Show in Finder” in other apps then opens Arbor. macOS keeps Finder for the Desktop and the Dock." = "ほかのアプリの「Finder に表示」で My Computer が開くようになります。デスクトップと Dock では macOS は Finder を使い続けます。";
 "Disk access" = "ディスクへのアクセス";
 "The App Store version can only see the disks and folders you choose. Choose your startup disk to let Arbor show all your files." = "App Store 版では、選んだディスクとフォルダーだけを表示できます。起動ディスクを選ぶと、すべてのファイルを表示できます。";
-"Arbor can now show your files." = "Arbor でファイルを表示できるようになりました。";
+"Arbor can now show your files." = "My Computer でファイルを表示できるようになりました。";
 "You can change these later in Folder Options." = "これらは後からフォルダー オプションで変更できます。";
 "Get started" = "はじめる";
 "Show Welcome Again" = "ようこそ画面をもう一度表示";

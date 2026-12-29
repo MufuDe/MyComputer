@@ -26,7 +26,7 @@
 "Applications" = "응용 프로그램";
 "Apply" = "적용";
 "Apply to Folders" = "모든 폴더에 적용";
-"Arbor Keyboard Shortcuts" = "Arbor 키보드 단축키";
+"Arbor Keyboard Shortcuts" = "My Computer 키보드 단축키";
 "Arbor can't find “%@”." = "Arbor에서 “%@”을(를) 찾을 수 없습니다.";
 "Arbor couldn't change Open at login." = "Arbor에서 로그인 시 열기 설정을 변경할 수 없습니다.";
 "Arbor couldn't connect to “%@”." = "Arbor에서 “%@”에 연결할 수 없습니다.";
@@ -51,7 +51,7 @@
 "Choose a different shortcut." = "다른 단축키를 선택하세요.";
 "Choose another app…" = "다른 앱 선택…";
 "Clear" = "지우기";
-"Clear Arbor history" = "Arbor 기록 지우기";
+"Clear Arbor history" = "My Computer 기록 지우기";
 "Clear Menu" = "메뉴 지우기";
 "Click items as follows" = "항목을 클릭할 때의 동작";
 "Close Tab" = "탭 닫기";
@@ -148,7 +148,7 @@
 "Hidden Items" = "숨긴 항목";
 "Hidden files and folders" = "숨김 파일 및 폴더";
 "Hidden items" = "숨긴 항목";
-"Hide Arbor" = "Arbor 가리기";
+"Hide Arbor" = "My Computer 가리기";
 "Hide Others" = "기타 가리기";
 "Hide empty drives" = "빈 드라이브 숨기기";
 "Hide extensions for known file types" = "알려진 파일 형식의 파일 확장명 숨기기";
@@ -170,7 +170,7 @@
 "Large icons (⌃⇧2)" = "큰 아이콘 (⌃⇧2)";
 "Last month" = "지난달";
 "Last week" = "지난주";
-"Like Win+E on Windows. The shortcut works while Arbor is running, so turn on Open Arbor at login too." = "Windows의 Win+E와 같습니다. Arbor가 실행 중일 때 동작하므로 '로그인 시 Arbor 열기'도 켜 두세요.";
+"Like Win+E on Windows. The shortcut works while Arbor is running, so turn on Open Arbor at login too." = "Windows의 Win+E와 같습니다. Arbor가 실행 중일 때 동작하므로 '로그인 시 My Computer 열기'도 켜 두세요.";
 "List" = "간단히";
 "Location" = "위치";
 "Map Network Drive…" = "네트워크 드라이브 연결…";
@@ -202,8 +202,8 @@
 "OK" = "확인";
 "Off" = "끔";
 "Open" = "열기";
-"Open Arbor at login" = "로그인 시 Arbor 열기";
-"Open Arbor to:" = "Arbor 열기 대상:";
+"Open Arbor at login" = "로그인 시 My Computer 열기";
+"Open Arbor to:" = "My Computer 열기 대상:";
 "Open a window from any app:" = "모든 앱에서 새 창 열기:";
 "Open each folder in its own window" = "각각의 폴더를 새 창에서 열기";
 "Open each folder in the same window" = "같은 창에서 폴더 열기";
@@ -232,11 +232,11 @@
 "Properties…" = "속성…";
 "Query" = "검색어";
 "Quick Look" = "훑어보기";
-"Quit Arbor" = "Arbor 종료";
+"Quit Arbor" = "My Computer 종료";
 "Read-only (Locked)" = "읽기 전용 (잠김)";
 "Recent Files" = "최근에 사용한 파일";
 "Recent Files Are Turned Off" = "최근에 사용한 파일이 꺼져 있음";
-"Reconnect when Arbor starts" = "Arbor 시작 시 다시 연결";
+"Reconnect when Arbor starts" = "My Computer 시작 시 다시 연결";
 "Redo" = "다시 실행";
 "Refresh" = "새로 고침";
 "Refresh (F5)" = "새로 고침 (F5)";
@@ -611,7 +611,7 @@
 "Arbor isn't allowed to read the Trash." = "Arbor에 휴지통을 읽을 권한이 없습니다.";
 
 /* Welcome page and drive properties */
-"Welcome to Arbor" = "Arbor 시작";
+"Welcome to Arbor" = "My Computer 시작";
 "Choose how Arbor looks and works, or just press Get started." = "Arbor의 모양과 동작을 선택하거나 바로 [시작하기]를 누르세요.";
 "Window buttons" = "창 단추";
 "Mac style, on the left" = "Mac 스타일, 왼쪽";
@@ -620,7 +620,7 @@
 "Windows 11 short menu" = "Windows 11 짧은 메뉴";
 "Hide (Report)" = "숨기기 (Report)";
 "Show (Report.docx)" = "표시 (Report.docx)";
-"Use Arbor instead of Finder" = "Finder 대신 Arbor 사용";
+"Use Arbor instead of Finder" = "Finder 대신 My Computer 사용";
 "“Show in Finder” in other apps then opens Arbor. macOS keeps Finder for the Desktop and the Dock." = "다른 앱의 ‘Finder에서 보기’가 Arbor에서 열립니다. macOS는 데스크탑과 Dock에서 Finder를 계속 사용합니다.";
 "Disk access" = "디스크 접근";
 "The App Store version can only see the disks and folders you choose. Choose your startup disk to let Arbor show all your files." = "App Store 버전은 선택한 디스크와 폴더만 볼 수 있습니다. 모든 파일을 표시하려면 시동 디스크를 선택하세요.";

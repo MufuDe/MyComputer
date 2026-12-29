@@ -22,7 +22,7 @@
 "9 - Ultra" = "9 - Ultra";
 "A file name can't contain any of the following characters: / :" = "Een bestandsnaam mag geen van de volgende tekens bevatten: / :";
 "A long time ago" = "Lang geleden";
-"About Arbor" = "Over Arbor";
+"About Arbor" = "Over My Computer";
 "Accessed" = "Laatst geopend";
 "Add to Archive" = "Toevoegen aan archief";
 "Add to Archive…" = "Toevoegen aan archief…";
@@ -40,16 +40,16 @@
 "Apply" = "Toepassen";
 "Apply to Folders" = "Op mappen toepassen";
 "Arbor Keyboard Shortcuts" = "Arbor-sneltoetsen";
-"Arbor can't find “%@”." = "Arbor kan “%@” niet vinden.";
-"Arbor couldn't change Open at login." = "Arbor kan “Arbor openen bij inloggen” niet wijzigen.";
-"Arbor couldn't connect to “%@”." = "Arbor kan geen verbinding maken met “%@”.";
-"Arbor couldn't create the archive." = "Arbor kan het archief niet maken.";
-"Arbor couldn't create “%@”." = "Arbor kan “%@” niet maken.";
-"Arbor couldn't extract “%@”." = "Arbor kan “%@” niet uitpakken.";
-"Arbor couldn't read this archive." = "Arbor kan dit archief niet lezen.";
-"Arbor doesn't have access to this folder yet.\n\nChoose Arbor › Grant Disk Access… and select your startup disk." = "Arbor heeft nog geen toegang tot deze map.\n\nKies Arbor › Schijftoegang verlenen… en selecteer uw opstartschijf.";
-"Arbor is sandboxed in the App Store version. Choose your startup disk (Macintosh HD) to let Arbor show all your files, or choose a single folder." = "De App Store-versie van Arbor draait in een sandbox. Kies uw opstartschijf (Macintosh HD) zodat Arbor al uw bestanden kan weergeven, of kies een afzonderlijke map.";
-"Arbor searches folders directly, so every folder is treated as a non-indexed location. Results appear as they're found." = "Arbor doorzoekt mappen rechtstreeks, waardoor elke map als een niet-geïndexeerde locatie wordt behandeld. Resultaten verschijnen zodra ze worden gevonden.";
+"Arbor can't find “%@”." = "My Computer kan “%@” niet vinden.";
+"Arbor couldn't change Open at login." = "My Computer kan “My Computer openen bij inloggen” niet wijzigen.";
+"Arbor couldn't connect to “%@”." = "My Computer kan geen verbinding maken met “%@”.";
+"Arbor couldn't create the archive." = "My Computer kan het archief niet maken.";
+"Arbor couldn't create “%@”." = "My Computer kan “%@” niet maken.";
+"Arbor couldn't extract “%@”." = "My Computer kan “%@” niet uitpakken.";
+"Arbor couldn't read this archive." = "My Computer kan dit archief niet lezen.";
+"Arbor doesn't have access to this folder yet.\n\nChoose Arbor › Grant Disk Access… and select your startup disk." = "My Computer heeft nog geen toegang tot deze map.\n\nKies My Computer › Schijftoegang verlenen… en selecteer uw opstartschijf.";
+"Arbor is sandboxed in the App Store version. Choose your startup disk (Macintosh HD) to let Arbor show all your files, or choose a single folder." = "De App Store-versie van My Computer draait in een sandbox. Kies uw opstartschijf (Macintosh HD) zodat My Computer al uw bestanden kan weergeven, of kies een afzonderlijke map.";
+"Arbor searches folders directly, so every folder is treated as a non-indexed location. Results appear as they're found." = "My Computer doorzoekt mappen rechtstreeks, waardoor elke map als een niet-geïndexeerde locatie wordt behandeld. Resultaten verschijnen zodra ze worden gevonden.";
 "Archive" = "Archief";
 "Archive format:" = "Archiefindeling:";
 "Archive:" = "Archief:";
@@ -85,7 +85,7 @@
 "Compact view" = "Compacte weergave";
 "Compress" = "Comprimeren";
 "Compress to" = "Comprimeren naar";
-"Arbor couldn't run “%@”." = "Arbor kan “%@” niet uitvoeren.";
+"Arbor couldn't run “%@”." = "My Computer kan “%@” niet uitvoeren.";
 "Full menu, Services grouped" = "Volledig menu, diensten gegroepeerd";
 "Full menu, Services listed" = "Volledig menu, diensten los";
 "Short menu with Show more options" = "Kort menu met Meer opties weergeven";
@@ -217,7 +217,7 @@
 "Hidden Items" = "Verborgen items";
 "Hidden files and folders" = "Verborgen bestanden en mappen";
 "Hidden items" = "Verborgen items";
-"Hide Arbor" = "Verberg Arbor";
+"Hide Arbor" = "Verberg My Computer";
 "Hide Others" = "Verberg andere";
 "Hide empty drives" = "Lege stations verbergen";
 "Hide extensions for known file types" = "Extensies voor bekende bestandstypen verbergen";
@@ -241,7 +241,7 @@
 "Last month" = "Vorige maand";
 "Last week" = "Vorige week";
 "Later" = "Later";
-"Like Win+E on Windows. The shortcut works while Arbor is running, so turn on Open Arbor at login too." = "Net als Win+E in Windows. De sneltoets werkt zolang Arbor actief is, dus schakel ook “Arbor openen bij inloggen” in.";
+"Like Win+E on Windows. The shortcut works while Arbor is running, so turn on Open Arbor at login too." = "Net als Win+E in Windows. De sneltoets werkt zolang My Computer actief is, dus schakel ook “My Computer openen bij inloggen” in.";
 "List" = "Lijst";
 "Location" = "Locatie";
 "Map Network Drive…" = "Netwerkverbinding maken…";
@@ -292,8 +292,8 @@
 "OK" = "OK";
 "Off" = "Uit";
 "Open" = "Openen";
-"Open Arbor at login" = "Arbor openen bij inloggen";
-"Open Arbor to:" = "Arbor openen op:";
+"Open Arbor at login" = "My Computer openen bij inloggen";
+"Open Arbor to:" = "My Computer openen op:";
 "Open Templates Folder…" = "Sjablonenmap openen…";
 "Open a window from any app:" = "Een venster openen vanuit elke app:";
 "Open each folder in its own window" = "Elke map in een eigen venster openen";
@@ -335,12 +335,12 @@
 "Properties…" = "Eigenschappen…";
 "Query" = "Zoekopdracht";
 "Quick Look" = "Snelle weergave";
-"Quit Arbor" = "Stop Arbor";
+"Quit Arbor" = "Stop My Computer";
 "Read" = "Lezen";
 "Read-only (Locked)" = "Alleen-lezen (Beveiligd)";
 "Recent Files" = "Recente bestanden";
 "Recent Files Are Turned Off" = "Recente bestanden zijn uitgeschakeld";
-"Reconnect when Arbor starts" = "Opnieuw verbinden bij starten van Arbor";
+"Reconnect when Arbor starts" = "Opnieuw verbinden bij starten van My Computer";
 "Redo" = "Opnieuw";
 "Reenter password:" = "Wachtwoord herhalen:";
 "Refresh" = "Vernieuwen";
@@ -353,7 +353,7 @@
 "Replace" = "Vervangen";
 "Reset Folders" = "Mappen opnieuw instellen";
 "Resolution" = "Resolutie";
-"Restart Arbor to apply the new language?" = "Arbor opnieuw starten om de nieuwe taal toe te passen?";
+"Restart Arbor to apply the new language?" = "My Computer opnieuw starten om de nieuwe taal toe te passen?";
 "Restart Now" = "Nu opnieuw starten";
 "Restore Defaults" = "Standaardwaarden herstellen";
 "Restore Finder" = "Finder herstellen";
@@ -420,7 +420,7 @@
 "The archive may be damaged, password-protected, or use an unsupported format." = "Het archief is mogelijk beschadigd, beveiligd met een wachtwoord of gebruikt een niet-ondersteunde indeling.";
 "The destination already has a file named “%@”" = "De doelmap bevat al een bestand met de naam “%@”";
 "The destination folder is a subfolder of the source folder." = "De doelmap is een submap van de bronmap.";
-"The language change will take effect the next time Arbor opens." = "De taalwijziging wordt van kracht wanneer u Arbor opnieuw opent.";
+"The language change will take effect the next time Arbor opens." = "De taalwijziging wordt van kracht wanneer u My Computer opnieuw opent.";
 "The specified file name is not valid." = "De opgegeven bestandsnaam is ongeldig.";
 "There is already a file with the same name in this location." = "Er bestaat al een bestand met dezelfde naam op deze locatie.";
 "These %lld items can't be moved to the Trash." = "Deze %lld items kunnen niet naar de prullenmand worden verplaatst.";
@@ -445,7 +445,7 @@
 "Unspecified" = "Niet opgegeven";
 "Up" = "Omhoog";
 "Up to parent folder (⌥↑)" = "Naar bovenliggende map (⌥↑)";
-"Make Arbor the Default" = "Maak Arbor de standaard";
+"Make Arbor the Default" = "Maak My Computer de standaard";
 "“Show in Finder” in other apps currently opens %@." = "‘Show in Finder’ in andere apps opent nu %@.";
 "macOS keeps Finder for the Desktop and the Dock, and recent versions don't let another app open folders." = "macOS houdt Finder voor het bureaublad en het Dock, en recente versies laten geen andere app mappen openen.";
 "Use Backspace to go back (otherwise it deletes)" = "Backspace gebruiken om terug te gaan (anders verwijderen)";
@@ -467,7 +467,7 @@
 "Yesterday" = "Gisteren";
 "You can apply this view (such as Details or Icons) to all folders." = "U kunt deze weergave (zoals Details of Pictogrammen) op alle mappen toepassen.";
 "You can't undo this action." = "U kunt deze actie niet ongedaan maken.";
-"You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)." = "U hebt momenteel geen toegang tot deze map.\n\nGeef Arbor toegang via Systeeminstellingen › Privacy en beveiliging › Bestanden en mappen (of Volledige schijftoegang).";
+"You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)." = "U hebt momenteel geen toegang tot deze map.\n\nGeef My Computer toegang via Systeeminstellingen › Privacy en beveiliging › Bestanden en mappen (of Volledige schijftoegang).";
 "You have chosen to display protected operating system files (such as .DS_Store and the system folders at the top of your startup disk). macOS needs these files to run properly. Deleting or editing them can make your Mac unusable.\n\nAre you sure you want to display these files?" = "U hebt ervoor gekozen beveiligde besturingssysteembestanden weer te geven (zoals .DS_Store en de systeemmappen boven in uw opstartschijf). macOS heeft deze bestanden nodig om goed te werken. Als u ze verwijdert of bewerkt, kan uw Mac onbruikbaar worden.\n\nWeet u zeker dat u deze bestanden wilt weergeven?";
 "You must type a file name." = "U moet een bestandsnaam typen.";
 "ZIP Archive (.zip)" = "ZIP-archief (.zip)";
@@ -582,7 +582,7 @@
 "Remove default" = "Standaard verwijderen";
 "Always use this app to open .%@ files" = "Altijd deze app gebruiken om .%@-bestanden te openen";
 "Removing the default switches back to %@." = "Bij verwijderen wordt weer %@ gebruikt.";
-"macOS can't clear a default that wasn't set in Arbor. Choose another app instead." = "macOS kan een standaard die niet in Arbor is ingesteld niet wissen. Kies in plaats daarvan een andere app.";
+"macOS can't clear a default that wasn't set in Arbor. Choose another app instead." = "macOS kan een standaard die niet in My Computer is ingesteld niet wissen. Kies in plaats daarvan een andere app.";
 "Change…" = "Wijzig…";
 "Windows-style window buttons" = "Vensterknoppen in Windows-stijl";
 "Minimize, maximize and close on the right of the title bar, as in Windows." = "Minimaliseren, maximaliseren en sluiten rechts in de titelbalk, zoals in Windows.";
@@ -608,11 +608,11 @@
 "The server can't be reached. Check the address and your network connection." = "De server is niet bereikbaar. Controleer het adres en uw netwerkverbinding.";
 "The server doesn't have a share with that name." = "De server heeft geen share met die naam.";
 "This Mac can't connect to this kind of server." = "Deze Mac kan geen verbinding maken met dit soort server.";
-"Arbor isn't allowed to read the Trash." = "Arbor mag de prullenmand niet lezen.";
+"Arbor isn't allowed to read the Trash." = "My Computer mag de prullenmand niet lezen.";
 
 /* Welcome page and drive properties */
-"Welcome to Arbor" = "Welkom bij Arbor";
-"Choose how Arbor looks and works, or just press Get started." = "Kies hoe Arbor eruitziet en werkt, of klik gewoon op Aan de slag.";
+"Welcome to Arbor" = "Welkom bij My Computer";
+"Choose how Arbor looks and works, or just press Get started." = "Kies hoe My Computer eruitziet en werkt, of klik gewoon op Aan de slag.";
 "Window buttons" = "Vensterknoppen";
 "Mac style, on the left" = "Mac-stijl, links";
 "Windows style, on the right" = "Windows-stijl, rechts";
@@ -620,11 +620,11 @@
 "Windows 11 short menu" = "Kort menu van Windows 11";
 "Hide (Report)" = "Verbergen (Report)";
 "Show (Report.docx)" = "Weergeven (Report.docx)";
-"Use Arbor instead of Finder" = "Arbor gebruiken in plaats van Finder";
+"Use Arbor instead of Finder" = "My Computer gebruiken in plaats van Finder";
 "“Show in Finder” in other apps then opens Arbor. macOS keeps Finder for the Desktop and the Dock." = "‘Show in Finder’ in andere apps opent dan Arbor. macOS houdt Finder voor het bureaublad en het Dock.";
 "Disk access" = "Schijftoegang";
-"The App Store version can only see the disks and folders you choose. Choose your startup disk to let Arbor show all your files." = "De App Store-versie ziet alleen de schijven en mappen die u kiest. Kies uw opstartschijf zodat Arbor al uw bestanden kan weergeven.";
-"Arbor can now show your files." = "Arbor kan uw bestanden nu weergeven.";
+"The App Store version can only see the disks and folders you choose. Choose your startup disk to let Arbor show all your files." = "De App Store-versie ziet alleen de schijven en mappen die u kiest. Kies uw opstartschijf zodat My Computer al uw bestanden kan weergeven.";
+"Arbor can now show your files." = "My Computer kan uw bestanden nu weergeven.";
 "You can change these later in Folder Options." = "U kunt dit later wijzigen in Mapopties.";
 "Get started" = "Aan de slag";
 "Show Welcome Again" = "Welkomstscherm opnieuw weergeven";

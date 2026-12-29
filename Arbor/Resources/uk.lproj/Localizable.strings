@@ -22,7 +22,7 @@
 "9 - Ultra" = "9 - Ультра";
 "A file name can't contain any of the following characters: / :" = "Ім'я файлу не може містити жодного з таких символів: / :";
 "A long time ago" = "Давно";
-"About Arbor" = "Про Arbor";
+"About Arbor" = "Про My Computer";
 "Accessed" = "Відкрито";
 "Add to Archive" = "Додати до архіву";
 "Add to Archive…" = "Додати до архіву…";
@@ -39,17 +39,17 @@
 "Applications" = "Програми";
 "Apply" = "Застосувати";
 "Apply to Folders" = "Застосувати до папок";
-"Arbor Keyboard Shortcuts" = "Клавіатурні скорочення Arbor";
-"Arbor can't find “%@”." = "Arbor не може знайти «%@».";
-"Arbor couldn't change Open at login." = "Arbor не вдалося змінити параметр відкриття під час входу.";
-"Arbor couldn't connect to “%@”." = "Arbor не вдалося підключитися до «%@».";
-"Arbor couldn't create the archive." = "Arbor не вдалося створити архів.";
-"Arbor couldn't create “%@”." = "Arbor не вдалося створити «%@».";
-"Arbor couldn't extract “%@”." = "Arbor не вдалося видобути «%@».";
-"Arbor couldn't read this archive." = "Arbor не вдалося прочитати цей архів.";
-"Arbor doesn't have access to this folder yet.\n\nChoose Arbor › Grant Disk Access… and select your startup disk." = "Arbor ще не має доступу до цієї папки.\n\nВиберіть «Arbor › Надати доступ до диска…» і виберіть свій стартовий диск.";
-"Arbor is sandboxed in the App Store version. Choose your startup disk (Macintosh HD) to let Arbor show all your files, or choose a single folder." = "Версія Arbor з App Store працює в ізольованому середовищі. Виберіть стартовий диск (Macintosh HD), щоб Arbor міг показувати всі файли, або виберіть окрему папку.";
-"Arbor searches folders directly, so every folder is treated as a non-indexed location. Results appear as they're found." = "Arbor виконує пошук у папках безпосередньо, тому кожна папка розглядається як неіндексоване розташування. Результати з'являються в міру знаходження.";
+"Arbor Keyboard Shortcuts" = "Клавіатурні скорочення My Computer";
+"Arbor can't find “%@”." = "My Computer не може знайти «%@».";
+"Arbor couldn't change Open at login." = "My Computer не вдалося змінити параметр відкриття під час входу.";
+"Arbor couldn't connect to “%@”." = "My Computer не вдалося підключитися до «%@».";
+"Arbor couldn't create the archive." = "My Computer не вдалося створити архів.";
+"Arbor couldn't create “%@”." = "My Computer не вдалося створити «%@».";
+"Arbor couldn't extract “%@”." = "My Computer не вдалося видобути «%@».";
+"Arbor couldn't read this archive." = "My Computer не вдалося прочитати цей архів.";
+"Arbor doesn't have access to this folder yet.\n\nChoose Arbor › Grant Disk Access… and select your startup disk." = "My Computer ще не має доступу до цієї папки.\n\nВиберіть «My Computer › Надати доступ до диска…» і виберіть свій стартовий диск.";
+"Arbor is sandboxed in the App Store version. Choose your startup disk (Macintosh HD) to let Arbor show all your files, or choose a single folder." = "Версія My Computer з App Store працює в ізольованому середовищі. Виберіть стартовий диск (Macintosh HD), щоб My Computer міг показувати всі файли, або виберіть окрему папку.";
+"Arbor searches folders directly, so every folder is treated as a non-indexed location. Results appear as they're found." = "My Computer виконує пошук у папках безпосередньо, тому кожна папка розглядається як неіндексоване розташування. Результати з'являються в міру знаходження.";
 "Archive" = "Архів";
 "Archive format:" = "Формат архіву:";
 "Archive:" = "Архів:";
@@ -73,7 +73,7 @@
 "Choose a different shortcut." = "Виберіть інше клавіатурне скорочення.";
 "Choose another app…" = "Вибрати іншу програму…";
 "Clear" = "Очистити";
-"Clear Arbor history" = "Очистити історію Arbor";
+"Clear Arbor history" = "Очистити історію My Computer";
 "Clear Menu" = "Очистити меню";
 "Click items as follows" = "Клацання елементів";
 "Close Other Tabs" = "Закрити інші вкладки";
@@ -85,7 +85,7 @@
 "Compact view" = "Компактний вигляд";
 "Compress" = "Стиснути";
 "Compress to" = "Стиснути в";
-"Arbor couldn't run “%@”." = "Arbor не вдалося виконати «%@».";
+"Arbor couldn't run “%@”." = "My Computer не вдалося виконати «%@».";
 "Full menu, Services grouped" = "Повне меню, служби згруповано";
 "Full menu, Services listed" = "Повне меню, служби списком";
 "Short menu with Show more options" = "Коротке меню з «Показати додаткові параметри»";
@@ -217,7 +217,7 @@
 "Hidden Items" = "Приховані елементи";
 "Hidden files and folders" = "Приховані файли та папки";
 "Hidden items" = "Приховані елементи";
-"Hide Arbor" = "Сховати Arbor";
+"Hide Arbor" = "Сховати My Computer";
 "Hide Others" = "Сховати інші";
 "Hide empty drives" = "Приховувати порожні диски";
 "Hide extensions for known file types" = "Приховувати розширення для зареєстрованих типів файлів";
@@ -241,7 +241,7 @@
 "Last month" = "Минулого місяця";
 "Last week" = "Минулого тижня";
 "Later" = "Пізніше";
-"Like Win+E on Windows. The shortcut works while Arbor is running, so turn on Open Arbor at login too." = "Як Win+E у Windows. Скорочення працює, поки запущено Arbor, тому також увімкніть «Відкривати Arbor під час входу».";
+"Like Win+E on Windows. The shortcut works while Arbor is running, so turn on Open Arbor at login too." = "Як Win+E у Windows. Скорочення працює, поки запущено My Computer, тому також увімкніть «Відкривати My Computer під час входу».";
 "List" = "Список";
 "Location" = "Розташування";
 "Map Network Drive…" = "Підключити мережевий диск…";
@@ -292,8 +292,8 @@
 "OK" = "ОК";
 "Off" = "Вимк.";
 "Open" = "Відкрити";
-"Open Arbor at login" = "Відкривати Arbor під час входу";
-"Open Arbor to:" = "Відкривати Arbor у:";
+"Open Arbor at login" = "Відкривати My Computer під час входу";
+"Open Arbor to:" = "Відкривати My Computer у:";
 "Open Templates Folder…" = "Відкрити папку шаблонів…";
 "Open a window from any app:" = "Відкрити вікно з будь-якої програми:";
 "Open each folder in its own window" = "Відкривати кожну папку в окремому вікні";
@@ -335,12 +335,12 @@
 "Properties…" = "Властивості…";
 "Query" = "Запит";
 "Quick Look" = "Швидкий перегляд";
-"Quit Arbor" = "Завершити Arbor";
+"Quit Arbor" = "Завершити My Computer";
 "Read" = "Читання";
 "Read-only (Locked)" = "Лише читання (Замкнено)";
 "Recent Files" = "Недавні файли";
 "Recent Files Are Turned Off" = "Недавні файли вимкнено";
-"Reconnect when Arbor starts" = "Повторно підключатися під час запуску Arbor";
+"Reconnect when Arbor starts" = "Повторно підключатися під час запуску My Computer";
 "Redo" = "Повторити";
 "Reenter password:" = "Повторіть пароль:";
 "Refresh" = "Оновити";
@@ -353,7 +353,7 @@
 "Replace" = "Замінити";
 "Reset Folders" = "Скинути вигляд папок";
 "Resolution" = "Роздільна здатність";
-"Restart Arbor to apply the new language?" = "Перезапустити Arbor, щоб застосувати нову мову?";
+"Restart Arbor to apply the new language?" = "Перезапустити My Computer, щоб застосувати нову мову?";
 "Restart Now" = "Перезапустити зараз";
 "Restore Defaults" = "Відновити стандартні";
 "Restore Finder" = "Відновити Finder";
@@ -415,7 +415,7 @@
 "TAR.GZ Archive (.tar.gz)" = "Архів TAR.GZ (.tar.gz)";
 "TAR.XZ Archive (.tar.xz)" = "Архів TAR.XZ (.tar.xz)";
 "Text Document" = "Текстовий документ";
-"That isn't a server address Arbor understands." = "Arbor не розпізнає цю адресу сервера.";
+"That isn't a server address Arbor understands." = "My Computer не розпізнає цю адресу сервера.";
 "The archive may be damaged or use an unsupported format." = "Можливо, архів пошкоджено або він має непідтримуваний формат.";
 "The archive may be damaged, password-protected, or use an unsupported format." = "Можливо, архів пошкоджено, захищено паролем або він має непідтримуваний формат.";
 "The destination already has a file named “%@”" = "У місці призначення вже є файл з ім'ям «%@»";
@@ -445,7 +445,7 @@
 "Unspecified" = "Не вказано";
 "Up" = "Угору";
 "Up to parent folder (⌥↑)" = "На рівень угору (⌥↑)";
-"Make Arbor the Default" = "Зробити Arbor основним";
+"Make Arbor the Default" = "Зробити My Computer основним";
 "“Show in Finder” in other apps currently opens %@." = "«Show in Finder» в інших програмах зараз відкриває %@.";
 "macOS keeps Finder for the Desktop and the Dock, and recent versions don't let another app open folders." = "macOS залишає Finder для робочого столу й Dock, а нові версії не дозволяють іншій програмі відкривати папки.";
 "Use Backspace to go back (otherwise it deletes)" = "Використовувати Backspace для переходу назад (інакше видаляє)";
@@ -467,7 +467,7 @@
 "Yesterday" = "Учора";
 "You can apply this view (such as Details or Icons) to all folders." = "Ви можете застосувати це подання (наприклад, «Таблиця» або «Піктограми») до всіх папок.";
 "You can't undo this action." = "Цю дію неможливо скасувати.";
-"You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)." = "У вас зараз немає дозволу на доступ до цієї папки.\n\nЩоб відкрити її, надайте Arbor доступ у розділі «Системні параметри › Приватність і безпека › Файли та папки» (або «Повний доступ до диска»).";
+"You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)." = "У вас зараз немає дозволу на доступ до цієї папки.\n\nЩоб відкрити її, надайте My Computer доступ у розділі «Системні параметри › Приватність і безпека › Файли та папки» (або «Повний доступ до диска»).";
 "You have chosen to display protected operating system files (such as .DS_Store and the system folders at the top of your startup disk). macOS needs these files to run properly. Deleting or editing them can make your Mac unusable.\n\nAre you sure you want to display these files?" = "Ви вибрали відображення захищених файлів операційної системи (таких як .DS_Store та системні папки на верхньому рівні стартового диска). Ці файли потрібні для належної роботи macOS. Їх видалення або змінення може зробити ваш Mac непридатним для використання.\n\nВи дійсно хочете відображати ці файли?";
 "You must type a file name." = "Потрібно ввести ім'я файлу.";
 "ZIP Archive (.zip)" = "Архів ZIP (.zip)";
@@ -608,11 +608,11 @@
 "The server can't be reached. Check the address and your network connection." = "Сервер недоступний. Перевірте адресу й підключення до мережі.";
 "The server doesn't have a share with that name." = "На сервері немає спільного ресурсу з такою назвою.";
 "This Mac can't connect to this kind of server." = "Цей Mac не може підключатися до серверів такого типу.";
-"Arbor isn't allowed to read the Trash." = "Arbor не має дозволу читати Кошик.";
+"Arbor isn't allowed to read the Trash." = "My Computer не має дозволу читати Кошик.";
 
 /* Welcome page and drive properties */
-"Welcome to Arbor" = "Вітаємо в Arbor";
-"Choose how Arbor looks and works, or just press Get started." = "Виберіть вигляд і поведінку Arbor або просто натисніть «Почати».";
+"Welcome to Arbor" = "Вітаємо в My Computer";
+"Choose how Arbor looks and works, or just press Get started." = "Виберіть вигляд і поведінку My Computer або просто натисніть «Почати».";
 "Window buttons" = "Кнопки вікна";
 "Mac style, on the left" = "У стилі Mac, ліворуч";
 "Windows style, on the right" = "У стилі Windows, праворуч";
@@ -620,11 +620,11 @@
 "Windows 11 short menu" = "Коротке меню Windows 11";
 "Hide (Report)" = "Приховувати (Report)";
 "Show (Report.docx)" = "Показувати (Report.docx)";
-"Use Arbor instead of Finder" = "Використовувати Arbor замість Finder";
+"Use Arbor instead of Finder" = "Використовувати My Computer замість Finder";
 "“Show in Finder” in other apps then opens Arbor. macOS keeps Finder for the Desktop and the Dock." = "«Show in Finder» в інших програмах відкриватиме Arbor. macOS залишає Finder для робочого столу й Dock.";
 "Disk access" = "Доступ до диска";
-"The App Store version can only see the disks and folders you choose. Choose your startup disk to let Arbor show all your files." = "Версія з App Store бачить лише вибрані вами диски й папки. Виберіть стартовий диск, щоб Arbor міг показувати всі файли.";
-"Arbor can now show your files." = "Тепер Arbor може показувати ваші файли.";
+"The App Store version can only see the disks and folders you choose. Choose your startup disk to let Arbor show all your files." = "Версія з App Store бачить лише вибрані вами диски й папки. Виберіть стартовий диск, щоб My Computer міг показувати всі файли.";
+"Arbor can now show your files." = "Тепер My Computer може показувати ваші файли.";
 "You can change these later in Folder Options." = "Це можна змінити пізніше в параметрах папок.";
 "Get started" = "Почати";
 "Show Welcome Again" = "Показати вітання знову";

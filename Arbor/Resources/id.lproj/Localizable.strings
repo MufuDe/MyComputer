@@ -22,7 +22,7 @@
 "9 - Ultra" = "9 - Ultra";
 "A file name can't contain any of the following characters: / :" = "Nama file tidak boleh berisi salah satu karakter berikut: / :";
 "A long time ago" = "Sudah lama sekali";
-"About Arbor" = "Tentang Arbor";
+"About Arbor" = "Tentang My Computer";
 "Accessed" = "Diakses";
 "Add to Archive" = "Tambahkan ke Arsip";
 "Add to Archive…" = "Tambahkan ke Arsip…";
@@ -39,17 +39,17 @@
 "Applications" = "Aplikasi";
 "Apply" = "Terapkan";
 "Apply to Folders" = "Terapkan ke Folder";
-"Arbor Keyboard Shortcuts" = "Pintasan Papan Ketik Arbor";
-"Arbor can't find “%@”." = "Arbor tidak dapat menemukan “%@”.";
-"Arbor couldn't change Open at login." = "Arbor tidak dapat mengubah pengaturan Buka saat masuk.";
-"Arbor couldn't connect to “%@”." = "Arbor tidak dapat terhubung ke “%@”.";
-"Arbor couldn't create the archive." = "Arbor tidak dapat membuat arsip.";
-"Arbor couldn't create “%@”." = "Arbor tidak dapat membuat “%@”.";
-"Arbor couldn't extract “%@”." = "Arbor tidak dapat mengekstrak “%@”.";
-"Arbor couldn't read this archive." = "Arbor tidak dapat membaca arsip ini.";
-"Arbor doesn't have access to this folder yet.\n\nChoose Arbor › Grant Disk Access… and select your startup disk." = "Arbor belum memiliki akses ke folder ini.\n\nPilih Arbor › Berikan Akses Disk… lalu pilih disk mulai Anda.";
-"Arbor is sandboxed in the App Store version. Choose your startup disk (Macintosh HD) to let Arbor show all your files, or choose a single folder." = "Arbor berjalan dalam sandbox pada versi App Store. Pilih disk mulai Anda (Macintosh HD) agar Arbor dapat menampilkan semua file Anda, atau pilih satu folder saja.";
-"Arbor searches folders directly, so every folder is treated as a non-indexed location. Results appear as they're found." = "Arbor mencari folder secara langsung, sehingga setiap folder diperlakukan sebagai lokasi yang tidak diindeks. Hasil akan muncul segera setelah ditemukan.";
+"Arbor Keyboard Shortcuts" = "Pintasan Papan Ketik My Computer";
+"Arbor can't find “%@”." = "My Computer tidak dapat menemukan “%@”.";
+"Arbor couldn't change Open at login." = "My Computer tidak dapat mengubah pengaturan Buka saat masuk.";
+"Arbor couldn't connect to “%@”." = "My Computer tidak dapat terhubung ke “%@”.";
+"Arbor couldn't create the archive." = "My Computer tidak dapat membuat arsip.";
+"Arbor couldn't create “%@”." = "My Computer tidak dapat membuat “%@”.";
+"Arbor couldn't extract “%@”." = "My Computer tidak dapat mengekstrak “%@”.";
+"Arbor couldn't read this archive." = "My Computer tidak dapat membaca arsip ini.";
+"Arbor doesn't have access to this folder yet.\n\nChoose Arbor › Grant Disk Access… and select your startup disk." = "My Computer belum memiliki akses ke folder ini.\n\nPilih My Computer › Berikan Akses Disk… lalu pilih disk mulai Anda.";
+"Arbor is sandboxed in the App Store version. Choose your startup disk (Macintosh HD) to let Arbor show all your files, or choose a single folder." = "My Computer berjalan dalam sandbox pada versi App Store. Pilih disk mulai Anda (Macintosh HD) agar My Computer dapat menampilkan semua file Anda, atau pilih satu folder saja.";
+"Arbor searches folders directly, so every folder is treated as a non-indexed location. Results appear as they're found." = "My Computer mencari folder secara langsung, sehingga setiap folder diperlakukan sebagai lokasi yang tidak diindeks. Hasil akan muncul segera setelah ditemukan.";
 "Archive" = "Arsip";
 "Archive format:" = "Format arsip:";
 "Archive:" = "Arsip:";
@@ -73,7 +73,7 @@
 "Choose a different shortcut." = "Pilih pintasan lain.";
 "Choose another app…" = "Pilih aplikasi lain…";
 "Clear" = "Bersihkan";
-"Clear Arbor history" = "Bersihkan riwayat Arbor";
+"Clear Arbor history" = "Bersihkan riwayat My Computer";
 "Clear Menu" = "Bersihkan Menu";
 "Click items as follows" = "Klik item sebagai berikut";
 "Close Other Tabs" = "Tutup Tab Lainnya";
@@ -85,7 +85,7 @@
 "Compact view" = "Tampilan ringkas";
 "Compress" = "Kompres";
 "Compress to" = "Kompres ke";
-"Arbor couldn't run “%@”." = "Arbor tidak dapat menjalankan “%@”.";
+"Arbor couldn't run “%@”." = "My Computer tidak dapat menjalankan “%@”.";
 "Full menu, Services grouped" = "Menu lengkap, layanan dikelompokkan";
 "Full menu, Services listed" = "Menu lengkap, layanan dicantumkan";
 "Short menu with Show more options" = "Menu singkat dengan Tampilkan opsi lainnya";
@@ -217,7 +217,7 @@
 "Hidden Items" = "Item Tersembunyi";
 "Hidden files and folders" = "File dan folder tersembunyi";
 "Hidden items" = "Item tersembunyi";
-"Hide Arbor" = "Sembunyikan Arbor";
+"Hide Arbor" = "Sembunyikan My Computer";
 "Hide Others" = "Sembunyikan Lainnya";
 "Hide empty drives" = "Sembunyikan drive kosong";
 "Hide extensions for known file types" = "Sembunyikan ekstensi untuk jenis file yang dikenal";
@@ -241,7 +241,7 @@
 "Last month" = "Bulan lalu";
 "Last week" = "Minggu lalu";
 "Later" = "Nanti";
-"Like Win+E on Windows. The shortcut works while Arbor is running, so turn on Open Arbor at login too." = "Seperti Win+E di Windows. Pintasan ini berfungsi saat Arbor berjalan, jadi aktifkan juga Buka Arbor saat masuk.";
+"Like Win+E on Windows. The shortcut works while Arbor is running, so turn on Open Arbor at login too." = "Seperti Win+E di Windows. Pintasan ini berfungsi saat My Computer berjalan, jadi aktifkan juga Buka My Computer saat masuk.";
 "List" = "Daftar";
 "Location" = "Lokasi";
 "Map Network Drive…" = "Petakan Drive Jaringan…";
@@ -292,8 +292,8 @@
 "OK" = "OK";
 "Off" = "Mati";
 "Open" = "Buka";
-"Open Arbor at login" = "Buka Arbor saat masuk";
-"Open Arbor to:" = "Buka Arbor ke:";
+"Open Arbor at login" = "Buka My Computer saat masuk";
+"Open Arbor to:" = "Buka My Computer ke:";
 "Open Templates Folder…" = "Buka Folder Templat…";
 "Open a window from any app:" = "Buka jendela dari aplikasi mana pun:";
 "Open each folder in its own window" = "Buka setiap folder di jendelanya sendiri";
@@ -335,12 +335,12 @@
 "Properties…" = "Properti…";
 "Query" = "Kueri";
 "Quick Look" = "Lihat Cepat";
-"Quit Arbor" = "Keluar dari Arbor";
+"Quit Arbor" = "Keluar dari My Computer";
 "Read" = "Baca";
 "Read-only (Locked)" = "Hanya-baca (Terkunci)";
 "Recent Files" = "File Terbaru";
 "Recent Files Are Turned Off" = "File Terbaru Dinonaktifkan";
-"Reconnect when Arbor starts" = "Hubungkan kembali saat Arbor dimulai";
+"Reconnect when Arbor starts" = "Hubungkan kembali saat My Computer dimulai";
 "Redo" = "Ulangi";
 "Reenter password:" = "Masukkan ulang kata sandi:";
 "Refresh" = "Segarkan";
@@ -353,7 +353,7 @@
 "Replace" = "Ganti";
 "Reset Folders" = "Atur Ulang Folder";
 "Resolution" = "Resolusi";
-"Restart Arbor to apply the new language?" = "Mulai ulang Arbor untuk menerapkan bahasa baru?";
+"Restart Arbor to apply the new language?" = "Mulai ulang My Computer untuk menerapkan bahasa baru?";
 "Restart Now" = "Mulai Ulang Sekarang";
 "Restore Defaults" = "Pulihkan Bawaan";
 "Restore Finder" = "Pulihkan Finder";
@@ -420,7 +420,7 @@
 "The archive may be damaged, password-protected, or use an unsupported format." = "Arsip mungkin rusak, dilindungi kata sandi, atau menggunakan format yang tidak didukung.";
 "The destination already has a file named “%@”" = "Tujuan sudah memiliki file bernama “%@”";
 "The destination folder is a subfolder of the source folder." = "Folder tujuan merupakan subfolder dari folder sumber.";
-"The language change will take effect the next time Arbor opens." = "Perubahan bahasa akan berlaku saat Arbor dibuka berikutnya.";
+"The language change will take effect the next time Arbor opens." = "Perubahan bahasa akan berlaku saat My Computer dibuka berikutnya.";
 "The specified file name is not valid." = "Nama file yang ditentukan tidak valid.";
 "There is already a file with the same name in this location." = "Sudah ada file dengan nama yang sama di lokasi ini.";
 "These %lld items can't be moved to the Trash." = "%lld item ini tidak dapat dipindahkan ke Tong Sampah.";
@@ -445,7 +445,7 @@
 "Unspecified" = "Tidak ditentukan";
 "Up" = "Naik";
 "Up to parent folder (⌥↑)" = "Naik ke folder induk (⌥↑)";
-"Make Arbor the Default" = "Jadikan Arbor Default";
+"Make Arbor the Default" = "Jadikan My Computer Default";
 "“Show in Finder” in other apps currently opens %@." = "“Show in Finder” di app lain saat ini membuka %@.";
 "macOS keeps Finder for the Desktop and the Dock, and recent versions don't let another app open folders." = "macOS tetap memakai Finder untuk Desktop dan Dock, dan versi terbaru tidak mengizinkan app lain membuka folder.";
 "Use Backspace to go back (otherwise it deletes)" = "Gunakan tombol Backspace untuk kembali (jika tidak, akan menghapus)";
@@ -467,7 +467,7 @@
 "Yesterday" = "Kemarin";
 "You can apply this view (such as Details or Icons) to all folders." = "Anda dapat menerapkan tampilan ini (seperti Detail atau Ikon) ke semua folder.";
 "You can't undo this action." = "Anda tidak dapat mengurungkan tindakan ini.";
-"You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)." = "Saat ini Anda tidak memiliki izin untuk mengakses folder ini.\n\nUntuk membukanya, berikan akses ke Arbor di Pengaturan Sistem › Privasi & Keamanan › File dan Folder (atau Akses Disk Penuh).";
+"You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)." = "Saat ini Anda tidak memiliki izin untuk mengakses folder ini.\n\nUntuk membukanya, berikan akses ke My Computer di Pengaturan Sistem › Privasi & Keamanan › File dan Folder (atau Akses Disk Penuh).";
 "You have chosen to display protected operating system files (such as .DS_Store and the system folders at the top of your startup disk). macOS needs these files to run properly. Deleting or editing them can make your Mac unusable.\n\nAre you sure you want to display these files?" = "Anda telah memilih untuk menampilkan file sistem operasi yang dilindungi (seperti .DS_Store dan folder sistem di bagian atas disk mulai Anda). macOS memerlukan file ini agar dapat berjalan dengan baik. Menghapus atau mengeditnya dapat membuat Mac Anda tidak dapat digunakan.\n\nApakah Anda yakin ingin menampilkan file ini?";
 "You must type a file name." = "Anda harus mengetik nama file.";
 "ZIP Archive (.zip)" = "Arsip ZIP (.zip)";
@@ -608,11 +608,11 @@
 "The server can't be reached. Check the address and your network connection." = "Server tidak dapat dijangkau. Periksa alamat dan koneksi jaringan Anda.";
 "The server doesn't have a share with that name." = "Server tidak memiliki share dengan nama tersebut.";
 "This Mac can't connect to this kind of server." = "Mac ini tidak dapat terhubung ke jenis server ini.";
-"Arbor isn't allowed to read the Trash." = "Arbor tidak diizinkan membaca Tong Sampah.";
+"Arbor isn't allowed to read the Trash." = "My Computer tidak diizinkan membaca Tong Sampah.";
 
 /* Welcome page and drive properties */
-"Welcome to Arbor" = "Selamat datang di Arbor";
-"Choose how Arbor looks and works, or just press Get started." = "Pilih tampilan dan cara kerja Arbor, atau cukup tekan Mulai.";
+"Welcome to Arbor" = "Selamat datang di My Computer";
+"Choose how Arbor looks and works, or just press Get started." = "Pilih tampilan dan cara kerja My Computer, atau cukup tekan Mulai.";
 "Window buttons" = "Tombol jendela";
 "Mac style, on the left" = "Gaya Mac, di kiri";
 "Windows style, on the right" = "Gaya Windows, di kanan";
@@ -620,11 +620,11 @@
 "Windows 11 short menu" = "Menu singkat Windows 11";
 "Hide (Report)" = "Sembunyikan (Report)";
 "Show (Report.docx)" = "Tampilkan (Report.docx)";
-"Use Arbor instead of Finder" = "Gunakan Arbor sebagai pengganti Finder";
+"Use Arbor instead of Finder" = "Gunakan My Computer sebagai pengganti Finder";
 "“Show in Finder” in other apps then opens Arbor. macOS keeps Finder for the Desktop and the Dock." = "“Show in Finder” di app lain kemudian membuka Arbor. macOS tetap memakai Finder untuk Desktop dan Dock.";
 "Disk access" = "Akses disk";
-"The App Store version can only see the disks and folders you choose. Choose your startup disk to let Arbor show all your files." = "Versi App Store hanya dapat melihat disk dan folder yang Anda pilih. Pilih disk mulai Anda agar Arbor dapat menampilkan semua file Anda.";
-"Arbor can now show your files." = "Arbor kini dapat menampilkan file Anda.";
+"The App Store version can only see the disks and folders you choose. Choose your startup disk to let Arbor show all your files." = "Versi App Store hanya dapat melihat disk dan folder yang Anda pilih. Pilih disk mulai Anda agar My Computer dapat menampilkan semua file Anda.";
+"Arbor can now show your files." = "My Computer kini dapat menampilkan file Anda.";
 "You can change these later in Folder Options." = "Anda dapat mengubahnya nanti di Opsi Folder.";
 "Get started" = "Mulai";
 "Show Welcome Again" = "Tampilkan Sambutan Lagi";

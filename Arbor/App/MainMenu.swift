@@ -5,9 +5,16 @@ import AppKit
 enum MainMenu {
     private typealias B = BrowserViewController
 
+    /// 应用菜单标题：跟随 Info.plist 里的显示名，改品牌时只改一处。
+    static var appName: String {
+        (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String)
+            ?? (Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String)
+            ?? "我的电脑"
+    }
+
     static func build() -> NSMenu {
         let main = NSMenu()
-        main.addItem(submenu("Arbor", appMenu()))
+        main.addItem(submenu(appName, appMenu()))
         main.addItem(submenu(String(localized: "File"), fileMenu()))
         main.addItem(submenu(String(localized: "Edit"), editMenu()))
         main.addItem(submenu(String(localized: "View"), viewMenu()))

@@ -1,6 +1,6 @@
-name: Arbor
+name: MyComputer
 options:
-  bundleIdPrefix: io.github.iebb
+  bundleIdPrefix: io.github.mufude
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
@@ -8,7 +8,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.6.0"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     MACOSX_DEPLOYMENT_TARGET: "14.0"
 packages:
@@ -16,10 +16,10 @@ packages:
     url: https://github.com/sparkle-project/Sparkle
     from: "2.6.0"
 
-# Both apps build from the same sources. "Arbor" is the download (notarized, Sparkle updates,
-# every feature); "Arbor App Store" is the sandboxed Mac App Store build (compiled with APPSTORE).
+# Both apps build from the same sources. "MyComputer" is the download build (every feature);
+# "MyComputer App Store" is the sandboxed Mac App Store variant (compiled with APPSTORE).
 targetTemplates:
-  ArborApp:
+  MyComputerApp:
     type: application
     platform: macOS
     sources:
@@ -31,8 +31,8 @@ targetTemplates:
           - "Resources/Info-AppStore.plist"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.iebb.arbor
-        PRODUCT_NAME: Arbor
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.mufude.mycomputer
+        PRODUCT_NAME: 我的电脑
         CODE_SIGN_IDENTITY: "-"
         CODE_SIGN_STYLE: Manual
         DEVELOPMENT_TEAM: ""
@@ -40,27 +40,27 @@ targetTemplates:
         COMBINE_HIDPI_IMAGES: YES
 
 targets:
-  Arbor:
-    templates: [ArborApp]
+  MyComputer:
+    templates: [MyComputerApp]
     dependencies:
       - package: Sparkle
     info:
       path: Arbor/Resources/Info.plist
       properties: &infoProperties
-        CFBundleName: Arbor
-        CFBundleDisplayName: Arbor
+        CFBundleName: 我的电脑
+        CFBundleDisplayName: 我的电脑
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.utilities
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         NSPrincipalClass: NSApplication
-        NSHumanReadableCopyright: "Copyright © 2026 ieb. MIT License."
+        NSHumanReadableCopyright: "Based on Arbor © 2026 ieb (MIT License). Modifications © 2026 MufuDe."
         ITSAppUsesNonExemptEncryption: false
-        NSDesktopFolderUsageDescription: Arbor shows the files in your Desktop folder.
-        NSDocumentsFolderUsageDescription: Arbor shows the files in your Documents folder.
-        NSDownloadsFolderUsageDescription: Arbor shows the files in your Downloads folder.
-        NSRemovableVolumesUsageDescription: Arbor shows the files on removable drives.
-        NSNetworkVolumesUsageDescription: Arbor shows the files on network drives.
+        NSDesktopFolderUsageDescription: 我的电脑 shows the files in your Desktop folder.
+        NSDocumentsFolderUsageDescription: 我的电脑 shows the files in your Documents folder.
+        NSDownloadsFolderUsageDescription: 我的电脑 shows the files in your Downloads folder.
+        NSRemovableVolumesUsageDescription: 我的电脑 shows the files on removable drives.
+        NSNetworkVolumesUsageDescription: 我的电脑 shows the files on network drives.
         CFBundleDocumentTypes:
           - CFBundleTypeName: Folder
             CFBundleTypeRole: Viewer
@@ -69,7 +69,7 @@ targets:
               - public.folder
               - public.volume
         # Sparkle: updates are only checked when a public key is supplied at build time.
-        SUFeedURL: https://github.com/iebb/arbor/releases/latest/download/appcast.xml
+        SUFeedURL: https://github.com/MufuDe/MyComputer/releases/latest/download/appcast.xml
         SUPublicEDKey: $(SPARKLE_PUBLIC_KEY)
         SUEnableAutomaticChecks: true
     settings:
@@ -82,8 +82,8 @@ targets:
           # Notarization requires the hardened runtime.
           ENABLE_HARDENED_RUNTIME: YES
 
-  Arbor App Store:
-    templates: [ArborApp]
+  MyComputer App Store:
+    templates: [MyComputerApp]
     info:
       path: Arbor/Resources/Info-AppStore.plist
       properties:
@@ -97,43 +97,41 @@ targets:
         ENABLE_APP_SANDBOX: YES
         ENABLE_HARDENED_RUNTIME: YES
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) APPSTORE
-        PRODUCT_BUNDLE_IDENTIFIER: ad.neko.arbor
-        # A distinct product name keeps this build apart from the download's Arbor.app (Xcode 26 picked
-        # the wrong one as the test host when both were named Arbor). Users still see "Arbor".
-        PRODUCT_NAME: ArborAppStore
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.mufude.mycomputer.appstore
+        PRODUCT_NAME: MyComputerAppStore
 
-  ArborTests:
+  MyComputerTests:
     type: bundle.unit-test
     platform: macOS
     sources:
       - path: ArborTests
     dependencies:
-      - target: Arbor
+      - target: MyComputer
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.iebb.arbor.tests
-        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Arbor.app/Contents/MacOS/Arbor
-        BUNDLE_LOADER: $(TEST_HOST)
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.mufude.mycomputer.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/我的电脑.app/Contents/MacOS/我的电脑"
+        BUNDLE_LOADER: "$(TEST_HOST)"
         CODE_SIGN_IDENTITY: "-"
         CODE_SIGN_STYLE: Manual
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:
-  Arbor:
+  MyComputer:
     build:
       targets:
-        Arbor: all
-        ArborTests: [test]
+        MyComputer: all
+        MyComputerTests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
-        - ArborTests
-  Arbor App Store:
+        - MyComputerTests
+  MyComputer App Store:
     build:
       targets:
-        Arbor App Store: all
+        MyComputer App Store: all
     run:
       config: Debug
     archive:

@@ -15,7 +15,7 @@
 "1 item selected" = "1 elemento seleccionado";
 "A file name can't contain any of the following characters: / :" = "Un nombre de archivo no puede contener ninguno de los siguientes caracteres: / :";
 "A long time ago" = "Hace mucho tiempo";
-"About Arbor" = "Acerca de Arbor";
+"About Arbor" = "Acerca de My Computer";
 "Accessed" = "Último acceso";
 "Advanced settings:" = "Configuración avanzada:";
 "All of type File folder" = "Todos de tipo Carpeta de archivos";
@@ -26,15 +26,15 @@
 "Applications" = "Aplicaciones";
 "Apply" = "Aplicar";
 "Apply to Folders" = "Aplicar a las carpetas";
-"Arbor Keyboard Shortcuts" = "Atajos de teclado de Arbor";
-"Arbor can't find “%@”." = "Arbor no encuentra “%@”.";
-"Arbor couldn't change Open at login." = "Arbor no pudo cambiar Abrir al iniciar sesión.";
-"Arbor couldn't connect to “%@”." = "Arbor no pudo conectarse a “%@”.";
-"Arbor couldn't create “%@”." = "Arbor no pudo crear “%@”.";
-"Arbor couldn't extract “%@”." = "Arbor no pudo extraer “%@”.";
-"Arbor doesn't have access to this folder yet.\n\nChoose Arbor › Grant Disk Access… and select your startup disk." = "Arbor aún no tiene acceso a esta carpeta.\n\nElige Arbor › Conceder acceso al disco… y selecciona tu disco de arranque.";
-"Arbor is sandboxed in the App Store version. Choose your startup disk (Macintosh HD) to let Arbor show all your files, or choose a single folder." = "La versión de App Store de Arbor funciona en espacio aislado. Selecciona tu disco de arranque (Macintosh HD) para mostrar todos tus archivos o elige una sola carpeta.";
-"Arbor searches folders directly, so every folder is treated as a non-indexed location. Results appear as they're found." = "En ubicaciones no indizadas, Arbor busca directamente en las carpetas. Los resultados aparecen a medida que se encuentran.";
+"Arbor Keyboard Shortcuts" = "Atajos de teclado de My Computer";
+"Arbor can't find “%@”." = "My Computer no encuentra “%@”.";
+"Arbor couldn't change Open at login." = "My Computer no pudo cambiar Abrir al iniciar sesión.";
+"Arbor couldn't connect to “%@”." = "My Computer no pudo conectarse a “%@”.";
+"Arbor couldn't create “%@”." = "My Computer no pudo crear “%@”.";
+"Arbor couldn't extract “%@”." = "My Computer no pudo extraer “%@”.";
+"Arbor doesn't have access to this folder yet.\n\nChoose Arbor › Grant Disk Access… and select your startup disk." = "My Computer aún no tiene acceso a esta carpeta.\n\nElige My Computer › Conceder acceso al disco… y selecciona tu disco de arranque.";
+"Arbor is sandboxed in the App Store version. Choose your startup disk (Macintosh HD) to let Arbor show all your files, or choose a single folder." = "La versión de App Store de My Computer funciona en espacio aislado. Selecciona tu disco de arranque (Macintosh HD) para mostrar todos tus archivos o elige una sola carpeta.";
+"Arbor searches folders directly, so every folder is treated as a non-indexed location. Results appear as they're found." = "En ubicaciones no indizadas, My Computer busca directamente en las carpetas. Los resultados aparecen a medida que se encuentran.";
 "Ascending" = "Ascendente";
 "Attributes" = "Atributos";
 "Automatically type into the Search Box" = "Escribir automáticamente en el cuadro de búsqueda";
@@ -51,7 +51,7 @@
 "Choose a different shortcut." = "Elige otro atajo.";
 "Choose another app…" = "Elegir otra aplicación…";
 "Clear" = "Borrar";
-"Clear Arbor history" = "Borrar el historial de Arbor";
+"Clear Arbor history" = "Borrar el historial de My Computer";
 "Clear Menu" = "Vaciar menú";
 "Click items as follows" = "Al hacer clic en un elemento";
 "Close Tab" = "Cerrar pestaña";
@@ -148,7 +148,7 @@
 "Hidden Items" = "Elementos ocultos";
 "Hidden files and folders" = "Archivos y carpetas ocultos";
 "Hidden items" = "Elementos ocultos";
-"Hide Arbor" = "Ocultar Arbor";
+"Hide Arbor" = "Ocultar My Computer";
 "Hide Others" = "Ocultar otros";
 "Hide empty drives" = "Ocultar unidades vacías";
 "Hide extensions for known file types" = "Ocultar las extensiones de archivo para tipos de archivo conocidos";
@@ -170,7 +170,7 @@
 "Large icons (⌃⇧2)" = "Iconos grandes (⌃⇧2)";
 "Last month" = "El mes pasado";
 "Last week" = "La semana pasada";
-"Like Win+E on Windows. The shortcut works while Arbor is running, so turn on Open Arbor at login too." = "Como Win+E en Windows. El atajo funciona mientras Arbor está abierto, así que activa también Abrir Arbor al iniciar sesión.";
+"Like Win+E on Windows. The shortcut works while Arbor is running, so turn on Open Arbor at login too." = "Como Win+E en Windows. El atajo funciona mientras My Computer está abierto, así que activa también Abrir My Computer al iniciar sesión.";
 "List" = "Lista";
 "Location" = "Ubicación";
 "Map Network Drive…" = "Conectar a unidad de red…";
@@ -202,8 +202,8 @@
 "OK" = "Aceptar";
 "Off" = "Desactivado";
 "Open" = "Abrir";
-"Open Arbor at login" = "Abrir Arbor al iniciar sesión";
-"Open Arbor to:" = "Abrir Arbor en:";
+"Open Arbor at login" = "Abrir My Computer al iniciar sesión";
+"Open Arbor to:" = "Abrir My Computer en:";
 "Open a window from any app:" = "Abrir una ventana desde cualquier app:";
 "Open each folder in its own window" = "Abrir cada carpeta en ventanas independientes";
 "Open each folder in the same window" = "Abrir todas las carpetas en la misma ventana";
@@ -232,11 +232,11 @@
 "Properties…" = "Propiedades…";
 "Query" = "Consulta";
 "Quick Look" = "Vista rápida";
-"Quit Arbor" = "Salir de Arbor";
+"Quit Arbor" = "Salir de My Computer";
 "Read-only (Locked)" = "Solo lectura (Bloqueado)";
 "Recent Files" = "Archivos recientes";
 "Recent Files Are Turned Off" = "Los archivos recientes están desactivados";
-"Reconnect when Arbor starts" = "Volver a conectar al iniciar Arbor";
+"Reconnect when Arbor starts" = "Volver a conectar al iniciar My Computer";
 "Redo" = "Rehacer";
 "Refresh" = "Actualizar";
 "Refresh (F5)" = "Actualizar (F5)";
@@ -290,7 +290,7 @@
 "Sort items" = "Ordenar elementos";
 "Status Bar" = "Barra de estado";
 "Text Document" = "Documento de texto";
-"That isn't a server address Arbor understands." = "Arbor no reconoce esa dirección de servidor.";
+"That isn't a server address Arbor understands." = "My Computer no reconoce esa dirección de servidor.";
 "The archive may be damaged or use an unsupported format." = "El archivo puede estar dañado o usar un formato no compatible.";
 "The destination already has a file named “%@”" = "El destino ya tiene un archivo llamado “%@”";
 "The destination folder is a subfolder of the source folder." = "La carpeta de destino es una subcarpeta de la carpeta de origen.";
@@ -315,7 +315,7 @@
 "Unspecified" = "Sin especificar";
 "Up" = "Subir";
 "Up to parent folder (⌥↑)" = "Subir a la carpeta principal (⌥↑)";
-"Make Arbor the Default" = "Hacer de Arbor la opción predeterminada";
+"Make Arbor the Default" = "Hacer de My Computer la opción predeterminada";
 "“Show in Finder” in other apps currently opens %@." = "“Show in Finder” en otras apps abre actualmente %@.";
 "macOS keeps Finder for the Desktop and the Dock, and recent versions don't let another app open folders." = "macOS mantiene Finder para el escritorio y el Dock, y las versiones recientes no permiten que otra app abra carpetas.";
 "Use Backspace to go back (otherwise it deletes)" = "Usar Retroceso para ir atrás (de lo contrario elimina)";
@@ -332,7 +332,7 @@
 "Yesterday" = "Ayer";
 "You can apply this view (such as Details or Icons) to all folders." = "Puedes aplicar esta vista (como Detalles o Iconos) a todas las carpetas.";
 "You can't undo this action." = "No puedes deshacer esta acción.";
-"You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)." = "Actualmente no tienes permiso para acceder a esta carpeta.\n\nPara abrirla, concede acceso a Arbor en Ajustes del Sistema › Privacidad y seguridad › Archivos y carpetas (o Acceso total al disco).";
+"You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)." = "Actualmente no tienes permiso para acceder a esta carpeta.\n\nPara abrirla, concede acceso a My Computer en Ajustes del Sistema › Privacidad y seguridad › Archivos y carpetas (o Acceso total al disco).";
 "You have chosen to display protected operating system files (such as .DS_Store and the system folders at the top of your startup disk). macOS needs these files to run properly. Deleting or editing them can make your Mac unusable.\n\nAre you sure you want to display these files?" = "Has elegido mostrar archivos protegidos del sistema operativo (como .DS_Store y las carpetas del sistema del disco de arranque). macOS necesita estos archivos para funcionar correctamente.\n\n¿Seguro que deseas mostrar estos archivos?";
 "You must type a file name." = "Debes escribir un nombre de archivo.";
 "Zoom" = "Zoom";
@@ -364,7 +364,7 @@
 "TAR.XZ Archive (.tar.xz)" = "Archivo TAR.XZ (.tar.xz)";
 "TAR Archive (.tar)" = "Archivo TAR (.tar)";
 "Compress to" = "Comprimir en";
-"Arbor couldn't run “%@”." = "Arbor no pudo ejecutar «%@».";
+"Arbor couldn't run “%@”." = "My Computer no pudo ejecutar «%@».";
 "Full menu, Services grouped" = "Menú completo, servicios agrupados";
 "Full menu, Services listed" = "Menú completo, servicios en lista";
 "Short menu with Show more options" = "Menú corto con Mostrar más opciones";
@@ -377,8 +377,8 @@
 "Extract…" = "Extraer…";
 "Extract" = "Extraer";
 "This archive is empty." = "Este archivo está vacío.";
-"Arbor couldn't read this archive." = "Arbor no pudo leer este archivo.";
-"Arbor couldn't create the archive." = "Arbor no pudo crear el archivo.";
+"Arbor couldn't read this archive." = "My Computer no pudo leer este archivo.";
+"Arbor couldn't create the archive." = "My Computer no pudo crear el archivo.";
 "Compressed Archive" = "Archivo comprimido";
 "Archive" = "Archivo";
 "Path" = "Ruta";
@@ -421,7 +421,7 @@
 "Language:" = "Idioma:";
 "Enable tabs (multiple tabs in one window)" = "Activar pestañas (varias pestañas en una ventana)";
 "Show Tab Bar" = "Mostrar barra de pestañas";
-"Restart Arbor to apply the new language?" = "¿Reiniciar Arbor para aplicar el nuevo idioma?";
+"Restart Arbor to apply the new language?" = "¿Reiniciar My Computer para aplicar el nuevo idioma?";
 "The language change will take effect the next time Arbor opens." = "El cambio de idioma se aplicará la próxima vez que abras Arbor.";
 "Restart Now" = "Reiniciar ahora";
 "Later" = "Más tarde";
@@ -608,11 +608,11 @@
 "The server can't be reached. Check the address and your network connection." = "No se puede acceder al servidor. Compruebe la dirección y su conexión de red.";
 "The server doesn't have a share with that name." = "El servidor no tiene ningún recurso compartido con ese nombre.";
 "This Mac can't connect to this kind of server." = "Este Mac no puede conectarse a este tipo de servidor.";
-"Arbor isn't allowed to read the Trash." = "Arbor no tiene permiso para leer la Papelera.";
+"Arbor isn't allowed to read the Trash." = "My Computer no tiene permiso para leer la Papelera.";
 
 /* Welcome page and drive properties */
-"Welcome to Arbor" = "Te damos la bienvenida a Arbor";
-"Choose how Arbor looks and works, or just press Get started." = "Elige el aspecto y el funcionamiento de Arbor, o simplemente pulsa Empezar.";
+"Welcome to Arbor" = "Te damos la bienvenida a My Computer";
+"Choose how Arbor looks and works, or just press Get started." = "Elige el aspecto y el funcionamiento de My Computer, o simplemente pulsa Empezar.";
 "Window buttons" = "Botones de ventana";
 "Mac style, on the left" = "Estilo Mac, a la izquierda";
 "Windows style, on the right" = "Estilo Windows, a la derecha";
@@ -620,11 +620,11 @@
 "Windows 11 short menu" = "Menú corto de Windows 11";
 "Hide (Report)" = "Ocultar (Report)";
 "Show (Report.docx)" = "Mostrar (Report.docx)";
-"Use Arbor instead of Finder" = "Usar Arbor en lugar de Finder";
+"Use Arbor instead of Finder" = "Usar My Computer en lugar de Finder";
 "“Show in Finder” in other apps then opens Arbor. macOS keeps Finder for the Desktop and the Dock." = "“Show in Finder” en otras apps abrirá entonces Arbor. macOS mantiene Finder para el escritorio y el Dock.";
 "Disk access" = "Acceso al disco";
-"The App Store version can only see the disks and folders you choose. Choose your startup disk to let Arbor show all your files." = "La versión de App Store solo puede ver los discos y carpetas que elijas. Elige tu disco de arranque para que Arbor muestre todos tus archivos.";
-"Arbor can now show your files." = "Arbor ya puede mostrar tus archivos.";
+"The App Store version can only see the disks and folders you choose. Choose your startup disk to let Arbor show all your files." = "La versión de App Store solo puede ver los discos y carpetas que elijas. Elige tu disco de arranque para que My Computer muestre todos tus archivos.";
+"Arbor can now show your files." = "My Computer ya puede mostrar tus archivos.";
 "You can change these later in Folder Options." = "Puedes cambiar esto más tarde en Opciones de carpeta.";
 "Get started" = "Empezar";
 "Show Welcome Again" = "Mostrar la bienvenida de nuevo";
