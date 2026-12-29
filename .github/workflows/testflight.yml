@@ -1,6 +1,6 @@
 name: TestFlight
 
-# Archives the sandboxed Mac App Store edition ("Arbor Files", ad.neko.arbor),
+# Archives the sandboxed Mac App Store edition (io.github.mufude.mycomputer.appstore),
 # uploads it to App Store Connect, attaches it to the External TestFlight group,
 # and submits it for External Beta App Review (non-fatal if another build is already in review).
 on:
@@ -23,8 +23,8 @@ jobs:
     timeout-minutes: 45
     env:
       TEAM_ID: ${{ vars.TEAM_ID || '7P8CLHDH5G' }}
-      BUNDLE_ID: ad.neko.arbor
-      PROFILE_NAME: Arbor Files Mac App Store
+      BUNDLE_ID: io.github.mufude.mycomputer.appstore
+      PROFILE_NAME: MyComputer Mac App Store
       HAS_ASC_SECRETS: ${{ secrets.APPLE_DISTRIBUTION_P12 != '' && secrets.MAC_INSTALLER_P12 != '' && (secrets.ASC_KEY != '' || secrets.NOTARY_KEY != '') }}
     steps:
       - name: Check signing secrets
@@ -198,10 +198,10 @@ jobs:
           set -o pipefail
           VERSION="${{ steps.meta.outputs.version }}"
           BUILD="${{ steps.meta.outputs.build }}"
-          ARCHIVE="build/ArborAppStore.xcarchive"
+          ARCHIVE="build/MyComputerAppStore.xcarchive"
 
           xcodebuild archive \
-            -project Arbor.xcodeproj -scheme "Arbor App Store" -configuration Release \
+            -project MyComputer.xcodeproj -scheme "MyComputer App Store" -configuration Release \
             -archivePath "$ARCHIVE" -destination 'generic/platform=macOS' \
             MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" \
             CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="$TEAM_ID" \
@@ -238,7 +238,7 @@ jobs:
           ASC_KEY_PATH: ${{ runner.temp }}/asc.p8
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID || secrets.NOTARY_KEY_ID }}
           ASC_ISSUER: ${{ secrets.ASC_ISSUER || secrets.NOTARY_ISSUER }}
-          ASC_BUNDLE_ID: ad.neko.arbor
+          ASC_BUNDLE_ID: io.github.mufude.mycomputer.appstore
           APP_VERSION: ${{ steps.meta.outputs.version }}
           BUILD_NUMBER: ${{ steps.meta.outputs.build }}
           TESTFLIGHT_GROUP: ${{ github.event.inputs.group || 'Public Beta' }}

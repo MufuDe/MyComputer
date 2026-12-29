@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag like v0.2.0 to build Arbor.app and publish it as a GitHub release.
+# Push a tag like v0.2.0 to build 我的电脑.app and publish it as a GitHub release.
 on:
   push:
     tags: ['v*']
@@ -46,7 +46,7 @@ jobs:
       - name: Run unit tests
         run: |
           set -o pipefail
-          xcodebuild test -project Arbor.xcodeproj -scheme Arbor -destination 'platform=macOS' -derivedDataPath build/DerivedData
+          xcodebuild test -project MyComputer.xcodeproj -scheme MyComputer -destination 'platform=macOS' -derivedDataPath build/DerivedData
 
       - name: Build Release app
         env:
@@ -56,15 +56,15 @@ jobs:
           set -o pipefail
           VERSION="${TAG#v}"
           xcodebuild build \
-            -project Arbor.xcodeproj \
-            -scheme Arbor \
+            -project MyComputer.xcodeproj \
+            -scheme MyComputer \
             -configuration Release \
             -destination 'platform=macOS' \
             -derivedDataPath build/DerivedData \
             MARKETING_VERSION="$VERSION" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             SPARKLE_PUBLIC_KEY="$SPARKLE_PUBLIC_KEY"
-          ditto -c -k --sequesterRsrc --keepParent build/DerivedData/Build/Products/Release/Arbor.app "build/Arbor-$VERSION.zip"
+          ditto -c -k --sequesterRsrc --keepParent build/DerivedData/Build/Products/Release/我的电脑.app "build/MyComputer-$VERSION.zip"
 
       # Runs only when the Developer ID secrets are set; otherwise the release stays ad-hoc signed.
       - name: Sign with Developer ID and notarize
@@ -90,14 +90,14 @@ jobs:
           security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
           export NOTARY_KEY_PATH="$RUNNER_TEMP/notary.p8"
           echo "$NOTARY_KEY" > "$NOTARY_KEY_PATH"
-          scripts/sign-and-notarize.sh build/DerivedData/Build/Products/Release/Arbor.app "build/Arbor-$VERSION.zip"
+          scripts/sign-and-notarize.sh build/DerivedData/Build/Products/Release/我的电脑.app "build/MyComputer-$VERSION.zip"
           echo "notarized=true" >> "$GITHUB_OUTPUT"
 
       - name: Checksum
         run: |
           VERSION="${TAG#v}"
           # Write the bare file name so `shasum -c` works next to the downloaded zip.
-          (cd build && shasum -a 256 "Arbor-$VERSION.zip" | tee "Arbor-$VERSION.zip.sha256")
+          (cd build && shasum -a 256 "MyComputer-$VERSION.zip" | tee "MyComputer-$VERSION.zip.sha256")
 
       # Runs only for a notarized build with the Sparkle key set: an ad-hoc build must never be offered
       # as an update to people running the Developer ID release.
@@ -108,20 +108,20 @@ jobs:
         run: |
           VERSION="${TAG#v}"
           SIGN_UPDATE=$(find build/DerivedData/SourcePackages/artifacts -name sign_update -type f | head -1)
-          SIGNATURE=$(echo "$SPARKLE_PRIVATE_KEY" | "$SIGN_UPDATE" --ed-key-file - "build/Arbor-$VERSION.zip")
+          SIGNATURE=$(echo "$SPARKLE_PRIVATE_KEY" | "$SIGN_UPDATE" --ed-key-file - "build/MyComputer-$VERSION.zip")
           cat > build/appcast.xml <<XML
           <?xml version="1.0" encoding="utf-8"?>
           <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
             <channel>
-              <title>Arbor</title>
+              <title>我的电脑</title>
               <item>
-                <title>Arbor $VERSION</title>
+                <title>我的电脑 $VERSION</title>
                 <sparkle:version>$BUILD_NUMBER</sparkle:version>
                 <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
                 <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-                <sparkle:releaseNotesLink>https://github.com/iebb/arbor/releases/tag/$TAG</sparkle:releaseNotesLink>
+                <sparkle:releaseNotesLink>https://github.com/MufuDe/MyComputer/releases/tag/$TAG</sparkle:releaseNotesLink>
                 <pubDate>$(date -R)</pubDate>
-                <enclosure url="https://github.com/iebb/arbor/releases/download/$TAG/Arbor-$VERSION.zip" type="application/octet-stream" $SIGNATURE />
+                <enclosure url="https://github.com/MufuDe/MyComputer/releases/download/$TAG/MyComputer-$VERSION.zip" type="application/octet-stream" $SIGNATURE />
               </item>
             </channel>
           </rss>
@@ -135,16 +135,16 @@ jobs:
         run: |
           VERSION="${TAG#v}"
           if [ "$NOTARIZED" = "true" ]; then
-            echo "Arbor $VERSION for macOS 14 or later (Apple silicon and Intel). Signed and notarized." > notes.md
+            echo "我的电脑 $VERSION for macOS 14 or later (Apple silicon and Intel). Signed and notarized." > notes.md
           else
             cat > notes.md <<NOTES
-          Arbor $VERSION for macOS 14 or later (Apple silicon and Intel).
+          我的电脑 $VERSION for macOS 14 or later (Apple silicon and Intel).
 
-          This build is ad-hoc signed and not notarized. After unzipping, right-click Arbor.app and
-          choose Open the first time, or run: xattr -dr com.apple.quarantine /Applications/Arbor.app
+          This build is ad-hoc signed and not notarized. After unzipping, right-click 我的电脑.app and
+          choose Open the first time, or run: xattr -dr com.apple.quarantine /Applications/我的电脑.app
           NOTES
           fi
-          ASSETS=("build/Arbor-$VERSION.zip" "build/Arbor-$VERSION.zip.sha256")
+          ASSETS=("build/MyComputer-$VERSION.zip" "build/MyComputer-$VERSION.zip.sha256")
           [ -f build/appcast.xml ] && ASSETS+=("build/appcast.xml")
 
           PREV_TAG=$(git tag --sort=-v:refname | grep -Fxv "$TAG" | head -n 1 || true)
@@ -156,16 +156,16 @@ jobs:
           fi
           echo "" >> notes.md
           echo "### Install" >> notes.md
-          echo "- **Homebrew:** \`brew install --cask iebb/tap/arbor\`" >> notes.md
-          echo "- **Website:** https://arbor.ieb.app" >> notes.md
+          echo "- **下载：** https://github.com/MufuDe/MyComputer/releases/latest" >> notes.md
+          echo "- **源码：** https://github.com/MufuDe/MyComputer" >> notes.md
 
           # A re-run after a successful publish replaces the files instead of failing.
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${ASSETS[@]}" --clobber
-            gh release edit "$TAG" --title "Arbor $VERSION" --notes-file notes.md
+            gh release edit "$TAG" --title "我的电脑 $VERSION" --notes-file notes.md
           else
             gh release create "$TAG" "${ASSETS[@]}" \
-              --title "Arbor $VERSION" --notes-file notes.md --verify-tag
+              --title "我的电脑 $VERSION" --notes-file notes.md --verify-tag
           fi
 
       - name: Notify Homebrew tap (iebb/homebrew-tap)
@@ -174,7 +174,7 @@ jobs:
           TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
         run: |
           VERSION="${TAG#v}"
-          SHA256=$(awk '{print $1}' "build/Arbor-$VERSION.zip.sha256")
+          SHA256=$(awk '{print $1}' "build/MyComputer-$VERSION.zip.sha256")
           if [ -n "$TAP_TOKEN" ]; then
             curl -fsSL -X POST \
               -H "Accept: application/vnd.github+json" \
