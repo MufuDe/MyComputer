@@ -336,10 +336,24 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
             guard rows.count == 1, let row = rows.first, last.items.indices.contains(row) else { return nil }
             return last.items[row]
         }()
+        let wasHidden = isPreviewHidden
         isPreviewHidden = item == nil
         previewColumn.isHidden = item == nil
         previewColumn.show(item, context: context)
         layoutColumns()
+        // 预览列刚出现、又在可视区之外时，往右滚一屏把它露出来（访达也是这个手感）。
+        if wasHidden, !isPreviewHidden { revealPreviewColumn() }
+    }
+
+    private func revealPreviewColumn() {
+        let visible = scrollView.contentSize.width
+        let total = canvas.frame.width
+        guard total > visible else { return }
+        let x = total - visible
+        if scrollView.contentView.bounds.origin.x < x {
+            scrollView.contentView.scroll(to: NSPoint(x: x, y: 0))
+            scrollView.reflectScrolledClipView(scrollView.contentView)
+        }
     }
 
     private var focusedColumn: Column? {

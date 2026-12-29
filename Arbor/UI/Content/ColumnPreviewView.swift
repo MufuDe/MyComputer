@@ -132,6 +132,8 @@ final class ColumnPreviewView: NSView {
         NSLayoutConstraint.activate(constraints)
 
         nameLabel.maximumNumberOfLines = 3
+        nameLabel.lineBreakMode = .byWordWrapping
+        nameLabel.cell?.wraps = true
         infoLabel.maximumNumberOfLines = 2
         tagsLabel.maximumNumberOfLines = 3
 
