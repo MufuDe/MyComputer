@@ -40,6 +40,7 @@
 
 ## 改动记录
 
+- **1.1.1** — 改用本地自签名证书 `MyComputer Local Signing` 签名（`tools/make-signing-cert.sh` 一键生成）。ad-hoc 签名每次编译换一个 cdhash，系统当成换了个 App，权限要重新给；换成固定证书后指定要求变成 `identifier + 证书指纹`，重编译、重装都不再重新授权。顺便在无权限提示里补了一句「授予后请重新打开我的电脑」。
 - **1.1.0** — 无权限提示里加了「打开系统设置…」按钮（`PermissionGuidance`），点一下直达「隐私与安全性 › 文件与文件夹」；废纸篓读取失败的弹窗同样给了这个入口。消息组件 `ContentHostViewController.setMessage` 现在支持附带一个动作按钮。
 - **1.0.0** — 品牌改名、换图标、改 bundle id、补 en.lproj。
 
@@ -55,6 +56,10 @@ make app     # 编译 Release，产物在 build/我的电脑.app
 make test    # 跑单元测试
 make icon    # 重新生成图标并写回 Assets.xcassets
 ```
+
+首次编译前跑一次 `./tools/make-signing-cert.sh`：它会在登录钥匙串里生成一张本地自签名证书
+`MyComputer Local Signing`，`project.yml` 里用的就是这张证书。没有它 Xcode 会退回 ad-hoc 签名，
+TCC 权限每次编译都会重置。（只对本机有效；要分发给别人仍需 Apple 开发者证书 + 公证。）
 
 只想装来用：把 `build/我的电脑.app` 拖进「应用程序」即可。首次启动会问要不要「使用我的电脑代替访达」，
 默认不勾选，勾了也能在「文件夹选项」里一键还原。

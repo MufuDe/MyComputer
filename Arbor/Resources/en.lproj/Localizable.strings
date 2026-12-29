@@ -305,7 +305,7 @@
 "Yesterday" = "Yesterday";
 "You can apply this view (such as Details or Icons) to all folders." = "You can apply this view (such as Details or Icons) to all folders.";
 "You can't undo this action." = "You can't undo this action.";
-"You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)." = "You don't currently have permission to access this folder.\n\nTo open it, give My Computer access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access).";
+"You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)." = "You don't currently have permission to access this folder.\n\nTo open it, give My Computer access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access).\n\nReopen My Computer after granting access so the permission takes effect.";
 "Open System Settings…" = "Open System Settings…";
 "You have chosen to display protected operating system files (such as .DS_Store and the system folders at the top of your startup disk). macOS needs these files to run properly. Deleting or editing them can make your Mac unusable.\n\nAre you sure you want to display these files?" = "You have chosen to display protected operating system files (such as .DS_Store and the system folders at the top of your startup disk). macOS needs these files to run properly. Deleting or editing them can make your Mac unusable.\n\nAre you sure you want to display these files?";
 "You must type a file name." = "You must type a file name.";
