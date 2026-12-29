@@ -258,6 +258,9 @@ func selectBaseName(in field: NSTextField, item: FileItem, displayed: String) {
 final class ContentHostViewController: NSViewController {
     private(set) var current: NSViewController?
     private let messageLabel = PassthroughLabel(labelWithString: "")
+    /// 消息下面那颗「去授权 / 去处理」的按钮，只有带动作的消息才出现。
+    private lazy var messageButton = NSButton(title: "", target: self, action: #selector(runMessageAction(_:)))
+    private var messageAction: (() -> Void)?
 
     var message: String? { messageLabel.isHidden ? nil : messageLabel.stringValue }
 
@@ -274,10 +277,20 @@ final class ContentHostViewController: NSViewController {
         messageLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         messageLabel.isHidden = true
         root.addSubview(messageLabel)
+
+        messageButton.translatesAutoresizingMaskIntoConstraints = false
+        messageButton.bezelStyle = .rounded
+        messageButton.controlSize = .regular
+        messageButton.font = .systemFont(ofSize: 13)
+        messageButton.isHidden = true
+        root.addSubview(messageButton)
+
         NSLayoutConstraint.activate([
             messageLabel.centerXAnchor.constraint(equalTo: root.centerXAnchor),
             messageLabel.topAnchor.constraint(equalTo: root.topAnchor, constant: 64),
             messageLabel.widthAnchor.constraint(lessThanOrEqualTo: root.widthAnchor, constant: -60),
+            messageButton.centerXAnchor.constraint(equalTo: root.centerXAnchor),
+            messageButton.topAnchor.constraint(equalTo: messageLabel.bottomAnchor, constant: 14),
         ])
         view = root
     }
@@ -299,8 +312,24 @@ final class ContentHostViewController: NSViewController {
         current = controller
     }
 
-    func setMessage(_ text: String?) {
+    /// - Parameters:
+    ///   - actionTitle: 有的话就在消息下面显示一颗按钮，点它执行 `action`（例如「打开系统设置」）。
+    func setMessage(_ text: String?, actionTitle: String? = nil, action: (() -> Void)? = nil) {
         messageLabel.stringValue = text ?? ""
         messageLabel.isHidden = text == nil
+        if text == nil || actionTitle == nil || action == nil {
+            messageAction = nil
+            messageButton.isHidden = true
+        } else {
+            messageAction = action
+            messageButton.title = actionTitle ?? ""
+            messageButton.isHidden = false
+        }
+    }
+
+    @objc private func runMessageAction(_ sender: Any?) {
+        let action = messageAction
+        messageAction = nil   // 点过就作废，避免系统设置授权回来后还留着旧闭包
+        action?()
     }
 }

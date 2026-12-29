@@ -798,14 +798,25 @@ final class FileOperationService {
         }
     }
 
-    func showAlert(message: String, info: String?, window: NSWindow?) {
+    /// 普通提示。给了 `actionTitle` + `action` 时多一颗按钮，点了就执行它（例如「打开系统设置」）。
+    func showAlert(message: String, info: String?, window: NSWindow?,
+                   actionTitle: String? = nil, action: (() -> Void)? = nil) {
         let alert = NSAlert()
         alert.messageText = message
         alert.informativeText = info ?? ""
+        var handler: ((NSApplication.ModalResponse) -> Void)?
+        if let actionTitle, let action {
+            alert.addButton(withTitle: String(localized: "OK"))
+            alert.addButton(withTitle: actionTitle)
+            handler = { response in
+                if response == .alertSecondButtonReturn { action() }
+            }
+        }
         if let window, window.attachedSheet == nil {
-            alert.beginSheetModal(for: window)
+            alert.beginSheetModal(for: window, completionHandler: handler)
         } else {
-            alert.runModal()
+            let response = alert.runModal()
+            handler?(response)
         }
     }
 }

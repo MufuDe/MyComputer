@@ -260,7 +260,9 @@ final class TrashService: @unchecked Sendable {
                             info: Edition.isAppStore
                                 ? String(localized: "Arbor doesn't have access to this folder yet.\n\nChoose Arbor › Grant Disk Access… and select your startup disk.")
                                 : String(localized: "You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)."),
-                            window: window)
+                            window: window,
+                            actionTitle: Edition.isAppStore ? nil : String(localized: "Open System Settings…"),
+                            action: Edition.isAppStore ? nil : { PermissionGuidance.openFilesAndFolders() })
                         completion?()
                         return
                     }

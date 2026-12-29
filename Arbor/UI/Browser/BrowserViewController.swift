@@ -589,9 +589,15 @@ final class BrowserViewController: NSViewController {
             || (nsError.domain == NSPOSIXErrorDomain && (nsError.code == Int(EPERM) || nsError.code == Int(EACCES)))
         if isNoPermission {
             if Edition.isAppStore {
-                contentHost.setMessage(String(localized: "Arbor doesn't have access to this folder yet.\n\nChoose Arbor › Grant Disk Access… and select your startup disk."))
+                contentHost.setMessage(
+                    String(localized: "Arbor doesn't have access to this folder yet.\n\nChoose Arbor › Grant Disk Access… and select your startup disk."),
+                    actionTitle: String(localized: "Grant Disk Access…"),
+                    action: { SandboxAccess.requestAccess() })
             } else {
-                contentHost.setMessage(String(localized: "You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)."))
+                contentHost.setMessage(
+                    String(localized: "You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)."),
+                    actionTitle: String(localized: "Open System Settings…"),
+                    action: { PermissionGuidance.openFilesAndFolders() })
             }
         } else {
             contentHost.setMessage(error.localizedDescription)

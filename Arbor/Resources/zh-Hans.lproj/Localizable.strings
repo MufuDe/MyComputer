@@ -308,6 +308,7 @@
 "You can apply this view (such as Details or Icons) to all folders." = "可将此文件夹的视图 (如详细信息或图标) 应用到所有文件夹。";
 "You can't undo this action." = "此操作无法撤销。";
 "You don't currently have permission to access this folder.\n\nTo open it, give Arbor access in System Settings › Privacy & Security › Files and Folders (or Full Disk Access)." = "当前没有访问此文件夹的权限。\n\n请在“系统设置 › 隐私与安全性 › 文件与文件夹”(或“完全磁盘访问权限”) 中授予我的电脑权限。";
+"Open System Settings…" = "打开系统设置…";
 "You have chosen to display protected operating system files (such as .DS_Store and the system folders at the top of your startup disk). macOS needs these files to run properly. Deleting or editing them can make your Mac unusable.\n\nAre you sure you want to display these files?" = "您已选择显示受保护的操作系统文件 (如 .DS_Store 和启动磁盘顶层的系统文件夹)。macOS 需要这些文件才能正常运行。删除或编辑它们可能导致 Mac 无法使用。\n\n确定要显示这些文件吗?";
 "You must type a file name." = "必须键入文件名。";
 "Zoom" = "缩放";
