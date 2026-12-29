@@ -9,7 +9,11 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
     weak var delegate: ItemPresenterDelegate?
 
     static let columnWidth: CGFloat = 260
-    static let previewWidth: CGFloat = 320
+    /// 预览列宽度可拖拽调整，默认 320，记住上次拖动结果。
+    static let defaultPreviewWidth: CGFloat = 320
+    static let minPreviewWidth: CGFloat = 200
+    static let maxPreviewWidth: CGFloat = 640
+    private static let previewWidthKey = "ColumnPreviewWidth"
     private static let rowHeight: CGFloat = 26
 
     private let scrollView = NSScrollView()
@@ -30,7 +34,13 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
     private var renameState: (column: Column, row: Int, item: FileItem, field: NSTextField)?
     /// 最右侧的预览列（访达的分栏预览列）。
     private let previewColumn = ColumnPreviewView()
+    private let divider = ColumnDividerView()
     private var isPreviewHidden = true
+    private var previewWidth: CGFloat = {
+        let stored = UserDefaults.standard.double(forKey: "ColumnPreviewWidth")
+        guard stored > 0 else { return ColumnPresenter.defaultPreviewWidth }
+        return min(max(CGFloat(stored), ColumnPresenter.minPreviewWidth), ColumnPresenter.maxPreviewWidth)
+    }()
 
     // MARK: - View
 
@@ -46,6 +56,25 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         scrollView.documentView = canvas
         previewColumn.isHidden = true
         canvas.addSubview(previewColumn)
+        divider.isHidden = true
+        divider.onDrag = { [weak self] delta in
+            guard let self else { return }
+            let next = min(max(previewWidth + delta, Self.minPreviewWidth), Self.maxPreviewWidth)
+            guard abs(next - previewWidth) > 0.5 else { return }
+            previewWidth = next
+            layoutColumns()
+        }
+        divider.onDragEnd = { [weak self] in
+            guard let self else { return }
+            UserDefaults.standard.set(Double(previewWidth), forKey: Self.previewWidthKey)
+        }
+        divider.onReset = { [weak self] in
+            guard let self else { return }
+            previewWidth = Self.defaultPreviewWidth
+            UserDefaults.standard.set(Double(previewWidth), forKey: Self.previewWidthKey)
+            layoutColumns()
+        }
+        canvas.addSubview(divider)
         view = scrollView
     }
 
@@ -307,8 +336,10 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
             column.container.frame = NSRect(x: CGFloat(index) * Self.columnWidth, y: 0, width: Self.columnWidth, height: height)
         }
         let previewX = CGFloat(columns.count) * Self.columnWidth
-        previewColumn.frame = NSRect(x: previewX, y: 0, width: Self.previewWidth, height: height)
-        let total = previewX + (isPreviewHidden ? 0 : Self.previewWidth)
+        previewColumn.frame = NSRect(x: previewX, y: 0, width: previewWidth, height: height)
+        divider.frame = NSRect(x: previewX - 9, y: 0, width: 18, height: height)
+        divider.isHidden = isPreviewHidden
+        let total = previewX + (isPreviewHidden ? 0 : previewWidth)
         canvas.frame = NSRect(x: 0, y: 0, width: max(total, width), height: height)
     }
 
@@ -339,6 +370,7 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         if !Preferences.shared[.showColumnPreview] {
             isPreviewHidden = true
             previewColumn.isHidden = true
+            divider.isHidden = true
             previewColumn.show(nil, context: context)
             layoutColumns()
             return
@@ -346,6 +378,7 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         let wasHidden = isPreviewHidden
         isPreviewHidden = item == nil
         previewColumn.isHidden = item == nil
+        divider.isHidden = item == nil
         previewColumn.show(item, context: context)
         layoutColumns()
         // 预览列刚出现、又在可视区之外时，往右滚一屏把它露出来（访达也是这个手感）。
@@ -595,3 +628,76 @@ final class ColumnEntryView: NSView {
     }
 }
 
+/// 预览列左边的拖拽手柄：拖动改宽度，双击回到默认宽度。
+final class ColumnDividerView: NSView {
+    var onDrag: ((CGFloat) -> Void)?
+    var onDragEnd: (() -> Void)?
+    var onReset: (() -> Void)?
+    private var lastWindowX: CGFloat = 0
+    private var hovered = false
+    private var trackingAreaRef: NSTrackingArea?
+
+    override func resetCursorRects() {
+        addCursorRect(bounds, cursor: .resizeLeftRight)
+    }
+
+    override init(frame frameRect: NSRect) {
+        super.init(frame: frameRect)
+        setAccessibilityElement(true)
+        setAccessibilityRole(.splitter)
+        setAccessibilityLabel(String(localized: "Preview column width"))
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        if let trackingAreaRef { removeTrackingArea(trackingAreaRef) }
+        let area = NSTrackingArea(rect: bounds, options: [.mouseEnteredAndExited, .activeInKeyWindow, .inVisibleRect], owner: self, userInfo: nil)
+        addTrackingArea(area)
+        trackingAreaRef = area
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        super.draw(dirtyRect)
+        // 常驻一条细分隔线，鼠标移上去变粗变蓝，让人知道这里能拖。
+        let lineX = bounds.midX
+        if hovered {
+            NSColor.controlAccentColor.setFill()
+            NSRect(x: lineX - 1, y: 0, width: 2, height: bounds.height).fill()
+        } else {
+            NSColor.separatorColor.setFill()
+            NSRect(x: lineX - 0.5, y: 0, width: 1, height: bounds.height).fill()
+        }
+    }
+
+    override func mouseEntered(with event: NSEvent) {
+        hovered = true
+        needsDisplay = true
+    }
+
+    override func mouseExited(with event: NSEvent) {
+        hovered = false
+        needsDisplay = true
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        if event.clickCount == 2 {
+            onReset?()
+            return
+        }
+        lastWindowX = event.locationInWindow.x
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        let x = event.locationInWindow.x
+        let delta = x - lastWindowX
+        lastWindowX = x
+        onDrag?(delta)
+    }
+
+    override func mouseUp(with event: NSEvent) {
+        onDragEnd?()
+    }
+}

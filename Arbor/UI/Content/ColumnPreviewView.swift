@@ -156,6 +156,11 @@ final class ColumnPreviewView: NSView {
         show(nil, context: nil)
     }
 
+    override func setFrameSize(_ newSize: NSSize) {
+        super.setFrameSize(newSize)
+        needsLayout = true
+    }
+
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
         guard let window else { return }
@@ -169,7 +174,8 @@ final class ColumnPreviewView: NSView {
     override func layout() {
         super.layout()
         content.layoutSubtreeIfNeeded()
-        let width = scrollView.contentSize.width
+        // 用自身宽度推内容宽度：scrollView.contentSize 在列刚改宽时还是旧值，卡片会跟着错。
+        let width = max(bounds.width - 1, 0)
         // 用最后一行控件的实际底边算文档高度，比 fittingSize 稳（多行标签 + 按钮时 fittingSize 会算小，把底部按钮裁掉）。
         let needed = max(moreButton.frame.maxY + Self.padding, scrollView.contentSize.height)
         if abs(content.frame.width - width) > 0.5 || abs(content.frame.height - needed) > 0.5 {
