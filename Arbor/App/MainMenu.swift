@@ -159,6 +159,7 @@ enum MainMenu {
         menu.addItem(.separator())
         menu.addItem(item(String(localized: "Navigation Pane"), #selector(B.toggleNavigationPane(_:)), "s", [.command, .control]))
         menu.addItem(item(String(localized: "Preview Pane"), #selector(B.togglePreviewPane(_:)), "p", [.command, .option]))
+        menu.addItem(item(String(localized: "Preview column"), #selector(B.toggleOption(_:)), object: FolderOption.showColumnPreview.rawValue))
         menu.addItem(item(String(localized: "Details Pane"), #selector(B.toggleDetailsPane(_:)), "p", [.command, .option, .shift]))
         menu.addItem(item(String(localized: "Dual Pane"), #selector(AppDelegate.toggleDualPane(_:)), "2", [.command, .option]))
         menu.addItem(item(String(localized: "Show Tab Bar"), #selector(NSWindow.toggleTabBar(_:)), "t", [.command, .shift, .option]))

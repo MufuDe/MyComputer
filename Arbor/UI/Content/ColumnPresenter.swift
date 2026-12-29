@@ -336,6 +336,13 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
             guard rows.count == 1, let row = rows.first, last.items.indices.contains(row) else { return nil }
             return last.items[row]
         }()
+        if !Preferences.shared[.showColumnPreview] {
+            isPreviewHidden = true
+            previewColumn.isHidden = true
+            previewColumn.show(nil, context: context)
+            layoutColumns()
+            return
+        }
         let wasHidden = isPreviewHidden
         isPreviewHidden = item == nil
         previewColumn.isHidden = item == nil

@@ -157,13 +157,16 @@ enum FolderOption: String, CaseIterable {
     case compactView = "CompactView"
     case showNavigationPane = "ShowNavigationPane"
     case showPreviewPane = "ShowPreviewPane"
+    /// MyComputer: Finder-style preview column at the end of the column view.
+    case showColumnPreview = "ShowColumnPreview"
     case showDetailsPane = "ShowDetailsPane"
 
     var defaultValue: Bool {
         switch self {
         case .enableTabs, .underlineOnlyOnHover, .showRecentFiles, .showFrequentFolders, .fileIconOnThumbnails, .folderTipSize,
              .hideEmptyDrives, .hideProtectedSystemFiles, .popUpDescriptions, .previewHandlers, .showStatusBar,
-             .backspaceGoesBack, .expandToOpenFolder, .showThisMac, .searchSystemDirectories, .showNavigationPane:
+             .backspaceGoesBack, .expandToOpenFolder, .showThisMac, .searchSystemDirectories, .showNavigationPane,
+             .showColumnPreview:
             return true
         default:
             return false

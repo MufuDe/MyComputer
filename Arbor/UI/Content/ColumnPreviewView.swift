@@ -16,6 +16,7 @@ final class ColumnPreviewView: NSView {
     private let modifiedLabel = NSTextField.label("", size: 11, color: .secondaryLabelColor)
     private let tagsHeader = NSTextField.label("", size: 11, weight: .semibold, color: .secondaryLabelColor)
     private let tagsLabel = NSTextField.label("", size: 11, color: .secondaryLabelColor)
+    private let moreButton = NSButton(title: "", target: nil, action: nil)
     private let messageLabel = NSTextField.label("", size: 12, color: .secondaryLabelColor)
     private var shownURL: URL?
     private var didClosePreview = false
@@ -77,7 +78,16 @@ final class ColumnPreviewView: NSView {
         messageLabel.alignment = .center
         messageLabel.maximumNumberOfLines = 0
 
-        for view in [previewBox, nameLabel, infoLabel, infoHeader, createdLabel, modifiedLabel, tagsHeader, tagsLabel, messageLabel] {
+        moreButton.translatesAutoresizingMaskIntoConstraints = false
+        moreButton.isBordered = false
+        moreButton.bezelStyle = .inline
+        moreButton.font = NSFont.systemFont(ofSize: 11)
+        moreButton.contentTintColor = .controlAccentColor
+        moreButton.title = String(localized: "More info…")
+        moreButton.target = self
+        moreButton.action = #selector(showMoreInfo)
+
+        for view in [previewBox, nameLabel, infoLabel, infoHeader, createdLabel, modifiedLabel, tagsHeader, tagsLabel, moreButton, messageLabel] {
             view.translatesAutoresizingMaskIntoConstraints = false
             content.addSubview(view)
         }
@@ -117,6 +127,9 @@ final class ColumnPreviewView: NSView {
             tagsLabel.leadingAnchor.constraint(equalTo: nameLabel.leadingAnchor),
             tagsLabel.trailingAnchor.constraint(equalTo: nameLabel.trailingAnchor),
 
+            moreButton.topAnchor.constraint(equalTo: tagsLabel.bottomAnchor, constant: 10),
+            moreButton.leadingAnchor.constraint(equalTo: nameLabel.leadingAnchor),
+
             messageLabel.topAnchor.constraint(equalTo: content.topAnchor, constant: 40),
             messageLabel.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: Self.padding),
             messageLabel.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -Self.padding),
@@ -138,7 +151,7 @@ final class ColumnPreviewView: NSView {
         tagsLabel.maximumNumberOfLines = 3
 
         // 内容高度跟着最后一行走，滚动视图才知道能滚多远。
-        content.bottomAnchor.constraint(greaterThanOrEqualTo: tagsLabel.bottomAnchor, constant: Self.padding).isActive = true
+        content.bottomAnchor.constraint(greaterThanOrEqualTo: moreButton.bottomAnchor, constant: Self.padding).isActive = true
 
         show(nil, context: nil)
     }
@@ -155,10 +168,18 @@ final class ColumnPreviewView: NSView {
 
     override func layout() {
         super.layout()
+        content.layoutSubtreeIfNeeded()
         let width = scrollView.contentSize.width
-        if content.frame.width != width {
-            content.setFrameSize(NSSize(width: width, height: content.fittingSize.height))
+        // 用最后一行控件的实际底边算文档高度，比 fittingSize 稳（多行标签 + 按钮时 fittingSize 会算小，把底部按钮裁掉）。
+        let needed = max(moreButton.frame.maxY + Self.padding, scrollView.contentSize.height)
+        if abs(content.frame.width - width) > 0.5 || abs(content.frame.height - needed) > 0.5 {
+            content.setFrameSize(NSSize(width: width, height: needed))
         }
+    }
+
+    @objc private func showMoreInfo() {
+        guard let url = shownURL else { return }
+        PropertiesWindowController.show(for: [url])
     }
 
     @objc private func closePreview() {
@@ -190,6 +211,7 @@ final class ColumnPreviewView: NSView {
             modifiedLabel.isHidden = true
             tagsHeader.isHidden = true
             tagsLabel.isHidden = true
+            moreButton.isHidden = true
             messageLabel.isHidden = false
             messageLabel.stringValue = String(localized: "Select a file to preview.")
             return
@@ -200,6 +222,7 @@ final class ColumnPreviewView: NSView {
         infoLabel.isHidden = false
         infoHeader.isHidden = false
         tagsHeader.isHidden = false
+        moreButton.isHidden = false
         messageLabel.isHidden = true
 
         if shownURL?.isSameItem(as: item.url) != true {
@@ -229,13 +252,24 @@ final class ColumnPreviewView: NSView {
         infoHeader.isHidden = createdLabel.isHidden && modifiedLabel.isHidden
 
         tagsHeader.stringValue = String(localized: "Tags")
-        let names = item.tags.map(\.displayName)
-        if names.isEmpty {
+        let tags = item.tags
+        if tags.isEmpty {
             tagsLabel.isHidden = true
             tagsHeader.isHidden = true
         } else {
             tagsLabel.isHidden = false
-            tagsLabel.stringValue = names.joined(separator: "、")
+            // 每个标签前面带一个对应颜色的小圆点，和访达的标签胶囊一个观感。
+            let text = NSMutableAttributedString()
+            let font = NSFont.systemFont(ofSize: 11)
+            for (index, tag) in tags.enumerated() {
+                if index > 0 { text.append(NSAttributedString(string: "\n")) }
+                let dot = NSTextAttachment()
+                dot.image = FinderTags.dotImage(for: tag.color, diameter: 9)
+                text.append(NSAttributedString(attachment: dot))
+                text.append(NSAttributedString(string: " " + tag.displayName,
+                                               attributes: [.font: font, .foregroundColor: NSColor.secondaryLabelColor]))
+            }
+            tagsLabel.attributedStringValue = text
         }
 
         needsLayout = true

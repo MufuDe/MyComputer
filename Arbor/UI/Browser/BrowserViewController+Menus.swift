@@ -464,6 +464,9 @@ extension BrowserViewController {
         showMenu.addItem(inWindowMenuBar)
         showMenu.addItem(menuItem(String(localized: "Navigation pane"), #selector(toggleNavigationPane(_:))))
         showMenu.addItem(menuItem(String(localized: "Preview pane"), #selector(togglePreviewPane(_:)), key: "p", modifiers: [.option]))
+        let columnPreview = menuItem(String(localized: "Preview column"), #selector(toggleOption(_:)))
+        columnPreview.representedObject = FolderOption.showColumnPreview.rawValue
+        showMenu.addItem(columnPreview)
         showMenu.addItem(menuItem(String(localized: "Details pane"), #selector(toggleDetailsPane(_:)), key: "p", modifiers: [.option, .shift]))
         let dualPane = NSMenuItem(title: String(localized: "Dual Pane"), action: #selector(AppDelegate.toggleDualPane(_:)), keyEquivalent: "2")
         dualPane.keyEquivalentModifierMask = [.command, .option]
