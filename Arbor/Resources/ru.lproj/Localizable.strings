@@ -257,6 +257,7 @@
 "Select All" = "Выделить все";
 "Select None" = "Снять выделение";
 "Select a file to preview." = "Выберите файл для просмотра.";
+"No preview available" = "Предпросмотр недоступен";
 "Select all" = "Выделить все";
 "Select none" = "Снять выделение";
 "Select the typed item in the view" = "Выбрать введенный элемент в списке";

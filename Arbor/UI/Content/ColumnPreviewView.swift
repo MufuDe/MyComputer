@@ -18,11 +18,16 @@ final class ColumnPreviewView: NSView {
     private let tagsLabel = NSTextField.label("", size: 11, color: .secondaryLabelColor)
     private let moreButton = NSButton(title: "", target: nil, action: nil)
     private let messageLabel = NSTextField.label("", size: 12, color: .secondaryLabelColor)
+    /// 文件没有可预览内容（0 字节、没有 Quick Look 生成器）时，卡片里显示这行灰字，而不是一个大图标。
+    private let noPreviewLabel = NSTextField.label("", size: 12, color: .secondaryLabelColor)
+    private var previewHeightConstraint: NSLayoutConstraint?
     private var shownURL: URL?
     private var didClosePreview = false
 
     private static let padding: CGFloat = 14
-    private static let previewHeight: CGFloat = 300
+    /// 预览区的最小/最大高度：窗口矮时别把下面的信息挤没，窗口高时也别一味发胖。
+    private static let minPreviewHeight: CGFloat = 200
+    private static let maxPreviewHeight: CGFloat = 520
 
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
@@ -87,6 +92,11 @@ final class ColumnPreviewView: NSView {
         moreButton.target = self
         moreButton.action = #selector(showMoreInfo)
 
+        noPreviewLabel.alignment = .center
+        noPreviewLabel.maximumNumberOfLines = 0
+        noPreviewLabel.isHidden = true
+        previewBox.addSubview(noPreviewLabel)
+
         for view in [previewBox, nameLabel, infoLabel, infoHeader, createdLabel, modifiedLabel, tagsHeader, tagsLabel, moreButton, messageLabel] {
             view.translatesAutoresizingMaskIntoConstraints = false
             content.addSubview(view)
@@ -97,7 +107,6 @@ final class ColumnPreviewView: NSView {
             previewBox.topAnchor.constraint(equalTo: content.topAnchor, constant: Self.padding),
             previewBox.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: Self.padding),
             previewBox.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -Self.padding),
-            previewBox.heightAnchor.constraint(equalToConstant: Self.previewHeight),
 
             nameLabel.topAnchor.constraint(equalTo: previewBox.bottomAnchor, constant: 12),
             nameLabel.leadingAnchor.constraint(equalTo: previewBox.leadingAnchor),
@@ -134,6 +143,10 @@ final class ColumnPreviewView: NSView {
             messageLabel.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: Self.padding),
             messageLabel.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -Self.padding),
         ]
+        let heightConstraint = previewBox.heightAnchor.constraint(equalToConstant: 300)
+        previewHeightConstraint = heightConstraint
+        constraints.append(heightConstraint)
+
         if let preview {
             constraints += [
                 preview.topAnchor.constraint(equalTo: previewBox.topAnchor, constant: 6),
@@ -142,6 +155,12 @@ final class ColumnPreviewView: NSView {
                 preview.bottomAnchor.constraint(equalTo: previewBox.bottomAnchor, constant: -6),
             ]
         }
+        constraints += [
+            noPreviewLabel.centerXAnchor.constraint(equalTo: previewBox.centerXAnchor),
+            noPreviewLabel.centerYAnchor.constraint(equalTo: previewBox.centerYAnchor),
+            noPreviewLabel.leadingAnchor.constraint(greaterThanOrEqualTo: previewBox.leadingAnchor, constant: 10),
+            noPreviewLabel.trailingAnchor.constraint(lessThanOrEqualTo: previewBox.trailingAnchor, constant: -10),
+        ]
         NSLayoutConstraint.activate(constraints)
 
         nameLabel.maximumNumberOfLines = 3
@@ -173,6 +192,15 @@ final class ColumnPreviewView: NSView {
 
     override func layout() {
         super.layout()
+        // 预览区高度跟着窗口走：约占可视高度的 55%，夹在 200–520 之间，并且给下面的名称/信息留够位置。
+        let visible = scrollView.contentSize.height
+        if visible > 0 {
+            let room = max(visible - 240, Self.minPreviewHeight)
+            let target = min(max(visible * 0.55, Self.minPreviewHeight), min(Self.maxPreviewHeight, room))
+            if let constraint = previewHeightConstraint, abs(constraint.constant - target) > 0.5 {
+                constraint.constant = target
+            }
+        }
         content.layoutSubtreeIfNeeded()
         // 用自身宽度推内容宽度：scrollView.contentSize 在列刚改宽时还是旧值，卡片会跟着错。
         let width = max(bounds.width - 1, 0)
@@ -231,7 +259,16 @@ final class ColumnPreviewView: NSView {
         moreButton.isHidden = false
         messageLabel.isHidden = true
 
-        if shownURL?.isSameItem(as: item.url) != true {
+        // 0 字节的文件在 Quick Look 里只会回退成"该类型的默认图标"（比如 PDF 显示成 Edge 图标），
+        // 那种画面会让人以为预览坏了，所以直接说明没有内容可预览。
+        let hasPreview = (item.size ?? 1) > 0
+        noPreviewLabel.isHidden = hasPreview
+        noPreviewLabel.stringValue = String(localized: "No preview available")
+        previewView?.isHidden = !hasPreview
+        if !hasPreview {
+            previewView?.previewItem = nil
+            shownURL = nil
+        } else if shownURL?.isSameItem(as: item.url) != true {
             previewView?.previewItem = item.url as NSURL
             shownURL = item.url
         }

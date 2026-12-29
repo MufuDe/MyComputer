@@ -370,6 +370,7 @@
 "Select All" = "Tümünü Seç";
 "Select None" = "Hiçbirini Seçme";
 "Select a file to preview." = "Önizlemek için bir dosya seçin.";
+"No preview available" = "Önizleme yok";
 "Select all" = "Tümünü seç";
 "Select none" = "Hiçbirini seçme";
 "Select the typed item in the view" = "Görünümde yazılan öğeyi seç";

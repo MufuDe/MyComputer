@@ -370,6 +370,7 @@
 "Select All" = "Markera alla";
 "Select None" = "Avmarkera alla";
 "Select a file to preview." = "Välj en fil att förhandsgranska.";
+"No preview available" = "Ingen förhandsgranskning tillgänglig";
 "Select all" = "Markera alla";
 "Select none" = "Avmarkera alla";
 "Select the typed item in the view" = "Markera angivet objekt i vyn";

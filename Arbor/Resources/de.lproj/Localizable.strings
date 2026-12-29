@@ -257,6 +257,7 @@
 "Select All" = "Alle auswählen";
 "Select None" = "Auswahl aufheben";
 "Select a file to preview." = "Wählen Sie eine Datei für die Vorschau aus.";
+"No preview available" = "Keine Vorschau verfügbar";
 "Select all" = "Alle auswählen";
 "Select none" = "Auswahl aufheben";
 "Select the typed item in the view" = "Das eingegebene Element in der Ansicht auswählen";

@@ -370,6 +370,7 @@
 "Select All" = "Вибрати все";
 "Select None" = "Скасувати вибір";
 "Select a file to preview." = "Виберіть файл для попереднього перегляду.";
+"No preview available" = "Попередній перегляд недоступний";
 "Select all" = "Вибрати все";
 "Select none" = "Скасувати вибір";
 "Select the typed item in the view" = "Вибрати введений елемент у поданні";

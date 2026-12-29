@@ -341,6 +341,14 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         divider.isHidden = isPreviewHidden
         let total = previewX + (isPreviewHidden ? 0 : previewWidth)
         canvas.frame = NSRect(x: 0, y: 0, width: max(total, width), height: height)
+        // 内容能整屏放下时，横向偏移必须是 0：布局早期按陈旧宽度滚过一次会留下十几到几十 pt 的偏移，
+        // 把第一列左侧（图标 + 文件名开头）裁掉一截。
+        let maxOffset = max(0, canvas.frame.width - width)
+        let current = scrollView.contentView.bounds.origin.x
+        if current > maxOffset {
+            scrollView.contentView.scroll(to: NSPoint(x: maxOffset, y: 0))
+            scrollView.reflectScrolledClipView(scrollView.contentView)
+        }
     }
 
     private func scrollToEnd(resetToStart: Bool) {
@@ -354,7 +362,10 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         } else {
             x = 0
         }
-        scrollView.contentView.scroll(to: NSPoint(x: x, y: 0))
+        // 夹到真正能滚动的范围：布局早期 contentSize 可能还是旧值/零值，
+        // 直接按它算会把内容滚过头，第一列被裁掉一截（预览列改高度后暴露过一次）。
+        let maxOffset = max(0, canvas.frame.width - visible)
+        scrollView.contentView.scroll(to: NSPoint(x: min(max(x, 0), maxOffset), y: 0))
         scrollView.reflectScrolledClipView(scrollView.contentView)
     }
 
@@ -388,7 +399,9 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
     private func revealPreviewColumn() {
         let visible = scrollView.contentSize.width
         let total = canvas.frame.width
-        guard total > visible else { return }
+        // 只有预览列真的在可视区之外才滚。宽高相差几十 pt 是布局早期的陈旧 contentSize 造成的，
+        // 照着它滚会把第一列裁掉一截（预览列高度改成自适应后暴露过）。
+        guard total > visible, total - visible > 44 else { return }
         let x = total - visible
         if scrollView.contentView.bounds.origin.x < x {
             scrollView.contentView.scroll(to: NSPoint(x: x, y: 0))

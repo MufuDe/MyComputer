@@ -370,6 +370,7 @@
 "Select All" = "تحديد الكل";
 "Select None" = "إلغاء تحديد الكل";
 "Select a file to preview." = "حدد ملفًا لمعاينته.";
+"No preview available" = "لا تتوفر معاينة";
 "Select all" = "تحديد الكل";
 "Select none" = "إلغاء تحديد الكل";
 "Select the typed item in the view" = "تحديد العنصر المكتوب في طريقة العرض";

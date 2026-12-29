@@ -234,6 +234,7 @@
 "Select All" = "全选";
 "Select None" = "全部取消选择";
 "Select a file to preview." = "选择要预览的文件。";
+"No preview available" = "没有可预览的内容";
 "Select all" = "全选";
 "Select none" = "全部取消选择";
 "Select the typed item in the view" = "在视图中选择键入的项目";

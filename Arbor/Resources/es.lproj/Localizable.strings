@@ -257,6 +257,7 @@
 "Select All" = "Seleccionar todo";
 "Select None" = "No seleccionar nada";
 "Select a file to preview." = "Selecciona un archivo para obtener una vista previa.";
+"No preview available" = "No hay vista previa disponible";
 "Select all" = "Seleccionar todo";
 "Select none" = "No seleccionar nada";
 "Select the typed item in the view" = "Seleccionar el elemento escrito en la vista";

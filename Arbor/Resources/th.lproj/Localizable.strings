@@ -370,6 +370,7 @@
 "Select All" = "เลือกทั้งหมด";
 "Select None" = "ไม่เลือกเลย";
 "Select a file to preview." = "เลือกไฟล์เพื่อแสดงตัวอย่าง";
+"No preview available" = "ไม่มีตัวอย่างให้แสดง";
 "Select all" = "เลือกทั้งหมด";
 "Select none" = "ไม่เลือกเลย";
 "Select the typed item in the view" = "เลือกรายการที่พิมพ์ในมุมมอง";

@@ -370,6 +370,7 @@
 "Select All" = "Zaznacz wszystko";
 "Select None" = "Anuluj zaznaczenie";
 "Select a file to preview." = "Wybierz plik, aby wyświetlić podgląd.";
+"No preview available" = "Brak dostępnego podglądu";
 "Select all" = "Zaznacz wszystko";
 "Select none" = "Anuluj zaznaczenie";
 "Select the typed item in the view" = "Zaznacz wpisany element w widoku";
