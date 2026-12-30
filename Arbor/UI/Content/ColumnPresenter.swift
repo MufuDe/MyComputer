@@ -373,6 +373,9 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
     /// 那会落到一个非整数倍的偏移上，把最外层那列切成半个字 —— 只能退到「不超过它的最大整列偏移」。
     private func alignedOffset(_ raw: CGFloat) -> CGFloat {
         let maxOffset = max(0, canvas.frame.width - scrollView.contentSize.width)
+        // 已经拖到最右端就贴着收住：这一端只要求最深的那一列完整露出来，
+        // 再按整列向下取整会往回弹几十 pt（用户看到的“自己弹回来一下”）。
+        if raw >= maxOffset - 0.5 { return maxOffset }
         let lastAligned = (maxOffset / Self.columnWidth).rounded(.down) * Self.columnWidth
         let snapped = (raw / Self.columnWidth).rounded(.down) * Self.columnWidth
         return min(max(snapped, 0), lastAligned)
@@ -445,6 +448,17 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         scrollView.reflectScrolledClipView(scrollView.contentView)
     }
 
+    /// 右上角的「预览 / 详细信息」窗格（侧边窗格）开着的时候，分栏自带的预览列要让位：
+    /// 两个预览同时在右边是重复的，也会把列链挤得更短（访达也是关掉一个只剩一个）。
+    var sidePaneIsOpen: Bool {
+        Preferences.shared.showPreviewPane || Preferences.shared.showDetailsPane
+    }
+
+    /// 外部（切换预览/详细信息窗格）调用：重新算一次预览列该不该出现。
+    func refreshPreviewColumn() {
+        updatePreviewColumn()
+    }
+
     /// 刷新最右侧的预览列：只有末列正好选中一项时才显示（访达行为）。
     private func updatePreviewColumn() {
         guard !restoring else { return }
@@ -454,7 +468,7 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
             guard rows.count == 1, let row = rows.first, last.items.indices.contains(row) else { return nil }
             return last.items[row]
         }()
-        if !Preferences.shared[.showColumnPreview] {
+        if !Preferences.shared[.showColumnPreview] || sidePaneIsOpen {
             isPreviewHidden = true
             previewColumn.isHidden = true
             divider.isHidden = true

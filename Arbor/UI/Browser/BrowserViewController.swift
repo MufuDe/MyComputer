@@ -930,6 +930,8 @@ final class BrowserViewController: NSViewController {
             let count = location.isThisMac ? thisMacController.itemCount : items.count
             detailsPane.show(selectedContentItems, location: location, totalCount: count)
         }
+        // 侧边窗格一开，分栏自带的预览列要让位（关掉窗格它再回来），否则右边会出现两份预览。
+        columnsController.refreshPreviewColumn()
         updateCommandStates()
     }
 }
