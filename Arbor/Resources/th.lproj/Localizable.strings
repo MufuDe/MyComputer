@@ -636,3 +636,7 @@
 "Local Disk" = "ดิสก์ภายในเครื่อง";
 "Removable Disk" = "ดิสก์แบบถอดได้";
 "Network Drive" = "ไดรฟ์เครือข่าย";
+
+/* Sidebar section titles */
+"Favorites" = "รายการโปรด";
+"Locations" = "ตำแหน่ง";

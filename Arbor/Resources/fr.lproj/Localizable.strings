@@ -636,3 +636,7 @@
 "Local Disk" = "Disque local";
 "Removable Disk" = "Disque amovible";
 "Network Drive" = "Lecteur réseau";
+
+/* Sidebar section titles */
+"Favorites" = "Favoris";
+"Locations" = "Emplacements";

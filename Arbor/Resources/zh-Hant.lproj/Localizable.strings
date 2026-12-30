@@ -642,3 +642,7 @@
 "Info" = "資訊";
 "Preview column" = "預覽欄";
 "More info…" = "更多內容…";
+
+/* Sidebar section titles */
+"Favorites" = "個人收藏";
+"Locations" = "位置";

@@ -636,3 +636,7 @@
 "Local Disk" = "Dysk lokalny";
 "Removable Disk" = "Dysk wymienny";
 "Network Drive" = "Dysk sieciowy";
+
+/* Sidebar section titles */
+"Favorites" = "Ulubione";
+"Locations" = "Lokalizacje";

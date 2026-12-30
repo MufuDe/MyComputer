@@ -643,3 +643,7 @@
 "Info" = "信息";
 "Preview column" = "预览列";
 "More info…" = "更多内容…";
+
+/* Sidebar section titles */
+"Favorites" = "个人收藏";
+"Locations" = "位置";

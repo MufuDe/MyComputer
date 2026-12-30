@@ -636,3 +636,7 @@
 "Local Disk" = "Ổ đĩa cục bộ";
 "Removable Disk" = "Ổ đĩa di động";
 "Network Drive" = "Ổ đĩa mạng";
+
+/* Sidebar section titles */
+"Favorites" = "Yêu thích";
+"Locations" = "Vị trí";

@@ -636,3 +636,7 @@
 "Local Disk" = "Локальний диск";
 "Removable Disk" = "Знімний диск";
 "Network Drive" = "Мережевий диск";
+
+/* Sidebar section titles */
+"Favorites" = "Вибране";
+"Locations" = "Місця";

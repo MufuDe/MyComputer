@@ -636,3 +636,7 @@
 "Local Disk" = "قرص محلي";
 "Removable Disk" = "قرص قابل للإزالة";
 "Network Drive" = "محرك أقراص الشبكة";
+
+/* Sidebar section titles */
+"Favorites" = "المفضلة";
+"Locations" = "المواقع";

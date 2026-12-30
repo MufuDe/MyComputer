@@ -636,3 +636,7 @@
 "Local Disk" = "Локальный диск";
 "Removable Disk" = "Съёмный диск";
 "Network Drive" = "Сетевой диск";
+
+/* Sidebar section titles */
+"Favorites" = "Избранное";
+"Locations" = "Расположения";

@@ -636,3 +636,7 @@
 "Local Disk" = "Lokale schijf";
 "Removable Disk" = "Verwisselbare schijf";
 "Network Drive" = "Netwerkstation";
+
+/* Sidebar section titles */
+"Favorites" = "Favorieten";
+"Locations" = "Locaties";

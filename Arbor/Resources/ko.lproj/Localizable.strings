@@ -636,3 +636,7 @@
 "Local Disk" = "로컬 디스크";
 "Removable Disk" = "이동식 디스크";
 "Network Drive" = "네트워크 드라이브";
+
+/* Sidebar section titles */
+"Favorites" = "즐겨찾기";
+"Locations" = "위치";

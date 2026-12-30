@@ -632,3 +632,7 @@
 "Info" = "Info";
 "Preview column" = "Preview column";
 "More info…" = "More info…";
+
+/* Sidebar section titles */
+"Favorites" = "Favorites";
+"Locations" = "Locations";

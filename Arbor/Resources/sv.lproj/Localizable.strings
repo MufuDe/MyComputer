@@ -636,3 +636,7 @@
 "Local Disk" = "Lokal disk";
 "Removable Disk" = "Flyttbar disk";
 "Network Drive" = "Nätverksenhet";
+
+/* Sidebar section titles */
+"Favorites" = "Favoriter";
+"Locations" = "Platser";

@@ -636,3 +636,7 @@
 "Local Disk" = "Yerel Disk";
 "Removable Disk" = "Çıkarılabilir Disk";
 "Network Drive" = "Ağ Sürücüsü";
+
+/* Sidebar section titles */
+"Favorites" = "Sık Kullanılanlar";
+"Locations" = "Konumlar";

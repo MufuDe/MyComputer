@@ -10,7 +10,7 @@ protocol NavigationPaneDelegate: AnyObject {
 
 /// One row of the navigation tree. Children load lazily the first time a row is expanded.
 final class TreeNode {
-    enum Kind { case home, iCloud, pinned, frequent, thisMac, volume, folder, trash, separator }
+    enum Kind { case home, iCloud, pinned, frequent, thisMac, volume, folder, trash, separator, group }
 
     let kind: Kind
     let url: URL?
@@ -28,13 +28,13 @@ final class TreeNode {
     }
 
     var isExpandable: Bool {
-        guard kind != .separator && kind != .trash else { return false }
+        guard kind != .separator && kind != .trash && kind != .group else { return false }
         return children.map { !$0.isEmpty } ?? true
     }
 
     var location: Location? {
         switch kind {
-        case .separator: return nil
+        case .separator, .group: return nil
         case .thisMac: return .thisMac
         case .trash: return .trash
         default: return url.map { .folder($0) }
@@ -45,7 +45,7 @@ final class TreeNode {
         switch kind {
         case .thisMac: return NSImage(named: NSImage.computerName)
         case .trash: return NSImage(named: TrashService.shared.isEmpty ? NSImage.trashEmptyName : NSImage.trashFullName)
-        case .separator: return nil
+        case .separator, .group: return nil
         default: return url.map { IconCache.icon(for: $0) }
         }
     }
@@ -170,12 +170,9 @@ final class NavigationPaneController: NSViewController, NSOutlineViewDataSource,
         let fm = FileManager.default
         var nodes: [TreeNode] = []
         let home = fm.realHomeDirectory.normalizedFolder
+        // 分组标题照访达的写法：个人收藏 / iCloud / 位置，最后废纸篓单独一条。
+        nodes.append(TreeNode(kind: .group, url: nil, title: String(localized: "Favorites")))
         nodes.append(TreeNode(kind: .home, url: home, title: String(localized: "Home")))
-        let iCloud = home.appendingPathComponent("Library/Mobile Documents/com~apple~CloudDocs", isDirectory: true)
-        if fm.fileExists(atPath: iCloud.path) {
-            nodes.append(TreeNode(kind: .iCloud, url: iCloud.normalizedFolder, title: String(localized: "iCloud Drive")))
-        }
-        nodes.append(TreeNode(kind: .separator, url: nil, title: ""))
         for pin in Preferences.shared.pinnedFolders where fm.fileExists(atPath: pin.path) {
             nodes.append(TreeNode(kind: .pinned, url: pin, title: Location.displayName(of: pin)))
         }
@@ -185,9 +182,14 @@ final class NavigationPaneController: NSViewController, NSOutlineViewDataSource,
                 nodes.append(TreeNode(kind: .frequent, url: folder.normalizedFolder, title: Location.displayName(of: folder)))
             }
         }
+        let iCloud = home.appendingPathComponent("Library/Mobile Documents/com~apple~CloudDocs", isDirectory: true)
+        if fm.fileExists(atPath: iCloud.path) {
+            nodes.append(TreeNode(kind: .group, url: nil, title: String(localized: "iCloud")))
+            nodes.append(TreeNode(kind: .iCloud, url: iCloud.normalizedFolder, title: String(localized: "iCloud Drive")))
+        }
         var thisMac: TreeNode?
         if Preferences.shared[.showThisMac] {
-            nodes.append(TreeNode(kind: .separator, url: nil, title: ""))
+            nodes.append(TreeNode(kind: .group, url: nil, title: String(localized: "Locations")))
             let node = TreeNode(kind: .thisMac, url: nil, title: String(localized: "This Mac"))
             nodes.append(node)
             thisMac = node
@@ -383,6 +385,12 @@ final class NavigationPaneController: NSViewController, NSOutlineViewDataSource,
             line.boxType = .separator
             return line
         }
+        if node.kind == .group {
+            let id = NSUserInterfaceItemIdentifier("GroupCell")
+            let cell = outlineView.makeView(withIdentifier: id, owner: self) as? NavigationGroupCellView ?? NavigationGroupCellView(identifier: id)
+            cell.configure(title: node.title)
+            return cell
+        }
         let identifier = NSUserInterfaceItemIdentifier("TreeCell")
         let cell = outlineView.makeView(withIdentifier: identifier, owner: self) as? TreeCellView ?? TreeCellView(identifier: identifier)
         // Folder icons are looked up on disk (Desktop, Downloads… have their own). Show the cached one,
@@ -402,7 +410,12 @@ final class NavigationPaneController: NSViewController, NSOutlineViewDataSource,
     }
 
     func outlineView(_ outlineView: NSOutlineView, heightOfRowByItem item: Any) -> CGFloat {
-        (item as? TreeNode)?.kind == .separator ? 9 : (Preferences.shared[.compactView] ? 20 : 24)
+        guard let kind = (item as? TreeNode)?.kind else { return 24 }
+        switch kind {
+        case .separator: return 9
+        case .group: return Preferences.shared[.compactView] ? 22 : 26
+        default: return Preferences.shared[.compactView] ? 20 : 24
+        }
     }
 
     func outlineView(_ outlineView: NSOutlineView, rowViewForItem item: Any) -> NSTableRowView? {
@@ -410,7 +423,8 @@ final class NavigationPaneController: NSViewController, NSOutlineViewDataSource,
     }
 
     func outlineView(_ outlineView: NSOutlineView, shouldSelectItem item: Any) -> Bool {
-        (item as? TreeNode)?.kind != .separator
+        let kind = (item as? TreeNode)?.kind
+        return kind != .separator && kind != .group
     }
 
     func outlineViewSelectionDidChange(_ notification: Notification) {
@@ -497,6 +511,32 @@ final class TreeCellView: NSTableCellView {
         textField?.stringValue = title
         imageView?.image = icon
         pinView.isHidden = !pinned
+    }
+}
+
+/// 侧边栏的分组小标题（个人收藏 / iCloud / 位置），和访达一样是灰色小字。
+final class NavigationGroupCellView: NSTableCellView {
+    private let label = NSTextField.label("", size: 11)
+
+    init(identifier: NSUserInterfaceItemIdentifier) {
+        super.init(frame: .zero)
+        self.identifier = identifier
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.textColor = .secondaryLabelColor
+        label.font = .systemFont(ofSize: 11, weight: .semibold)
+        addSubview(label)
+        textField = label
+        NSLayoutConstraint.activate([
+            label.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 4),
+            label.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -6),
+            label.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -4),
+        ])
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    func configure(title: String) {
+        label.stringValue = title
     }
 }
 

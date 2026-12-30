@@ -636,3 +636,7 @@
 "Local Disk" = "Disk Lokal";
 "Removable Disk" = "Disk Lepasan";
 "Network Drive" = "Drive Jaringan";
+
+/* Sidebar section titles */
+"Favorites" = "Favorit";
+"Locations" = "Lokasi";

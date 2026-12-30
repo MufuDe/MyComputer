@@ -637,3 +637,7 @@
 "Local Disk" = "ローカル ディスク";
 "Removable Disk" = "リムーバブル ディスク";
 "Network Drive" = "ネットワーク ドライブ";
+
+/* Sidebar section titles */
+"Favorites" = "よく使う項目";
+"Locations" = "場所";
