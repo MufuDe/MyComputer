@@ -176,10 +176,15 @@ final class NavigationPaneController: NSViewController, NSOutlineViewDataSource,
         for pin in Preferences.shared.pinnedFolders where fm.fileExists(atPath: pin.path) {
             nodes.append(TreeNode(kind: .pinned, url: pin, title: Location.displayName(of: pin)))
         }
-        // "Show frequently used folders": unpinned folders you visit often, under the pins.
+        // "Show frequently used folders": unpinned folders you visit often. They get their own
+        // group so that everything under 个人收藏 really is pinned (right-click → 取消固定).
         if Preferences.shared[.showFrequentFolders] {
-            for folder in RecentItems.shared.frequentFolders() {
-                nodes.append(TreeNode(kind: .frequent, url: folder.normalizedFolder, title: Location.displayName(of: folder)))
+            let frequent = RecentItems.shared.frequentFolders()
+            if !frequent.isEmpty {
+                nodes.append(TreeNode(kind: .group, url: nil, title: String(localized: "Frequently Used")))
+                for folder in frequent {
+                    nodes.append(TreeNode(kind: .frequent, url: folder.normalizedFolder, title: Location.displayName(of: folder)))
+                }
             }
         }
         let iCloud = home.appendingPathComponent("Library/Mobile Documents/com~apple~CloudDocs", isDirectory: true)

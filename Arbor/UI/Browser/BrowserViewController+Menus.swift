@@ -637,7 +637,8 @@ extension BrowserViewController {
         menu.addItem(menuItem(String(localized: "Paste"), #selector(paste(_:)), symbol: "doc.on.clipboard", urls: urls))
         menu.addItem(menuItem(String(localized: "Copy as path"), #selector(copyAsPath(_:)), symbol: "link", urls: urls))
         menu.addItem(.separator())
-        if node.kind != .volume {
+        // 主目录是内置项，本来就在个人收藏里，没有「固定 / 取消固定」这回事。
+        if node.kind != .volume && node.kind != .home {
             let pinned = Preferences.shared.isPinned(url)
             menu.addItem(menuItem(pinned ? String(localized: "Unpin from Quick access") : String(localized: "Pin to Quick access"),
                                   #selector(togglePin(_:)), symbol: pinned ? "pin.slash" : "pin", urls: urls))
