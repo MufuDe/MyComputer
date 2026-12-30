@@ -837,6 +837,7 @@ final class BrowserViewController: NSViewController {
         state.canDelete = canPerform(#selector(moveToTrash(_:)), targets: targets)
         state.previewVisible = !previewSplitItem.isCollapsed && sidePaneMode == .preview
         state.detailsVisible = !previewSplitItem.isCollapsed && sidePaneMode == .details
+        state.viewMode = viewSettings.viewMode
         commandBar.update(state)
     }
 
@@ -846,6 +847,7 @@ final class BrowserViewController: NSViewController {
         viewSettings.viewMode = mode
         FolderViewStore.shared.save(viewSettings, for: location)
         statusBar.viewMode = mode
+        updateCommandStates()
         guard !location.isThisMac else { return }
         installPresenter()
         presenter?.show(items: items, context: presentationContext(), scrollToTop: false)

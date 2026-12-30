@@ -46,6 +46,8 @@ struct CommandState {
     var canDelete = false
     var previewVisible = false
     var detailsVisible = false
+    /// 当前布局，用来让“查看”按钮前面那个小图标跟当前布局一致（截图/访达都是这个行为）。
+    var viewMode: ViewMode = .details
 }
 
 protocol CommandBarDelegate: AnyObject {
@@ -236,6 +238,8 @@ final class CommandBarView: NSView {
         deleteButton.isEnabled = state.canDelete
         previewButton.state = state.previewVisible ? .on : .off
         detailsButton.state = state.detailsVisible ? .on : .off
+        viewButton.image = NSImage.symbol(state.viewMode.symbolName, size: 14)
+        viewButton.toolTip = "\(String(localized: "Change the layout"))（\(state.viewMode.title)）"
     }
 
     @objc private func newPressed(_ sender: HoverButton) { if let menu = delegate?.commandBarNewMenu() { sender.popUp(menu) } }

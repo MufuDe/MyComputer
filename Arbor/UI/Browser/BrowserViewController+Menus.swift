@@ -352,7 +352,7 @@ extension BrowserViewController {
         let menu = NSMenu()
         let viewItem = NSMenuItem(title: String(localized: "View"), action: nil, keyEquivalent: "")
         viewItem.identifier = NSUserInterfaceItemIdentifier("view")
-        viewItem.image = NSImage.symbol("square.grid.2x2")
+        viewItem.image = NSImage.symbol(viewSettings.viewMode.symbolName)
         viewItem.submenu = viewMenu()
         menu.addItem(viewItem)
         let sortItem = NSMenuItem(title: String(localized: "Sort by"), action: nil, keyEquivalent: "")
