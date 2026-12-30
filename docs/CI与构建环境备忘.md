@@ -134,3 +134,19 @@ CI #9  9001d4e  step6 成功，后续步骤见 run 52475718370
 ```
 
 另外：邮件里那些「失败 21 秒」而运行时长显示 10 分钟，是因为 macOS arm64 runner 排队（页面 notice: capacity constraints），不是构建慢。
+
+## 六、2026-12-30：本机 GitHub 通路与「流水线慢」的真相
+
+本机 `malu check` 实测：**HTTPS 到 github.com 打不开（HTTP 0，15s 超时），SSH 22 与 ssh.github.com:443 都通**。所以：
+
+- 仓库 `origin` / `upstream` 已改成 SSH（`git@github.com:MufuDe/MyComputer.git`）。改前 `git ls-remote` 32 秒后报 `RPC failed; curl 28 Operation too slow`，改后 4.6 秒返回。clone/push/tag 都要走 SSH，再按 `git -c http.lowSpeedLimit...` 那种 HTTPS 重试套路是白费。
+- `malu git --fix` 扫 `/Users/chendechuan/Doubao` 时报「没有走 https://github.com 的 remote」，没能自动改（扫不到 `chats/2026-12-29/...` 这种深层目录），是手动 `git remote set-url` 改的。
+
+**流水线慢不是网络问题**：Release/TestFlight 的 annotation 永远是
+`The job was not acquired by Runner of type hosted even after multiple attempts`，
+即 GitHub 托管 macOS runner 排队（容量限制）。malu 只管本机→GitHub 的连通，管不到 GitHub 自己的 runner 池。
+
+因此发版改成「本地打包 + 本地发布，不等 CI」：
+`make app` → `ditto -c -k --sequesterRsrc --keepParent "build/我的电脑.app" build/MyComputer-X.Y.Z.zip` → `cd build && shasum -a 256 ...` →
+`gh release create vX.Y.Z-mycomputer <zip> <sha256> -R MufuDe/MyComputer --title "我的电脑 X.Y.Z" --notes-file build/notes.md --verify-tag`。
+本机打包约 2 分钟，排队等 runner 是 10–15 分钟起步，前者稳定更快。
