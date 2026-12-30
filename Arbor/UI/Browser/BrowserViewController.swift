@@ -810,6 +810,13 @@ final class BrowserViewController: NSViewController {
         return presenter?.selectedItems ?? []
     }
 
+    /// 侧边窗格看的选中项。分栏视图里父级列的选中是「路径」，不是用户想预览的东西，
+    /// 所以只取最深处那一列。
+    var sidePaneSelection: [FileItem] {
+        if viewSettings.viewMode == .columns, !location.isThisMac { return columnsController.deepestSelectionItems }
+        return selectedContentItems
+    }
+
     func selectionDidChange() {
         let selection = selectedContentItems
         let files = selection.filter { !$0.isFolder }
@@ -817,7 +824,7 @@ final class BrowserViewController: NSViewController {
         let count = location.isThisMac ? thisMacController.itemCount : items.count
         statusBar.update(itemCount: count, selectedCount: selection.count, selectedSize: size)
         updateCommandStates()
-        updateSidePane(selection: selection, totalCount: count)
+        updateSidePane(selection: sidePaneSelection, totalCount: count)
         if QLPreviewPanel.sharedPreviewPanelExists(), let panel = QLPreviewPanel.shared(), panel.isVisible, panel.dataSource === self {
             prepareQuickLookURLs(for: selection, panel: panel)
             panel.reloadData()
@@ -890,7 +897,7 @@ final class BrowserViewController: NSViewController {
         applyStatusBarVisibility()
         updateChrome()
         let count = location.isThisMac ? thisMacController.itemCount : items.count
-        updateSidePane(selection: selectedContentItems, totalCount: count)
+        updateSidePane(selection: sidePaneSelection, totalCount: count)
         let signature = Self.currentListingSignature
         // A folder showing a message (no access yet) is read again: access may just have been granted.
         if signature != listingSignature || location.isThisMac || (contentHost.message != nil && !location.isSearch) {
@@ -922,13 +929,13 @@ final class BrowserViewController: NSViewController {
             sidePaneHost.show(previewPane)
             paneWidthConstraint.isActive = true
             previewSplitItem.animator().isCollapsed = false
-            previewPane.show(selectedContentItems)
+            previewPane.show(sidePaneSelection)
         case .details:
             sidePaneHost.show(detailsPane)
             paneWidthConstraint.isActive = true
             previewSplitItem.animator().isCollapsed = false
             let count = location.isThisMac ? thisMacController.itemCount : items.count
-            detailsPane.show(selectedContentItems, location: location, totalCount: count)
+            detailsPane.show(sidePaneSelection, location: location, totalCount: count)
         }
         // 侧边窗格一开，分栏自带的预览列要让位（关掉窗格它再回来），否则右边会出现两份预览。
         columnsController.refreshPreviewColumn()

@@ -454,6 +454,18 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         Preferences.shared.showPreviewPane || Preferences.shared.showDetailsPane
     }
 
+    /// 侧边窗格（右上「预览 / 详细信息」）在分栏里该看哪一项：最深处那一项。
+    /// 分栏里父级列必然留着选中（为了展开下一列），聚合起来就是一串文件夹，
+    /// 窗格只会显示「已选择 N 个项目」，看不到任何内容。
+    var deepestSelectionItems: [FileItem] {
+        guard let last = columns.last else { return [] }
+        let rows = last.tableView.selectedRowIndexes
+        guard rows.count == 1, let row = rows.first, last.items.indices.contains(row) else {
+            return selectedItems
+        }
+        return [last.items[row]]
+    }
+
     /// 外部（切换预览/详细信息窗格）调用：重新算一次预览列该不该出现。
     func refreshPreviewColumn() {
         updatePreviewColumn()
