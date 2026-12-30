@@ -202,8 +202,7 @@
 "Other" = "其他";
 "Paste" = "粘贴";
 "Paste (⌘V)" = "粘贴 (⌘V)";
-"Pin to Quick Access" = "固定到快速访问";
-"Pin to Quick access" = "固定到快速访问";
+"Pin to Quick access" = "固定到个人收藏";
 "Preview" = "预览";
 "Preview Pane" = "预览窗格";
 "Preview pane" = "预览窗格";
@@ -345,7 +344,7 @@
 "Recent Files Are Turned Off" = "最近使用的文件已关闭";
 "Search Results" = "搜索结果";
 "Searching…" = "正在搜索…";
-"Unpin from Quick access" = "从快速访问取消固定";
+"Unpin from Quick access" = "从个人收藏取消固定";
 
 "Rich Text Document" = "富文本文档";
 "New Rich Text Document" = "新建富文本文档";

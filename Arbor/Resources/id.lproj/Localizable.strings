@@ -321,8 +321,7 @@
 "Paste alias" = "Tempel alias";
 "Path" = "Jalur";
 "Permissions" = "Izin";
-"Pin to Quick Access" = "Sematkan ke Akses Cepat";
-"Pin to Quick access" = "Sematkan ke Akses cepat";
+"Pin to Quick access" = "Sematkan ke favorit";
 "Please enter the same password in both fields." = "Masukkan kata sandi yang sama di kedua kolom.";
 "PowerPoint Presentation (.pptx)" = "Presentasi PowerPoint (.pptx)";
 "Preview" = "Pratinjau";
@@ -442,7 +441,7 @@
 "Unavailable" = "Tidak tersedia";
 "Underline icon titles only when I point at them" = "Garis bawahi judul ikon hanya saat saya mengarahkannya";
 "Undo" = "Urungkan";
-"Unpin from Quick access" = "Lepas sematan dari Akses cepat";
+"Unpin from Quick access" = "Lepas sematan dari favorit";
 "Unspecified" = "Tidak ditentukan";
 "Up" = "Naik";
 "Up to parent folder (⌥↑)" = "Naik ke folder induk (⌥↑)";

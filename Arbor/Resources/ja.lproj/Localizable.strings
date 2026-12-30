@@ -201,8 +201,7 @@
 "Other" = "その他";
 "Paste" = "貼り付け";
 "Paste (⌘V)" = "貼り付け (⌘V)";
-"Pin to Quick Access" = "クイック アクセスにピン留めする";
-"Pin to Quick access" = "クイック アクセスにピン留めする";
+"Pin to Quick access" = "よく使う項目に追加";
 "Preview" = "プレビュー";
 "Preview Pane" = "プレビュー ウィンドウ";
 "Preview pane" = "プレビュー ウィンドウ";
@@ -343,7 +342,7 @@
 "Recent Files Are Turned Off" = "最近使ったファイルはオフです";
 "Search Results" = "検索結果";
 "Searching…" = "検索中…";
-"Unpin from Quick access" = "クイック アクセスからピン留めを外す";
+"Unpin from Quick access" = "よく使う項目から削除";
 
 "Rich Text Document" = "リッチ テキスト ドキュメント";
 "New Rich Text Document" = "新しいリッチ テキスト ドキュメント";

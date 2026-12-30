@@ -321,8 +321,7 @@
 "Paste alias" = "Wklej alias";
 "Path" = "Ścieżka";
 "Permissions" = "Uprawnienia";
-"Pin to Quick Access" = "Przypnij do Szybkiego dostępu";
-"Pin to Quick access" = "Przypnij do Szybkiego dostępu";
+"Pin to Quick access" = "Przypnij do ulubionych";
 "Please enter the same password in both fields." = "Wprowadź to samo hasło w obu polach.";
 "PowerPoint Presentation (.pptx)" = "Prezentacja programu PowerPoint (.pptx)";
 "Preview" = "Podgląd";
@@ -442,7 +441,7 @@
 "Unavailable" = "Niedostępne";
 "Underline icon titles only when I point at them" = "Podkreśl tytuły ikon tylko wtedy, gdy je wskażę";
 "Undo" = "Cofnij";
-"Unpin from Quick access" = "Odepnij od Szybkiego dostępu";
+"Unpin from Quick access" = "Odepnij od ulubionych";
 "Unspecified" = "Nieokreślone";
 "Up" = "W górę";
 "Up to parent folder (⌥↑)" = "Do folderu nadrzędnego (⌥↑)";

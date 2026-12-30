@@ -179,7 +179,10 @@ extension BrowserViewController {
             menu.addItem(menuItem(String(localized: "Create alias"), #selector(createAlias(_:)), symbol: "arrowshape.turn.up.right", urls: urls))
         }
         if allFolders {
-            menu.addItem(menuItem(String(localized: "Pin to Quick access"), #selector(togglePin(_:)), symbol: "pin", urls: urls))
+            // 已是个人收藏里的文件夹就显示「取消固定」，否则显示「固定」。
+            let pinned = urls.allSatisfy(Preferences.shared.isPinned)
+            menu.addItem(menuItem(pinned ? String(localized: "Unpin from Quick access") : String(localized: "Pin to Quick access"),
+                                  #selector(togglePin(_:)), symbol: pinned ? "pin.slash" : "pin", urls: urls))
         }
         menu.addItem(menuItem(String(localized: "Add to Favorites"), #selector(toggleFavorite(_:)), symbol: "star", urls: urls))
         menu.addItem(tagsMenuItem(for: items))
@@ -635,7 +638,9 @@ extension BrowserViewController {
         menu.addItem(menuItem(String(localized: "Copy as path"), #selector(copyAsPath(_:)), symbol: "link", urls: urls))
         menu.addItem(.separator())
         if node.kind != .volume {
-            menu.addItem(menuItem(Preferences.shared.isPinned(url) ? String(localized: "Unpin from Quick access") : String(localized: "Pin to Quick access"), #selector(togglePin(_:)), symbol: "pin", urls: urls))
+            let pinned = Preferences.shared.isPinned(url)
+            menu.addItem(menuItem(pinned ? String(localized: "Unpin from Quick access") : String(localized: "Pin to Quick access"),
+                                  #selector(togglePin(_:)), symbol: pinned ? "pin.slash" : "pin", urls: urls))
         }
         menu.addItem(menuItem(String(localized: "Open in Terminal"), #selector(openInTerminal(_:)), symbol: "terminal", urls: urls))
         menu.addItem(menuItem(String(localized: "Show in Finder"), #selector(showInFinder(_:)), symbol: "macwindow", urls: urls))

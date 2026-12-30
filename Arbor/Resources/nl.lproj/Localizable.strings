@@ -321,8 +321,7 @@
 "Paste alias" = "Alias plakken";
 "Path" = "Pad";
 "Permissions" = "Bevoegdheden";
-"Pin to Quick Access" = "Aan Snelle toegang vastmaken";
-"Pin to Quick access" = "Aan Snelle toegang vastmaken";
+"Pin to Quick access" = "Voeg toe aan favorieten";
 "Please enter the same password in both fields." = "Voer in beide velden hetzelfde wachtwoord in.";
 "PowerPoint Presentation (.pptx)" = "PowerPoint-presentatie (.pptx)";
 "Preview" = "Voorbeeld";
@@ -442,7 +441,7 @@
 "Unavailable" = "Niet beschikbaar";
 "Underline icon titles only when I point at them" = "Pictogramtitels alleen onderstrepen wanneer ik ze aanwijs";
 "Undo" = "Ongedaan maken";
-"Unpin from Quick access" = "Losmaken van Snelle toegang";
+"Unpin from Quick access" = "Verwijder uit favorieten";
 "Unspecified" = "Niet opgegeven";
 "Up" = "Omhoog";
 "Up to parent folder (⌥↑)" = "Naar bovenliggende map (⌥↑)";

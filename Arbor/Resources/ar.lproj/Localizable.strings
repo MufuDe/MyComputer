@@ -321,8 +321,7 @@
 "Paste alias" = "لصق اسم مستعار";
 "Path" = "المسار";
 "Permissions" = "الأذونات";
-"Pin to Quick Access" = "تثبيت في الوصول السريع";
-"Pin to Quick access" = "تثبيت في الوصول السريع";
+"Pin to Quick access" = "تثبيت في المفضلة";
 "Please enter the same password in both fields." = "يرجى إدخال نفس كلمة السر في كلا الحقلين.";
 "PowerPoint Presentation (.pptx)" = "عرض PowerPoint تقديمي (.pptx)";
 "Preview" = "معاينة";
@@ -442,7 +441,7 @@
 "Unavailable" = "غير متوفر";
 "Underline icon titles only when I point at them" = "تسطير عناوين الأيقونات فقط عند الإشارة إليها";
 "Undo" = "تراجع";
-"Unpin from Quick access" = "إلغاء التثبيت من الوصول السريع";
+"Unpin from Quick access" = "إلغاء التثبيت من المفضلة";
 "Unspecified" = "غير محدد";
 "Up" = "أعلى";
 "Up to parent folder (⌥↑)" = "أعلى إلى المجلد الأصل (⌥↑)";

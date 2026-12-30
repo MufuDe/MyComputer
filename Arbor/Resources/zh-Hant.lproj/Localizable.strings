@@ -221,8 +221,7 @@
 "Pages" = "頁數";
 "Paste" = "貼上";
 "Paste (⌘V)" = "貼上 (⌘V)";
-"Pin to Quick Access" = "釘選到快速存取";
-"Pin to Quick access" = "釘選到快速存取";
+"Pin to Quick access" = "固定到個人收藏";
 "Preview" = "預覽";
 "Preview Pane" = "預覽窗格";
 "Preview pane" = "預覽窗格";
@@ -313,7 +312,7 @@
 "Type: %@" = "類型: %@";
 "Underline icon titles only when I point at them" = "僅在指向圖示標題時才加底線";
 "Undo" = "復原";
-"Unpin from Quick access" = "從快速存取取消釘選";
+"Unpin from Quick access" = "從個人收藏取消固定";
 "Unspecified" = "未指定";
 "Up" = "向上一層";
 "Up to parent folder (⌥↑)" = "移至上層資料夾 (⌥↑)";

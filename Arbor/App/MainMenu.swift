@@ -104,7 +104,7 @@ enum MainMenu {
         menu.addItem(item(String(localized: "Extract Here"), #selector(B.extractHere(_:))))
         menu.addItem(item(String(localized: "Extract to…"), #selector(B.extractToFolder(_:))))
         menu.addItem(.separator())
-        menu.addItem(item(String(localized: "Pin to Quick Access"), #selector(B.togglePin(_:)), "t", [.command, .control]))
+        menu.addItem(item(String(localized: "Pin to Quick access"), #selector(B.togglePin(_:)), "t", [.command, .control]))
         menu.addItem(item(String(localized: "Open in Terminal"), #selector(B.openInTerminal(_:))))
         menu.addItem(item(String(localized: "Show in Finder"), #selector(B.showInFinder(_:)), "r", [.command, .option]))
         menu.addItem(item(String(localized: "Eject"), #selector(B.ejectVolume(_:)), "e"))

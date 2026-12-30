@@ -175,9 +175,9 @@ extension BrowserViewController: NSMenuItemValidation {
             return true
         case #selector(togglePin(_:)):
             let urls = targetURLs(menuItem)
-            menuItem.title = !urls.isEmpty && urls.allSatisfy(Preferences.shared.isPinned)
-                ? String(localized: "Unpin from Quick access")
-                : String(localized: "Pin to Quick access")
+            let pinned = !urls.isEmpty && urls.allSatisfy(Preferences.shared.isPinned)
+            menuItem.title = pinned ? String(localized: "Unpin from Quick access") : String(localized: "Pin to Quick access")
+            if let symbol = NSImage.symbol(pinned ? "pin.slash" : "pin") { menuItem.image = symbol }
             return canPerform(menuItem.action, sender: menuItem)
         case #selector(toggleFavorite(_:)):
             let urls = targetURLs(menuItem)

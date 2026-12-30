@@ -200,8 +200,7 @@
 "Other" = "Other";
 "Paste" = "Paste";
 "Paste (⌘V)" = "Paste (⌘V)";
-"Pin to Quick Access" = "Pin to Quick Access";
-"Pin to Quick access" = "Pin to Quick access";
+"Pin to Quick access" = "Pin to Favorites";
 "Preview" = "Preview";
 "Preview Pane" = "Preview Pane";
 "Preview pane" = "Preview pane";
@@ -343,7 +342,7 @@
 "Recent Files Are Turned Off" = "Recent Files Are Turned Off";
 "Search Results" = "Search Results";
 "Searching…" = "Searching…";
-"Unpin from Quick access" = "Unpin from Quick access";
+"Unpin from Quick access" = "Unpin from Favorites";
 "Rich Text Document" = "Rich Text Document";
 "New Rich Text Document" = "New Rich Text Document";
 "Markdown Document" = "Markdown Document";

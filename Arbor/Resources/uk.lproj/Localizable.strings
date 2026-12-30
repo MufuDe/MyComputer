@@ -321,8 +321,7 @@
 "Paste alias" = "Вставити псевдонім";
 "Path" = "Шлях";
 "Permissions" = "Дозволи";
-"Pin to Quick Access" = "Закріпити на панелі швидкого доступу";
-"Pin to Quick access" = "Закріпити на панелі швидкого доступу";
+"Pin to Quick access" = "Закріпити у вибраному";
 "Please enter the same password in both fields." = "Введіть однаковий пароль в обидва поля.";
 "PowerPoint Presentation (.pptx)" = "Презентація PowerPoint (.pptx)";
 "Preview" = "Перегляд";
@@ -442,7 +441,7 @@
 "Unavailable" = "Недоступно";
 "Underline icon titles only when I point at them" = "Підкреслювати підписи піктограм лише під час наведення";
 "Undo" = "Скасувати";
-"Unpin from Quick access" = "Відкріпити від панелі швидкого доступу";
+"Unpin from Quick access" = "Зняти з вибраного";
 "Unspecified" = "Не вказано";
 "Up" = "Угору";
 "Up to parent folder (⌥↑)" = "На рівень угору (⌥↑)";

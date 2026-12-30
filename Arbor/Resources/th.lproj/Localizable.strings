@@ -321,8 +321,7 @@
 "Paste alias" = "วางนามแฝง";
 "Path" = "เส้นทาง";
 "Permissions" = "สิทธิ์";
-"Pin to Quick Access" = "ปักหมุดไว้ที่การเข้าถึงด่วน";
-"Pin to Quick access" = "ปักหมุดไว้ที่การเข้าถึงด่วน";
+"Pin to Quick access" = "ปักหมุดในรายการโปรด";
 "Please enter the same password in both fields." = "โปรดป้อนรหัสผ่านเดียวกันในทั้งสองช่อง";
 "PowerPoint Presentation (.pptx)" = "งานนำเสนอ PowerPoint (.pptx)";
 "Preview" = "แสดงตัวอย่าง";
@@ -442,7 +441,7 @@
 "Unavailable" = "ไม่พร้อมใช้งาน";
 "Underline icon titles only when I point at them" = "ขีดเส้นใต้ชื่อไอคอนเฉพาะเมื่อชี้เมาส์ไปที่ชื่อเท่านั้น";
 "Undo" = "เลิกทำ";
-"Unpin from Quick access" = "เลิกปักหมุดจากการเข้าถึงด่วน";
+"Unpin from Quick access" = "เลิกปักหมุดจากรายการโปรด";
 "Unspecified" = "ไม่ได้ระบุ";
 "Up" = "ขึ้น";
 "Up to parent folder (⌥↑)" = "ขึ้นไปยังโฟลเดอร์หลัก (⌥↑)";

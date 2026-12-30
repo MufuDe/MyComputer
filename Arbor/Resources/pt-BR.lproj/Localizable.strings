@@ -220,8 +220,7 @@
 "Pages" = "Páginas";
 "Paste" = "Colar";
 "Paste (⌘V)" = "Colar (⌘V)";
-"Pin to Quick Access" = "Fixar no Acesso Rápido";
-"Pin to Quick access" = "Fixar no Acesso rápido";
+"Pin to Quick access" = "Fixar nos favoritos";
 "Preview" = "Visualizar";
 "Preview Pane" = "Painel de visualização";
 "Preview pane" = "Painel de visualização";
@@ -312,7 +311,7 @@
 "Type: %@" = "Tipo: %@";
 "Underline icon titles only when I point at them" = "Sublinhar títulos de ícones somente quando eu apontar para eles";
 "Undo" = "Desfazer";
-"Unpin from Quick access" = "Desafixar do Acesso rápido";
+"Unpin from Quick access" = "Desafixar dos favoritos";
 "Unspecified" = "Não especificado";
 "Up" = "Acima";
 "Up to parent folder (⌥↑)" = "Subir para a pasta pai (⌥↑)";

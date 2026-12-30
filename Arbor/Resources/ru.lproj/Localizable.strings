@@ -220,8 +220,7 @@
 "Pages" = "Страницы";
 "Paste" = "Вставить";
 "Paste (⌘V)" = "Вставить (⌘V)";
-"Pin to Quick Access" = "Закрепить на панели быстрого доступа";
-"Pin to Quick access" = "Закрепить на панели быстрого доступа";
+"Pin to Quick access" = "Закрепить в избранном";
 "Preview" = "Просмотр";
 "Preview Pane" = "Область просмотра";
 "Preview pane" = "Область просмотра";
@@ -312,7 +311,7 @@
 "Type: %@" = "Тип: %@";
 "Underline icon titles only when I point at them" = "Подчеркивать подписи значков только при наведении";
 "Undo" = "Отменить";
-"Unpin from Quick access" = "Открепить от панели быстрого доступа";
+"Unpin from Quick access" = "Открепить от избранного";
 "Unspecified" = "Не указано";
 "Up" = "Вверх";
 "Up to parent folder (⌥↑)" = "На уровень вверх (⌥↑)";

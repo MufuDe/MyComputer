@@ -321,8 +321,7 @@
 "Paste alias" = "Klistra in alias";
 "Path" = "Sökväg";
 "Permissions" = "Behörigheter";
-"Pin to Quick Access" = "Fäst i Snabbåtkomst";
-"Pin to Quick access" = "Fäst i Snabbåtkomst";
+"Pin to Quick access" = "Fäst i favoriter";
 "Please enter the same password in both fields." = "Ange samma lösenord i båda fälten.";
 "PowerPoint Presentation (.pptx)" = "PowerPoint-presentation (.pptx)";
 "Preview" = "Förhandsvisning";
@@ -442,7 +441,7 @@
 "Unavailable" = "Inte tillgänglig";
 "Underline icon titles only when I point at them" = "Stryk under ikonrubriker bara när jag pekar på dem";
 "Undo" = "Ångra";
-"Unpin from Quick access" = "Ta bort från Snabbåtkomst";
+"Unpin from Quick access" = "Ta bort från favoriter";
 "Unspecified" = "Ospecificerad";
 "Up" = "Upp";
 "Up to parent folder (⌥↑)" = "Upp till överordnad mapp (⌥↑)";

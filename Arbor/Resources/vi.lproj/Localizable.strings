@@ -321,8 +321,7 @@
 "Paste alias" = "Dán bí danh";
 "Path" = "Đường dẫn";
 "Permissions" = "Quyền";
-"Pin to Quick Access" = "Ghim vào Truy cập nhanh";
-"Pin to Quick access" = "Ghim vào Truy cập nhanh";
+"Pin to Quick access" = "Ghim vào mục ưa thích";
 "Please enter the same password in both fields." = "Vui lòng nhập cùng một mật khẩu vào cả hai ô.";
 "PowerPoint Presentation (.pptx)" = "Bản trình bày PowerPoint (.pptx)";
 "Preview" = "Xem trước";
@@ -442,7 +441,7 @@
 "Unavailable" = "Không khả dụng";
 "Underline icon titles only when I point at them" = "Chỉ gạch dưới tiêu đề biểu tượng khi tôi trỏ vào";
 "Undo" = "Hoàn tác";
-"Unpin from Quick access" = "Bỏ ghim khỏi Truy cập nhanh";
+"Unpin from Quick access" = "Bỏ ghim khỏi mục ưa thích";
 "Unspecified" = "Không xác định";
 "Up" = "Lên";
 "Up to parent folder (⌥↑)" = "Lên thư mục mẹ (⌥↑)";

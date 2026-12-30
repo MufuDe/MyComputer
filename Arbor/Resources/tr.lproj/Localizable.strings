@@ -321,8 +321,7 @@
 "Paste alias" = "Kısayol yapıştır";
 "Path" = "Yol";
 "Permissions" = "İzinler";
-"Pin to Quick Access" = "Hızlı Erişime Sabitle";
-"Pin to Quick access" = "Hızlı erişime sabitle";
+"Pin to Quick access" = "Sık kullanılanlara sabitle";
 "Please enter the same password in both fields." = "Lütfen her iki alana da aynı parolayı girin.";
 "PowerPoint Presentation (.pptx)" = "PowerPoint Sunusu (.pptx)";
 "Preview" = "Önizleme";
@@ -442,7 +441,7 @@
 "Unavailable" = "Kullanılamıyor";
 "Underline icon titles only when I point at them" = "Simge başlıklarının altını yalnızca üzerine geldiğimde çiz";
 "Undo" = "Geri Al";
-"Unpin from Quick access" = "Hızlı erişimden sabitlemeyi kaldır";
+"Unpin from Quick access" = "Sık kullanılanlardan kaldır";
 "Unspecified" = "Belirtilmemiş";
 "Up" = "Yukarı";
 "Up to parent folder (⌥↑)" = "Üst klasöre çık (⌥↑)";
