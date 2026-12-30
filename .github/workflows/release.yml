@@ -55,6 +55,7 @@ jobs:
         run: |
           set -o pipefail
           VERSION="${TAG#v}"
+          VERSION="${VERSION%-mycomputer}"  # 分支 tag 形如 v1.2.5-mycomputer，版本号里不能带后缀
           xcodebuild build \
             -project MyComputer.xcodeproj \
             -scheme MyComputer \
@@ -80,6 +81,7 @@ jobs:
         if: env.HAS_DEVELOPER_ID == 'true'
         run: |
           VERSION="${TAG#v}"
+          VERSION="${VERSION%-mycomputer}"  # 分支 tag 形如 v1.2.5-mycomputer，版本号里不能带后缀
           KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
           KEYCHAIN_PASSWORD="$(openssl rand -hex 16)"
           echo "$DEVELOPER_ID_P12" | base64 --decode > "$RUNNER_TEMP/devid.p12"
@@ -97,6 +99,7 @@ jobs:
       - name: Checksum
         run: |
           VERSION="${TAG#v}"
+          VERSION="${VERSION%-mycomputer}"  # 分支 tag 形如 v1.2.5-mycomputer，版本号里不能带后缀
           # Write the bare file name so `shasum -c` works next to the downloaded zip.
           (cd build && shasum -a 256 "MyComputer-$VERSION.zip" | tee "MyComputer-$VERSION.zip.sha256")
 
@@ -108,6 +111,7 @@ jobs:
         if: env.HAS_SPARKLE_KEY == 'true' && steps.notarize.outputs.notarized == 'true'
         run: |
           VERSION="${TAG#v}"
+          VERSION="${VERSION%-mycomputer}"  # 分支 tag 形如 v1.2.5-mycomputer，版本号里不能带后缀
           SIGN_UPDATE=$(find build/DerivedData/SourcePackages/artifacts -name sign_update -type f | head -1)
           SIGNATURE=$(echo "$SPARKLE_PRIVATE_KEY" | "$SIGN_UPDATE" --ed-key-file - "build/MyComputer-$VERSION.zip")
           cat > build/appcast.xml <<XML
@@ -135,6 +139,7 @@ jobs:
           NOTARIZED: ${{ steps.notarize.outputs.notarized }}
         run: |
           VERSION="${TAG#v}"
+          VERSION="${VERSION%-mycomputer}"  # 分支 tag 形如 v1.2.5-mycomputer，版本号里不能带后缀
           if [ "$NOTARIZED" = "true" ]; then
             echo "我的电脑 $VERSION for macOS 14 or later (Apple silicon and Intel). Signed and notarized." > notes.md
           else
@@ -175,6 +180,7 @@ jobs:
           TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
         run: |
           VERSION="${TAG#v}"
+          VERSION="${VERSION%-mycomputer}"  # 分支 tag 形如 v1.2.5-mycomputer，版本号里不能带后缀
           SHA256=$(awk '{print $1}' "build/MyComputer-$VERSION.zip.sha256")
           if [ -n "$TAP_TOKEN" ]; then
             curl -fsSL -X POST \

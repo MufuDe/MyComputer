@@ -329,6 +329,14 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         layoutColumns()
     }
 
+    /// 把横向偏移对齐到整列边界，避免只露出半列（文件名开头被切掉）。
+    /// 访达里列永远是整列出现，这里取“不裁列”的最大偏移：先按列宽向下取整，再夹到可滚范围。
+    private func alignedOffset(_ raw: CGFloat) -> CGFloat {
+        let maxOffset = max(0, canvas.frame.width - scrollView.contentSize.width)
+        let snapped = (raw / Self.columnWidth).rounded(.down) * Self.columnWidth
+        return min(max(snapped, 0), maxOffset)
+    }
+
     private func layoutColumns() {
         let height = max(scrollView.contentSize.height, 1)
         let width = scrollView.contentSize.width
@@ -364,8 +372,7 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         }
         // 夹到真正能滚动的范围：布局早期 contentSize 可能还是旧值/零值，
         // 直接按它算会把内容滚过头，第一列被裁掉一截（预览列改高度后暴露过一次）。
-        let maxOffset = max(0, canvas.frame.width - visible)
-        scrollView.contentView.scroll(to: NSPoint(x: min(max(x, 0), maxOffset), y: 0))
+        scrollView.contentView.scroll(to: NSPoint(x: alignedOffset(x), y: 0))
         scrollView.reflectScrolledClipView(scrollView.contentView)
     }
 
@@ -402,7 +409,7 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         // 只有预览列真的在可视区之外才滚。宽高相差几十 pt 是布局早期的陈旧 contentSize 造成的，
         // 照着它滚会把第一列裁掉一截（预览列高度改成自适应后暴露过）。
         guard total > visible, total - visible > 44 else { return }
-        let x = total - visible
+        let x = alignedOffset(total - visible)
         if scrollView.contentView.bounds.origin.x < x {
             scrollView.contentView.scroll(to: NSPoint(x: x, y: 0))
             scrollView.reflectScrolledClipView(scrollView.contentView)

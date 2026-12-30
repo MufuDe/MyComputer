@@ -122,7 +122,6 @@ final class BrowserViewController: NSViewController {
         navigationSplitItem.maximumThickness = 520
         navigationSplitItem.canCollapse = true
         navigationSplitItem.holdingPriority = NSLayoutConstraint.Priority(260)
-        navigationSplitItem.isCollapsed = isSecondary || !Preferences.shared.showNavigationPane
 
         let contentItem = NSSplitViewItem(viewController: contentHost)
         contentItem.minimumThickness = 320
@@ -134,18 +133,21 @@ final class BrowserViewController: NSViewController {
         if Preferences.shared.showPreviewPane {
             sidePaneMode = .preview
             sidePaneHost.show(previewPane)
-            previewSplitItem.isCollapsed = false
         } else if Preferences.shared.showDetailsPane {
             sidePaneMode = .details
             sidePaneHost.show(detailsPane)
-            previewSplitItem.isCollapsed = false
         } else {
             sidePaneMode = .none
-            previewSplitItem.isCollapsed = true
         }
         detailsPane.onOpenProperties = { [weak self] in self?.showProperties(nil) }
 
         splitController.splitViewItems = [navigationSplitItem, contentItem, previewSplitItem]
+        // 折叠状态必须在 items 装上之后设：先设的话，NSSplitView 恢复上一次的 subview frames 时会把
+        // “已折叠但仍占宽度”的侧栏宽度留在那儿，内容区只分到一小块（实测 524pt / 窗口 1456pt），
+        // 列画到边界外、横向可滚范围算错，第一列左边就被裁掉一截。
+        navigationSplitItem.isCollapsed = isSecondary || !Preferences.shared.showNavigationPane
+        previewSplitItem.isCollapsed = sidePaneMode == .none
+        split.adjustSubviews()
 
         let separator = NSBox()
         separator.boxType = .separator
