@@ -16,7 +16,7 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
     private static let previewWidthKey = "ColumnPreviewWidth"
     private static let rowHeight: CGFloat = 26
 
-    private let scrollView = NSScrollView()
+    private let scrollView = ColumnCanvasScrollView()
     /// 列容器（手动布局，避免 NSStackView 与列宽/列高约束互相打架）。
     private let canvas = FlippedView()
     private var columns: [Column] = []
@@ -35,6 +35,8 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
     /// 最右侧的预览列（访达的分栏预览列）。
     private let previewColumn = ColumnPreviewView()
     private let divider = ColumnDividerView()
+    /// 底部的横向拖动条（列链比窗口宽时出现）。
+    private let panBar = ColumnPanBar()
     private var isPreviewHidden = true
     private var previewWidth: CGFloat = {
         let stored = UserDefaults.standard.double(forKey: "ColumnPreviewWidth")
@@ -45,15 +47,46 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
     // MARK: - View
 
     override func loadView() {
-        scrollView.hasHorizontalScroller = true
+        // 横向滚动条自己画（见 ColumnPanBar），系统那条在「滚动时才显示」的设置下抓不到。
+        scrollView.hasHorizontalScroller = false
         scrollView.hasVerticalScroller = false
-        scrollView.autohidesScrollers = true
+        scrollView.autohidesScrollers = false
         scrollView.borderType = .noBorder
         scrollView.drawsBackground = true
         scrollView.backgroundColor = .windowBackgroundColor
+        // 手一停就把横向偏移对回整列，别停在「半列」上。
+        scrollView.onScrollSettled = { [weak self] in
+            guard let self else { return }
+            let x = alignedOffset(scrollView.contentView.bounds.origin.x)
+            guard abs(x - scrollView.contentView.bounds.origin.x) > 0.5 else { return }
+            scrollView.contentView.scroll(to: NSPoint(x: x, y: 0))
+            scrollView.reflectScrolledClipView(scrollView.contentView)
+        }
+        // 任何一个滚动入口（拖动条、手势、滚动条）动了偏移，都要把拖动条的把手跟着挪。
+        scrollView.contentView.postsBoundsChangedNotifications = true
+        NotificationCenter.default.addObserver(forName: NSView.boundsDidChangeNotification,
+                                               object: scrollView.contentView, queue: .main) { [weak self] _ in
+            self?.updatePanBar()
+        }
+        panBar.isHidden = true
+        panBar.onScroll = { [weak self] fraction in
+            guard let self else { return }
+            let maxOffset = max(0, canvas.frame.width - scrollView.contentSize.width)
+            scrollView.contentView.scroll(to: NSPoint(x: fraction * maxOffset, y: 0))
+            scrollView.reflectScrolledClipView(scrollView.contentView)
+        }
+        panBar.onScrollEnd = { [weak self] in
+            guard let self else { return }
+            let x = alignedOffset(scrollView.contentView.bounds.origin.x)
+            scrollView.contentView.scroll(to: NSPoint(x: x, y: 0))
+            scrollView.reflectScrolledClipView(scrollView.contentView)
+        }
+        scrollView.addSubview(panBar, positioned: .above, relativeTo: nil)
 
         canvas.frame = NSRect(x: 0, y: 0, width: 0, height: 0)
         scrollView.documentView = canvas
+        // documentView 一设，clip view 会盖到已有子视图上面，拖动条得重新提到最上层。
+        scrollView.addSubview(panBar, positioned: .above, relativeTo: nil)
         previewColumn.isHidden = true
         canvas.addSubview(previewColumn)
         divider.isHidden = true
@@ -322,6 +355,11 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
             column?.tableView.deselectAll(nil)
             return self.delegate?.presenter(self, menuFor: [])
         }
+        // 列本身只能纵向滚：横向的滚动手势交给画布，整条列链一起左右走（访达的手感）。
+        column.scrollView.horizontalScrollHandler = { [weak self] event in
+            guard let self else { return false }
+            return scrollCanvas(by: event)
+        }
     }
 
     override func viewDidLayout() {
@@ -330,11 +368,14 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
     }
 
     /// 把横向偏移对齐到整列边界，避免只露出半列（文件名开头被切掉）。
-    /// 访达里列永远是整列出现，这里取“不裁列”的最大偏移：先按列宽向下取整，再夹到可滚范围。
+    /// 访达里列永远是整列出现，所以这里只接受「列宽的整数倍」偏移。
+    /// 注意可滚范围本身往往不是列宽的整数倍（预览列宽度任意），不能直接把偏移夹到 `maxOffset`，
+    /// 那会落到一个非整数倍的偏移上，把最外层那列切成半个字 —— 只能退到「不超过它的最大整列偏移」。
     private func alignedOffset(_ raw: CGFloat) -> CGFloat {
         let maxOffset = max(0, canvas.frame.width - scrollView.contentSize.width)
+        let lastAligned = (maxOffset / Self.columnWidth).rounded(.down) * Self.columnWidth
         let snapped = (raw / Self.columnWidth).rounded(.down) * Self.columnWidth
-        return min(max(snapped, 0), maxOffset)
+        return min(max(snapped, 0), lastAligned)
     }
 
     private func layoutColumns() {
@@ -356,7 +397,35 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         if current > maxOffset {
             scrollView.contentView.scroll(to: NSPoint(x: maxOffset, y: 0))
             scrollView.reflectScrolledClipView(scrollView.contentView)
+        } else if current > 0 {
+            // 窗格宽度变了（拖动预览窗格 / 开关侧栏）以后，原来的偏移可能落在半列上，
+            // 最外层那列就只露出半截字。这里把它对回整列边界。
+            let aligned = alignedOffset(current)
+            if abs(aligned - current) > 0.5 {
+                scrollView.contentView.scroll(to: NSPoint(x: aligned, y: 0))
+                scrollView.reflectScrolledClipView(scrollView.contentView)
+            }
         }
+        updatePanBar()
+    }
+
+    /// 层级一深，最外层的列就被推到左边看不见了。内容比可视区宽时，底部常驻一条可以拖的横向条
+    /// （系统滚动条在「滚动时才显示」的系统设置下抓不到，所以自己画一条）；不宽的时候收起来。
+    private func updatePanBar() {
+        let visible = scrollView.contentSize.width
+        let total = canvas.frame.width
+        let maxOffset = max(0, total - visible)
+        guard maxOffset > 0.5, visible > 1 else {
+            panBar.isHidden = true
+            return
+        }
+        panBar.isHidden = false
+        // NSScrollView 是 flipped 的：y = 0 在顶部，要贴底就得自己算。
+        let height = ColumnPanBar.height
+        let y = scrollView.isFlipped ? max(0, scrollView.bounds.height - height) : 0
+        panBar.frame = NSRect(x: 0, y: y, width: visible, height: height)
+        panBar.knobLength = min(1, visible / total)
+        panBar.knobFraction = min(1, max(0, scrollView.contentView.bounds.origin.x / maxOffset))
     }
 
     private func scrollToEnd(resetToStart: Bool) {
@@ -401,6 +470,19 @@ final class ColumnPresenter: NSViewController, ItemPresenter, NSTableViewDataSou
         layoutColumns()
         // 预览列刚出现、又在可视区之外时，往右滚一屏把它露出来（访达也是这个手感）。
         if wasHidden, !isPreviewHidden { revealPreviewColumn() }
+    }
+
+    /// 整条列链左右移动。手势被吃掉时返回 true（列内本来就没有横向可滚的内容）。
+    @discardableResult
+    private func scrollCanvas(by event: NSEvent) -> Bool {
+        let maxOffset = max(0, canvas.frame.width - scrollView.contentSize.width)
+        let step = event.hasPreciseScrollingDeltas ? event.scrollingDeltaX : event.scrollingDeltaX * 10
+        guard maxOffset > 0, abs(step) > 0 else { return false }
+        let x = min(max(scrollView.contentView.bounds.origin.x - step, 0), maxOffset)
+        scrollView.contentView.scroll(to: NSPoint(x: x, y: 0))
+        scrollView.reflectScrolledClipView(scrollView.contentView)
+        if event.phase == .ended || event.momentumPhase == .ended { scrollView.onScrollSettled?() }
+        return true
     }
 
     private func revealPreviewColumn() {
@@ -719,5 +801,117 @@ final class ColumnDividerView: NSView {
 
     override func mouseUp(with event: NSEvent) {
         onDragEnd?()
+    }
+}
+
+/// 分栏画布的外层滚动视图：列链比窗口宽时，这里负责左右移动。
+/// 除了滚动条和触控板的横向滑动，再补一条鼠标用户最常用的「Shift + 滚轮 = 横向卷动」。
+final class ColumnCanvasScrollView: NSScrollView {
+    /// 手势结束时通知上层：把横向偏移对回整列（避免停在半列上）。
+    var onScrollSettled: (() -> Void)?
+
+    override func scrollWheel(with event: NSEvent) {
+        if event.modifierFlags.contains(.shift), abs(event.scrollingDeltaY) > abs(event.scrollingDeltaX) {
+            scrollHorizontally(by: event.scrollingDeltaY)
+        } else {
+            super.scrollWheel(with: event)
+        }
+        if event.phase == .ended || event.momentumPhase == .ended { onScrollSettled?() }
+    }
+
+    func scrollHorizontally(by delta: CGFloat) {
+        guard let documentView else { return }
+        let maxOffset = max(0, documentView.frame.width - contentSize.width)
+        guard maxOffset > 0, abs(delta) > 0 else { return }
+        let x = min(max(contentView.bounds.origin.x - delta, 0), maxOffset)
+        contentView.scroll(to: NSPoint(x: x, y: 0))
+        reflectScrolledClipView(contentView)
+    }
+}
+
+/// 分栏底部的横向拖动条。层级一深，最外层的列会被推到左边看不见，
+/// 这条常驻的细条可以按住左右拖，把列链整体挪回去看外层目录。
+final class ColumnPanBar: NSView {
+    static let height: CGFloat = 11
+    /// 把手在 0…1 上的位置。
+    var knobFraction: CGFloat = 0 { didSet { if abs(oldValue - knobFraction) > 0.0005 { needsDisplay = true } } }
+    /// 把手长度占比（可视宽度 / 内容宽度）。
+    var knobLength: CGFloat = 1 { didSet { if abs(oldValue - knobLength) > 0.0005 { needsDisplay = true } } }
+    /// 拖动时回调目标位置 0…1。
+    var onScroll: ((CGFloat) -> Void)?
+    /// 松手回调（用来把偏移对回整列）。
+    var onScrollEnd: (() -> Void)?
+    private var grabOffset: CGFloat?
+
+    override init(frame frameRect: NSRect) {
+        super.init(frame: frameRect)
+        setAccessibilityElement(true)
+        setAccessibilityRole(.scrollBar)
+        setAccessibilityLabel(String(localized: "Columns scroll"))
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func resetCursorRects() {
+        addCursorRect(bounds, cursor: .openHand)
+    }
+
+    private var trackRect: NSRect { bounds.insetBy(dx: 6, dy: 3) }
+
+    private var knobRect: NSRect {
+        let track = trackRect
+        let width = max(24, track.width * min(max(knobLength, 0), 1))
+        let x = track.minX + (track.width - width) * min(max(knobFraction, 0), 1)
+        return NSRect(x: x, y: track.minY, width: width, height: track.height)
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        NSColor.labelColor.withAlphaComponent(0.07).setFill()
+        NSBezierPath(roundedRect: trackRect, xRadius: 2, yRadius: 2).fill()
+        NSColor.secondaryLabelColor.withAlphaComponent(isHovered ? 0.75 : 0.5).setFill()
+        NSBezierPath(roundedRect: knobRect, xRadius: 2.5, yRadius: 2.5).fill()
+    }
+
+    private var isHovered = false
+    private var hoverArea: NSTrackingArea?
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        if let hoverArea { removeTrackingArea(hoverArea) }
+        let area = NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeInKeyWindow, .inVisibleRect], owner: self)
+        addTrackingArea(area)
+        hoverArea = area
+    }
+
+    override func mouseEntered(with event: NSEvent) { isHovered = true; needsDisplay = true }
+    override func mouseExited(with event: NSEvent) { isHovered = false; needsDisplay = true }
+
+    override func mouseDown(with event: NSEvent) {
+        let point = convert(event.locationInWindow, from: nil)
+        let knob = knobRect
+        if knob.contains(point) {
+            grabOffset = point.x - knob.minX
+        } else {
+            // 点在轨道上：把把手中心对到鼠标处，然后接着拖。
+            grabOffset = knob.width / 2
+            move(to: point)
+        }
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        move(to: convert(event.locationInWindow, from: nil))
+    }
+
+    override func mouseUp(with event: NSEvent) {
+        grabOffset = nil
+        onScrollEnd?()
+    }
+
+    private func move(to point: NSPoint) {
+        let track = trackRect
+        let span = max(track.width - knobRect.width, 1)
+        let x = point.x - (grabOffset ?? 0) - track.minX
+        onScroll?(min(max(x / span, 0), 1))
     }
 }

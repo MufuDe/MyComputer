@@ -655,6 +655,13 @@ final class ExplorerTableRowView: NSTableRowView {
 /// NSScrollView that guarantees right-clicking any empty background area still opens the folder menu.
 final class ExplorerScrollView: NSScrollView {
     var backgroundMenuProvider: (() -> NSMenu?)?
+    /// 分栏里这一列只纵向滚，横向的滚动手势往上交给画布，让整条列链左右移动。
+    var horizontalScrollHandler: ((NSEvent) -> Bool)?
+
+    override func scrollWheel(with event: NSEvent) {
+        if abs(event.scrollingDeltaX) > abs(event.scrollingDeltaY), horizontalScrollHandler?(event) == true { return }
+        super.scrollWheel(with: event)
+    }
 
     override func menu(for event: NSEvent) -> NSMenu? {
         if let doc = documentView {

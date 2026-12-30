@@ -56,6 +56,9 @@ final class BrowserViewController: NSViewController {
     private let splitController = NSSplitViewController()
     private(set) var navigationSplitItem: NSSplitViewItem!
     private(set) var previewSplitItem: NSSplitViewItem!
+    /// 预览/详细信息窗格的目标宽度（内容区要留够，分栏才铺得开）。
+    static let sidePaneWidth: CGFloat = 320
+    private var paneWidthConstraint: NSLayoutConstraint!
     lazy var detailsController: DetailsViewController = {
         let controller = DetailsViewController()
         controller.delegate = self
@@ -128,8 +131,13 @@ final class BrowserViewController: NSViewController {
 
         previewSplitItem = NSSplitViewItem(viewController: sidePaneHost)
         previewSplitItem.minimumThickness = 220
+        previewSplitItem.maximumThickness = 460
         previewSplitItem.canCollapse = true
         previewSplitItem.holdingPriority = NSLayoutConstraint.Priority(259)
+        // 预览窗格只占一个固定的窄条：不设上限时它会按上一次拖出来的宽度（实测 360+）霸住右边，
+        // 内容区只分到 520 上下，分栏一深最外层的列就全被推到看不见。
+        paneWidthConstraint = sidePaneHost.view.widthAnchor.constraint(equalToConstant: Self.sidePaneWidth)
+        paneWidthConstraint.priority = NSLayoutConstraint.Priority(400)
         if Preferences.shared.showPreviewPane {
             sidePaneMode = .preview
             sidePaneHost.show(previewPane)
@@ -147,6 +155,7 @@ final class BrowserViewController: NSViewController {
         // 列画到边界外、横向可滚范围算错，第一列左边就被裁掉一截。
         navigationSplitItem.isCollapsed = isSecondary || !Preferences.shared.showNavigationPane
         previewSplitItem.isCollapsed = sidePaneMode == .none
+        paneWidthConstraint.isActive = sidePaneMode != .none
         split.adjustSubviews()
 
         let separator = NSBox()
@@ -907,13 +916,16 @@ final class BrowserViewController: NSViewController {
         }
         switch mode {
         case .none:
+            paneWidthConstraint.isActive = false
             previewSplitItem.animator().isCollapsed = true
         case .preview:
             sidePaneHost.show(previewPane)
+            paneWidthConstraint.isActive = true
             previewSplitItem.animator().isCollapsed = false
             previewPane.show(selectedContentItems)
         case .details:
             sidePaneHost.show(detailsPane)
+            paneWidthConstraint.isActive = true
             previewSplitItem.animator().isCollapsed = false
             let count = location.isThisMac ? thisMacController.itemCount : items.count
             detailsPane.show(selectedContentItems, location: location, totalCount: count)
