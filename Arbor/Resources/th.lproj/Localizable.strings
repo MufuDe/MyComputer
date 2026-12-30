@@ -640,3 +640,7 @@
 "Favorites" = "รายการโปรด";
 "Locations" = "ตำแหน่ง";
 "Frequently Used" = "ใช้บ่อย";
+"Show in Frequently Used" = "แสดงในใช้บ่อย";
+"Remove from Frequently Used" = "นำออกจากใช้บ่อย";
+"Never Show in Frequently Used" = "ไม่แสดงในใช้บ่อยอีก";
+"Record in Frequently Used Again" = "นำกลับมาใช้บ่อย";

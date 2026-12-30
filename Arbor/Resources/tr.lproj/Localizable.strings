@@ -640,3 +640,7 @@
 "Favorites" = "Sık Kullanılanlar";
 "Locations" = "Konumlar";
 "Frequently Used" = "Sık kullanılanlar";
+"Show in Frequently Used" = "Sık kullanılanlarda göster";
+"Remove from Frequently Used" = "Sık kullanılanlardan kaldır";
+"Never Show in Frequently Used" = "Sık kullanılanlarda hiç gösterme";
+"Record in Frequently Used Again" = "Sık kullanılanlara yeniden ekle";

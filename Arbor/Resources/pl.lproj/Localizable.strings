@@ -640,3 +640,7 @@
 "Favorites" = "Ulubione";
 "Locations" = "Lokalizacje";
 "Frequently Used" = "Często używane";
+"Show in Frequently Used" = "Pokaż w Często używane";
+"Remove from Frequently Used" = "Usuń z Często używane";
+"Never Show in Frequently Used" = "Nigdy nie pokazuj w Często używane";
+"Record in Frequently Used Again" = "Ponownie uwzględniaj w Często używane";

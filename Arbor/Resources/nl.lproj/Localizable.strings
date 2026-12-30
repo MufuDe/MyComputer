@@ -640,3 +640,7 @@
 "Favorites" = "Favorieten";
 "Locations" = "Locaties";
 "Frequently Used" = "Vaak gebruikt";
+"Show in Frequently Used" = "Toon in Vaak gebruikt";
+"Remove from Frequently Used" = "Verwijder uit Vaak gebruikt";
+"Never Show in Frequently Used" = "Nooit tonen in Vaak gebruikt";
+"Record in Frequently Used Again" = "Weer opnemen in Vaak gebruikt";

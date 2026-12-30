@@ -640,3 +640,7 @@
 "Favorites" = "المفضلة";
 "Locations" = "المواقع";
 "Frequently Used" = "المستخدمة بكثرة";
+"Show in Frequently Used" = "إظهار في المستخدمة بكثرة";
+"Remove from Frequently Used" = "إزالة من المستخدمة بكثرة";
+"Never Show in Frequently Used" = "عدم الإظهار في المستخدمة بكثرة أبدًا";
+"Record in Frequently Used Again" = "إعادة التضمين في المستخدمة بكثرة";

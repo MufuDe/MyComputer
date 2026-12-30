@@ -640,3 +640,7 @@
 "Favorites" = "즐겨찾기";
 "Locations" = "위치";
 "Frequently Used" = "자주 사용하는 항목";
+"Show in Frequently Used" = "자주 사용하는 항목에 표시";
+"Remove from Frequently Used" = "자주 사용하는 항목에서 제거";
+"Never Show in Frequently Used" = "자주 사용하는 항목에 표시 안 함";
+"Record in Frequently Used Again" = "다시 자주 사용하는 항목에 포함";

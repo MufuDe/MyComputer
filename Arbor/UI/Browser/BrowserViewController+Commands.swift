@@ -112,7 +112,9 @@ extension BrowserViewController: NSMenuItemValidation {
             return !location.isThisMac
         case #selector(openInNewTab(_:)):
             return Preferences.shared.enableTabs && hasRealFiles(targets) && targets.allSatisfy { knownItem(for: $0)?.isFolder == true }
-        case #selector(openInNewWindow(_:)), #selector(togglePin(_:)):
+        case #selector(openInNewWindow(_:)), #selector(togglePin(_:)),
+             #selector(removeFromFrequent(_:)), #selector(neverShowInFrequent(_:)),
+             #selector(showInFrequent(_:)), #selector(allowFrequentAgain(_:)):
             return hasRealFiles(targets) && targets.allSatisfy { knownItem(for: $0)?.isFolder == true }
         case #selector(openInTerminal(_:)):
             return terminalFolder(sender) != nil
@@ -679,6 +681,24 @@ extension BrowserViewController: NSMenuItemValidation {
         guard !urls.isEmpty else { return }
         // From the loaded listing; only an item that isn't listed (the tree's folder) is read from disk.
         PropertiesWindowController.show(for: urls, knownItems: urls.compactMap(knownItem(for:)))
+    }
+
+    // MARK: 常用文件夹
+
+    @objc func removeFromFrequent(_ sender: Any?) {
+        targetURLs(sender).forEach(RecentItems.shared.removeFromFrequent)
+    }
+
+    @objc func neverShowInFrequent(_ sender: Any?) {
+        targetURLs(sender).forEach(RecentItems.shared.neverShowInFrequent)
+    }
+
+    @objc func showInFrequent(_ sender: Any?) {
+        targetURLs(sender).forEach(RecentItems.shared.showInFrequent)
+    }
+
+    @objc func allowFrequentAgain(_ sender: Any?) {
+        targetURLs(sender).forEach(RecentItems.shared.allowFrequentAgain)
     }
 
     @objc func togglePin(_ sender: Any?) {

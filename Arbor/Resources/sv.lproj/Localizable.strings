@@ -640,3 +640,7 @@
 "Favorites" = "Favoriter";
 "Locations" = "Platser";
 "Frequently Used" = "Används ofta";
+"Show in Frequently Used" = "Visa i Används ofta";
+"Remove from Frequently Used" = "Ta bort från Används ofta";
+"Never Show in Frequently Used" = "Visa aldrig i Används ofta";
+"Record in Frequently Used Again" = "Inkludera igen i Används ofta";

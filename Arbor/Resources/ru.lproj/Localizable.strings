@@ -640,3 +640,7 @@
 "Favorites" = "Избранное";
 "Locations" = "Расположения";
 "Frequently Used" = "Часто используемые";
+"Show in Frequently Used" = "Показывать в «Часто используемые»";
+"Remove from Frequently Used" = "Удалить из «Часто используемых»";
+"Never Show in Frequently Used" = "Никогда не показывать в «Часто используемых»";
+"Record in Frequently Used Again" = "Снова учитывать в «Часто используемых»";

@@ -2,6 +2,23 @@ import AppKit
 
 /// Context menus and the command bar's drop-down menus.
 extension BrowserViewController {
+    /// 「常用」相关的三条：在常用中显示 / 从常用中移除 / 永不计入常用（被拉黑时给一条恢复）。
+    /// 固定的文件夹不进常用（两边重复），所以已固定的就不提供这些项。
+    func frequentMenuItems(urls: [URL], pinned: Bool) -> [NSMenuItem] {
+        guard Preferences.shared[.showFrequentFolders], !urls.isEmpty, !pinned else { return [] }
+        if urls.allSatisfy({ RecentItems.shared.isNeverFrequent($0) }) {
+            return [menuItem(String(localized: "Record in Frequently Used Again"),
+                             #selector(allowFrequentAgain(_:)), symbol: "clock.arrow.circlepath", urls: urls)]
+        }
+        let shown = urls.allSatisfy { RecentItems.shared.isFrequentFolder($0) }
+        let toggle = shown
+            ? menuItem(String(localized: "Remove from Frequently Used"), #selector(removeFromFrequent(_:)), symbol: "minus.circle", urls: urls)
+            : menuItem(String(localized: "Show in Frequently Used"), #selector(showInFrequent(_:)), symbol: "clock", urls: urls)
+        let never = menuItem(String(localized: "Never Show in Frequently Used"),
+                             #selector(neverShowInFrequent(_:)), symbol: "eye.slash", urls: urls)
+        return [toggle, never]
+    }
+
     private func menuItem(_ title: String, _ action: Selector, symbol: String? = nil, key: String = "", modifiers: NSEvent.ModifierFlags = [.command], urls: [URL]? = nil) -> NSMenuItem {
         let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
         item.keyEquivalentModifierMask = modifiers
@@ -183,6 +200,7 @@ extension BrowserViewController {
             let pinned = urls.allSatisfy(Preferences.shared.isPinned)
             menu.addItem(menuItem(pinned ? String(localized: "Unpin from Quick access") : String(localized: "Pin to Quick access"),
                                   #selector(togglePin(_:)), symbol: pinned ? "pin.slash" : "pin", urls: urls))
+            for item in frequentMenuItems(urls: urls, pinned: pinned) { menu.addItem(item) }
         }
         menu.addItem(menuItem(String(localized: "Add to Favorites"), #selector(toggleFavorite(_:)), symbol: "star", urls: urls))
         menu.addItem(tagsMenuItem(for: items))
@@ -642,6 +660,7 @@ extension BrowserViewController {
             let pinned = Preferences.shared.isPinned(url)
             menu.addItem(menuItem(pinned ? String(localized: "Unpin from Quick access") : String(localized: "Pin to Quick access"),
                                   #selector(togglePin(_:)), symbol: pinned ? "pin.slash" : "pin", urls: urls))
+            for item in frequentMenuItems(urls: urls, pinned: pinned) { menu.addItem(item) }
         }
         menu.addItem(menuItem(String(localized: "Open in Terminal"), #selector(openInTerminal(_:)), symbol: "terminal", urls: urls))
         menu.addItem(menuItem(String(localized: "Show in Finder"), #selector(showInFinder(_:)), symbol: "macwindow", urls: urls))

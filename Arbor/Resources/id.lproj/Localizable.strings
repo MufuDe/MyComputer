@@ -640,3 +640,7 @@
 "Favorites" = "Favorit";
 "Locations" = "Lokasi";
 "Frequently Used" = "Sering digunakan";
+"Show in Frequently Used" = "Tampilkan di Sering digunakan";
+"Remove from Frequently Used" = "Hapus dari Sering digunakan";
+"Never Show in Frequently Used" = "Jangan pernah tampilkan di Sering digunakan";
+"Record in Frequently Used Again" = "Sertakan lagi di Sering digunakan";

@@ -640,3 +640,7 @@
 "Favorites" = "Yêu thích";
 "Locations" = "Vị trí";
 "Frequently Used" = "Dùng thường xuyên";
+"Show in Frequently Used" = "Hiện trong Dùng thường xuyên";
+"Remove from Frequently Used" = "Xóa khỏi Dùng thường xuyên";
+"Never Show in Frequently Used" = "Không bao giờ hiện trong Dùng thường xuyên";
+"Record in Frequently Used Again" = "Đưa lại vào Dùng thường xuyên";

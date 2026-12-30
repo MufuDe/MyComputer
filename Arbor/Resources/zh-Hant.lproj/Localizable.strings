@@ -646,3 +646,7 @@
 "Favorites" = "個人收藏";
 "Locations" = "位置";
 "Frequently Used" = "常用";
+"Show in Frequently Used" = "在常用中顯示";
+"Remove from Frequently Used" = "從常用中移除";
+"Never Show in Frequently Used" = "永不計入常用";
+"Record in Frequently Used Again" = "恢復計入常用";

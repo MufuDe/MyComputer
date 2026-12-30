@@ -641,3 +641,7 @@
 "Favorites" = "よく使う項目";
 "Locations" = "場所";
 "Frequently Used" = "よく使うフォルダ";
+"Show in Frequently Used" = "よく使うフォルダに表示";
+"Remove from Frequently Used" = "よく使うフォルダから削除";
+"Never Show in Frequently Used" = "よく使うフォルダに表示しない";
+"Record in Frequently Used Again" = "よく使うフォルダに再表示";

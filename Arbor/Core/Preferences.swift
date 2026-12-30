@@ -403,12 +403,26 @@ final class RecentItems {
     static let shared = RecentItems()
     private let foldersKey = "FrequentFolderCounts"
     private let filesKey = "RecentFiles"
+    private let neverKey = "NeverFrequentFolders"
+    private let manualKey = "ManualFrequentFolders"
     private var folderCounts: [String: Int]
     private var files: [String]
+    /// 用户明确「永不计入常用」的目录：既不会被自动收集，也不会因为手动显示而回来。
+    private var never: Set<String>
+    /// 用户手动「在常用中显示」的目录，排在自动收集的前面。
+    private var manual: [String]
 
     private init() {
         folderCounts = UserDefaults.standard.dictionary(forKey: foldersKey) as? [String: Int] ?? [:]
         files = UserDefaults.standard.stringArray(forKey: filesKey) ?? []
+        never = Set(UserDefaults.standard.stringArray(forKey: neverKey) ?? [])
+        manual = UserDefaults.standard.stringArray(forKey: manualKey) ?? []
+    }
+
+    private func persistFrequent() {
+        UserDefaults.standard.set(folderCounts, forKey: foldersKey)
+        UserDefaults.standard.set(Array(never), forKey: neverKey)
+        UserDefaults.standard.set(manual, forKey: manualKey)
     }
 
     func recordFolderVisit(_ url: URL) {
@@ -418,7 +432,7 @@ final class RecentItems {
             // Forget the least-used folders.
             for (key, _) in folderCounts.sorted(by: { $0.value < $1.value }).prefix(100) { folderCounts.removeValue(forKey: key) }
         }
-        UserDefaults.standard.set(folderCounts, forKey: foldersKey)
+        persistFrequent()
         if frequentFolders() != before { NotificationCenter.default.post(name: .arborRecentsChanged, object: self) }
     }
 
@@ -430,25 +444,76 @@ final class RecentItems {
         NotificationCenter.default.post(name: .arborRecentsChanged, object: self)
     }
 
-    /// Folders visited at least three times, most used first — excluding Home and pinned folders.
+    /// 手动放进常用的，加上访问过至少三次的目录，常用的排在前面；主目录、已固定的
+    /// 目录和「永不计入常用」的目录都不算。
     func frequentFolders(limit: Int = 6) -> [URL] {
         #if DEBUG
         if DemoRedactor.enabled { return [] }
         #endif
         let home = FileManager.homePathKey
-        // Rank first, then check that folders still exist only until enough are found (instead of
-        // checking every remembered folder each time).
         var result: [URL] = []
+        var seen: Set<String> = []
+        func accept(_ path: String) -> URL? {
+            guard !never.contains(path), path != home, !seen.contains(path) else { return nil }
+            let url = URL(fileURLWithPath: path, isDirectory: true)
+            guard !Preferences.shared.isPinned(url), FileManager.default.fileExists(atPath: path) else { return nil }
+            seen.insert(path)
+            return url
+        }
+        for path in manual {
+            guard result.count < limit else { break }
+            if let url = accept(path) { result.append(url) }
+        }
         let ranked = folderCounts
-            .filter { $0.value >= 3 && $0.key != home }
+            .filter { $0.value >= 3 }
             .sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }
         for (path, _) in ranked {
-            let url = URL(fileURLWithPath: path, isDirectory: true)
-            guard !Preferences.shared.isPinned(url), FileManager.default.fileExists(atPath: path) else { continue }
-            result.append(url)
-            if result.count >= limit { break }
+            guard result.count < limit else { break }
+            if let url = accept(path) { result.append(url) }
         }
         return result
+    }
+
+    /// 这一项现在是否显示在「常用」里。
+    func isFrequentFolder(_ url: URL) -> Bool { frequentFolders().contains { $0.isSameItem(as: url) } }
+
+    /// 是否被用户设成「永不计入常用」。
+    func isNeverFrequent(_ url: URL) -> Bool { never.contains(url.pathKey) }
+
+    /// 从常用里移除（计数清零），以后再去得多还会回来。
+    func removeFromFrequent(_ url: URL) {
+        let key = url.pathKey
+        manual.removeAll { $0 == key }
+        folderCounts.removeValue(forKey: key)
+        persistFrequent()
+        NotificationCenter.default.post(name: .arborRecentsChanged, object: self)
+    }
+
+    /// 永不计入常用：清掉计数并拉黑，自动收集不会再放回来。
+    func neverShowInFrequent(_ url: URL) {
+        let key = url.pathKey
+        manual.removeAll { $0 == key }
+        folderCounts.removeValue(forKey: key)
+        never.insert(key)
+        persistFrequent()
+        NotificationCenter.default.post(name: .arborRecentsChanged, object: self)
+    }
+
+    /// 手动放进常用（即使还没访问够次数）。
+    func showInFrequent(_ url: URL) {
+        let key = url.pathKey
+        never.remove(key)
+        manual.removeAll { $0 == key }
+        manual.append(key)
+        persistFrequent()
+        NotificationCenter.default.post(name: .arborRecentsChanged, object: self)
+    }
+
+    /// 撤销「永不计入常用」，回到自动收集规则。
+    func allowFrequentAgain(_ url: URL) {
+        never.remove(url.pathKey)
+        persistFrequent()
+        NotificationCenter.default.post(name: .arborRecentsChanged, object: self)
     }
 
     func recentFiles(limit: Int = 15) -> [URL] {
@@ -459,6 +524,7 @@ final class RecentItems {
     func clear() {
         folderCounts = [:]
         files = []
+        // 「永不计入常用」和手动添加是用户的设定，不属于历史记录，清历史时保留。
         UserDefaults.standard.removeObject(forKey: foldersKey)
         UserDefaults.standard.removeObject(forKey: filesKey)
         NotificationCenter.default.post(name: .arborRecentsChanged, object: self)
