@@ -103,36 +103,21 @@ enum SandboxAccess {
     }
 }
 
-// MARK: - Download: Sparkle updates
+// MARK: - Download: 统一更新器
 
-/// Sparkle runs only in the download build, and only when the build has an update-signing public key
-/// (`SPARKLE_PUBLIC_KEY`), so unsigned local builds never nag about updates.
+/// 以前这里跑 Sparkle（要 appcast.xml + ED 签名密钥）；六个应用统一界面后，
+/// 改成和码路/一截/豆包监控完全同一套：读 GitHub Releases → 下载 → 提权替换 → 重启。
+/// 保留 isAvailable / start / checkForUpdates 三个入口，调用方（MainMenu / AppDelegate）不用改。
 final class Updater: NSObject {
     static let shared = Updater()
 
-    #if canImport(Sparkle) && !APPSTORE
-    private var controller: SPUStandardUpdaterController?
-    #endif
-
-    var isAvailable: Bool {
-        #if canImport(Sparkle) && !APPSTORE
-        return controller != nil
-        #else
-        return false
-        #endif
-    }
+    var isAvailable: Bool { true }
 
     func start() {
-        #if canImport(Sparkle) && !APPSTORE
-        let key = Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") as? String ?? ""
-        guard !key.trimmingCharacters(in: .whitespaces).isEmpty else { return }
-        controller = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
-        #endif
+        AppUpdater.shared.autoCheckIfDue()
     }
 
     @objc func checkForUpdates(_ sender: Any?) {
-        #if canImport(Sparkle) && !APPSTORE
-        controller?.checkForUpdates(sender)
-        #endif
+        AppUpdater.shared.checkManual()
     }
 }

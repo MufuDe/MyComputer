@@ -47,7 +47,7 @@ enum MainMenu {
         let menu = NSMenu()
         menu.addItem(item(String(localized: "About Arbor"), #selector(NSApplication.orderFrontStandardAboutPanel(_:))))
         if Updater.shared.isAvailable {
-            let check = item(String(localized: "Check for Updates…"), #selector(Updater.checkForUpdates(_:)))
+            let check = item("检查更新…", #selector(Updater.checkForUpdates(_:)))
             check.target = Updater.shared
             menu.addItem(check)
         }
