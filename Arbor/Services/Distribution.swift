@@ -120,4 +120,8 @@ final class Updater: NSObject {
     @objc func checkForUpdates(_ sender: Any?) {
         AppUpdater.shared.checkManual()
     }
+
+    @objc func showUpdateSettings(_ sender: Any?) {
+        AppUpdater.shared.showSettings()
+    }
 }

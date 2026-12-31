@@ -50,6 +50,9 @@ enum MainMenu {
             let check = item("检查更新…", #selector(Updater.checkForUpdates(_:)))
             check.target = Updater.shared
             menu.addItem(check)
+            let prefs = item("更新设置…", #selector(Updater.showUpdateSettings(_:)))
+            prefs.target = Updater.shared
+            menu.addItem(prefs)
         }
         if Edition.isAppStore {
             menu.addItem(item(String(localized: "Grant Disk Access…"), #selector(AppDelegate.grantDiskAccess(_:))))
